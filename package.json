@@ -1,0 +1,25 @@
+{
+  "name": "dinosaur-encyclopedia",
+  "version": "1.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "node --experimental-strip-types scripts/check-catalog.mjs && next build",
+    "start": "next start",
+    "check": "node --experimental-strip-types scripts/check-catalog.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.6",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "^5.9.3"
+  }
+}

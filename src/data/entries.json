@@ -1,0 +1,2102 @@
+{
+  "version": "v1.3.0",
+  "sourcePolicy": "第一批及扩至 72 种的体型、时代、分布和简介以伦敦自然史博物馆恐龙目录为准；信息条用分布不用栖息地；未在该来源出现的数字不写入信息条。同一页信息栏与正文不一致时，信息条采用信息栏数字，并在简介或注释中写明正文另记的说法。",
+  "page": {
+    "title": "nameZh",
+    "subtitle": "nameSci",
+    "infoBar": [
+      "nameSci",
+      "era",
+      "size",
+      "diet",
+      "distribution"
+    ],
+    "introSeparate": true,
+    "noNavOnFirstScreen": true,
+    "useDistributionNotHabitat": true
+  },
+  "search": {
+    "home": [
+      "query",
+      "era"
+    ],
+    "match": [
+      "nameZh",
+      "nameSci",
+      "aliases"
+    ],
+    "facets": [
+      "era",
+      "diet",
+      "distribution"
+    ]
+  },
+  "entries": [
+    {
+      "id": "eoraptor-lunensis",
+      "nameZh": "始盗龙",
+      "nameSci": "Eoraptor lunensis",
+      "aliases": [],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世，约 228 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 1.7 米，重约 10 千克",
+      "size": {
+        "lengthM": 1.7,
+        "massKg": 10,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "有争议",
+      "dietNote": "该馆目录记为肉食；其分类位置与食性后来仍有讨论，本条不写成定论。",
+      "distribution": "阿根廷",
+      "clade": "恐龙总目，蜥臀目（该馆目录归入兽脚类）",
+      "namedBy": "Sereno, Forster, Rogers and Monetta (1993)",
+      "typeSpecies": "lunensis",
+      "intro": "始盗龙是晚三叠世的小型恐龙，化石发现于阿根廷，是最早被描述的恐龙之一。伦敦自然史博物馆目录给出的体型约为长 1.7 米、重 10 千克，并将它记为两足行走的肉食者。不过它的分类位置后来常被讨论，有研究将其放在早期蜥脚类近缘，食性因此也不能只按肉食定论，本条标为有争议，待补专门文献。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Eoraptor",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/eoraptor.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "herrerasaurus-ischigualastensis",
+      "nameZh": "艾雷拉龙",
+      "nameSci": "Herrerasaurus ischigualastensis",
+      "aliases": [
+        "赫雷拉龙"
+      ],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世，约 228 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 3 米",
+      "size": {
+        "lengthM": 3.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "distribution": "阿根廷",
+      "clade": "恐龙总目，蜥臀目，兽脚类，艾雷拉龙科",
+      "namedBy": "Reig (1963)",
+      "typeSpecies": "ischigualastensis",
+      "intro": "艾雷拉龙是晚三叠世的早期恐龙，化石发现于阿根廷。伦敦自然史博物馆目录记其体长约 3 米，食性为肉食，并将其归入兽脚类艾雷拉龙科。该馆此页没有给出体重，本条体型栏因此只写长度。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Herrerasaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/herrerasaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "coelophysis-bauri",
+      "nameZh": "腔骨龙",
+      "nameSci": "Coelophysis bauri",
+      "aliases": [],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世（模式种 C. bauri；该馆目录所给 225–190 Ma 跨度可能包含曾归入本属的其他种）",
+      "sizeText": "长约 2 米，重约 27 千克",
+      "size": {
+        "lengthM": 2.0,
+        "massKg": 27,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "distribution": "美国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，腔骨龙超科，腔骨龙科",
+      "namedBy": null,
+      "typeSpecies": "bauri",
+      "intro": "腔骨龙是体型轻盈、两足行走的肉食恐龙，肢骨中空，适合快速追捕小型脊椎动物。伦敦自然史博物馆目录给出的体型约为长 2 米、重 27 千克。本条目对应模式种 C. bauri，分布先写美国。该馆目录还把南非、津巴布韦列入发现地，这往往和曾经归入腔骨龙的其他种有关，不能直接当成模式种的分布。早年有标本被解释成成体腹腔里有幼体、可能同类相食，后来的分析认为那些骨头属于小型鳄类，这一说法已被推翻。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Coelophysis",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/coelophysis.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "plateosaurus",
+      "nameZh": "板龙",
+      "nameSci": "Plateosaurus",
+      "aliases": [],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世，约 210 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 7 米，重约 4 吨",
+      "size": {
+        "lengthM": 7.0,
+        "massKg": 4000,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "distribution": "法国、德国、瑞士",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，板龙科",
+      "namedBy": "Meyer (1837)",
+      "typeSpecies": "engelhardti（该馆目录仍列此名；种名有修订，本条属级先立，种名待核）",
+      "intro": "板龙是晚三叠世的大型植食恐龙，可以两足或四足行走，化石发现于法国、德国和瑞士。伦敦自然史博物馆目录给出的体型约为长 7 米、重 4 吨，并记载它有五指和粗大的拇指爪，可能用于取食或防御；德国的发现还被用来推测它可能群居。该馆仍将模式种写作 P. engelhardti，但种名后来有过修订，本条先立到属，种名待核。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Plateosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/plateosaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "liliensternus-liliensterni",
+      "nameZh": "利林斯滕龙",
+      "nameSci": "Liliensternus liliensterni",
+      "aliases": [
+        "利林龙"
+      ],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世，约 205–202 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 5 米",
+      "size": {
+        "lengthM": 5.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "distribution": "法国、德国（据该馆目录）",
+      "clade": "恐龙总目，蜥臀目，兽脚类，新兽脚类",
+      "namedBy": "Huene (1934)",
+      "typeSpecies": "liliensterni",
+      "intro": "利林斯滕龙是晚三叠世的肉食兽脚类，伦敦自然史博物馆目录记其体长约 5 米，生活年代约 205–202 Ma，发现地列为法国和德国。该馆此页没有给出体重，也没有更多解剖学说明，本条体型栏因此只写长度。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Liliensternus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/liliensternus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "dilophosaurus-wetherilli",
+      "nameZh": "双脊龙",
+      "nameSci": "Dilophosaurus wetherilli",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "早侏罗世，约 184 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 7 米，重约 400 千克",
+      "size": {
+        "lengthM": 7.0,
+        "massKg": 400,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "distribution": "美国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，新兽脚类",
+      "namedBy": null,
+      "typeSpecies": "wetherilli",
+      "intro": "双脊龙是早侏罗世的大型肉食恐龙，化石发现于美国，以头上的一对冠缘得名。伦敦自然史博物馆目录给出的体型约为长 7 米、重 400 千克。冠缘表面生前可能覆有角质，最可能用于辨认同类或求偶，强度不足以用于搏斗。电影里喷毒和颈部褶皱没有化石证据。上颌有明显缺口，早期曾被认为咬合力弱、只吃小动物或鱼；后来的研究认为颌部更结实，并有证据显示它可能捕食四足植食恐龙 Sarahsaurus。是否有羽毛，该馆认为目前还不能确定。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Dilophosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/dilophosaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "allosaurus-fragilis",
+      "nameZh": "异特龙",
+      "nameSci": "Allosaurus fragilis",
+      "aliases": [
+        "异龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 152–145 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 9.7 米，重约 2.7 吨",
+      "size": {
+        "lengthM": 9.7,
+        "massKg": 2700,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "distribution": "美国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，异特龙科",
+      "namedBy": "Marsh (1877)",
+      "typeSpecies": "fragilis",
+      "intro": "异特龙是晚侏罗世北美的大型肉食恐龙，两足行走，前肢三指，眼上方有短角。伦敦自然史博物馆目录给出的体型约为长 9.7 米、重 2.7 吨。剑龙化石上见过它的齿痕，大型蜥脚类残骸上也有它可能食腐的证据；是否成群捕猎不能确定，同一地点的多个标本也可以有别的解释，有的骨头上还有同类咬痕。它和暴龙同为各自时代的大型掠食者，但并不近缘，中间隔了数千万年。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Allosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/allosaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "ceratosaurus-nasicornis",
+      "nameZh": "角鼻龙",
+      "nameSci": "Ceratosaurus nasicornis",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 152–145 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 6–7 米，重约 980 千克",
+      "size": {
+        "lengthM": 7.0,
+        "lengthRangeM": [
+          6,
+          7
+        ],
+        "massKg": 980,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "distribution": "葡萄牙、美国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，角鼻龙类",
+      "namedBy": "Marsh (1884)",
+      "typeSpecies": "nasicornis",
+      "intro": "角鼻龙是晚侏罗世的肉食恐龙，吻部有角，背部有一排小的骨质装甲。伦敦自然史博物馆目录记其体长约 7 米、重约 980 千克，正文里也写科学家估为约 6–7 米；化石比同时代的异特龙少见。鼻角偏小、偏脆弱，该馆认为更可能用于展示或辨认同类，而不是搏斗。确定的发现地是美国和葡萄牙；非洲和南美的一些化石是否属于同一属，多数研究者并不接受。已知标本都是单独发现的，没有成群捕猎的证据。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Ceratosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/ceratosaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "stegosaurus-stenops",
+      "nameZh": "剑龙",
+      "nameSci": "Stegosaurus stenops",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 152–145 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 9 米",
+      "size": {
+        "lengthM": 9.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "distribution": "美国",
+      "clade": "恐龙总目，鸟臀目，甲龙形类，剑龙类，剑龙科",
+      "namedBy": "Marsh (1877)",
+      "typeSpeciesNote": "该馆目录属级模式种写作 armatus；本条按名录采用 S. stenops，该馆也记载了几乎完整的 S. stenops 标本",
+      "intro": "剑龙是晚侏罗世的大型、行动较慢的植食恐龙，化石发现于美国，可用尾端骨刺防御异特龙和角鼻龙一类的掠食者。伦敦自然史博物馆目录记其体长约 9 米，未给体重。背上的骨板长在皮肤里，并不直接连在骨骼上，用途仍无定论，可能与辨认、示警或调节体温有关。相对身体而言，它的头很小，该馆形容其脑大约只有李子大小。本条对应名录中的 S. stenops；该馆目录的属级模式种仍写作 S. armatus。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Stegosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpecies": null
+    },
+    {
+      "id": "kentrosaurus-aethiopicus",
+      "nameZh": "肯氏龙",
+      "nameSci": "Kentrosaurus aethiopicus",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 155–150 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 5 米",
+      "size": {
+        "lengthM": 5.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "distribution": "坦桑尼亚",
+      "clade": "恐龙总目，鸟臀目，甲龙形类，剑龙类，剑龙科",
+      "namedBy": "Hennig (1915)",
+      "typeSpecies": "aethiopicus",
+      "intro": "肯氏龙是晚侏罗世的植食剑龙类，化石发现于坦桑尼亚。伦敦自然史博物馆目录记其体长约 5 米，生活年代约 155–150 Ma。该馆此页没有给出体重，也没有更多形态说明，本条体型栏因此只写长度。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Kentrosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/kentrosaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "brachiosaurus-altithorax",
+      "nameZh": "腕龙",
+      "nameSci": "Brachiosaurus altithorax",
+      "aliases": [
+        "臂龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 152–145 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 22 米，重约 46.9 吨",
+      "size": {
+        "lengthM": 22.0,
+        "massKg": 46900,
+        "source": "NHM Dino Directory",
+        "notes": "现有化石可能并非完全成年，实际体型或略大；完整复原常参考近缘的非洲长颈鹿龙 Giraffatitan"
+      },
+      "diet": "植食",
+      "distribution": "美国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，蜥脚类，腕龙科",
+      "namedBy": "Riggs (1903)",
+      "typeSpecies": "altithorax",
+      "intro": "腕龙是晚侏罗世北美的高大植食蜥脚类，前肢长于后肢，身体前高后低，加上长颈，适合取食高处树叶。伦敦自然史博物馆目录记其长约 22 米、重约 46,900 千克。目前没有完整骨架，许多全身复原参考了曾经被当成腕龙、现在分开的非洲近缘属长颈鹿龙（Giraffatitan）。它不能咀嚼，植物整吞后在后肠发酵。该馆也提到，现有化石可能来自尚未完全长大的个体，真实体型或略大，但仍远小于阿根廷龙一类的巨龙类。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Brachiosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/brachiosaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "diplodocus-carnegii",
+      "nameZh": "梁龙",
+      "nameSci": "Diplodocus carnegii",
+      "aliases": [
+        "双梁龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 152–145 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 26 米，重约 15 吨",
+      "size": {
+        "lengthM": 26.0,
+        "massKg": 15000,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "distribution": "美国（莫里森组）",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，蜥脚类，梁龙科",
+      "namedBy": "Marsh (1878)",
+      "typeSpeciesNote": "该馆目录属级模式种写作 longus；本条按名录采用 D. carnegii",
+      "intro": "梁龙是晚侏罗世的长颈植食蜥脚类，伦敦自然史博物馆目录记其长约 26 米、重约 15 吨。迄今所有梁龙骨头都发现于美国的莫里森组，与异特龙、剑龙等同层。它的颈可够到高处和低处的植物，牙齿呈梳状，尾很长。属名「双梁」指尾下椎骨呈倒 V 形。本条对应名录中的 D. carnegii；该馆目录的属级模式种写作 D. longus。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Diplodocus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/diplodocus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpecies": null
+    },
+    {
+      "id": "archaeopteryx-lithographica",
+      "nameZh": "始祖鸟",
+      "nameSci": "Archaeopteryx lithographica",
+      "aliases": [
+        "Urvogel"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 149–145 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 0.5 米",
+      "size": {
+        "lengthM": 0.5,
+        "massKg": null,
+        "source": "NHM Dino Directory",
+        "notes": "该馆形容体型大约相当于喜鹊"
+      },
+      "diet": "肉食",
+      "distribution": "德国（索尔恩霍芬一带）",
+      "clade": "恐龙总目，蜥臀目，兽脚类，近鸟类，始祖鸟科",
+      "namedBy": "Mayer (1861)",
+      "typeSpecies": "lithographica",
+      "intro": "始祖鸟是晚侏罗世的小型、像鸟的兽脚类，化石全部来自德国索尔恩霍芬附近的石灰岩采石场。伦敦自然史博物馆目录记其长约 0.5 米，体型大约相当于喜鹊，食性为肉食，可能捕食小型爬行动物、哺乳动物或昆虫。它有宽阔的羽毛翅膀，但能否真正飞行、还是只能滑翔，仍不确定；与现生鸟类不同的是，它有利齿和长的骨质尾巴。它常被当作恐龙与鸟类之间的过渡化石，但不宜简单写成「第一只鸟」：该馆指出，近鸟龙、曙光鸟等可能在鸟类谱系上更靠前。德语俗称 Urvogel，意为「原始之鸟」。本条为检索加入此别名。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Archaeopteryx",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/archaeopteryx.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "tyrannosaurus-rex",
+      "nameZh": "暴龙",
+      "nameSci": "Tyrannosaurus rex",
+      "aliases": [
+        "霸王龙",
+        "T. rex"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 68–66 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 12 米，重约 5–7 吨；较大标本接近 13 米、逾 8 吨",
+      "size": {
+        "lengthM": 12.0,
+        "massKgRange": [
+          5000,
+          7000
+        ],
+        "heightAtHipM": [
+          3.5,
+          4.0
+        ],
+        "notes": "该馆称已知最大标本 Sue 与 Scotty 接近 13 米、超过 8000 千克",
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "distribution": "加拿大、美国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，暴龙超科，暴龙科",
+      "namedBy": "Osborn (1905)",
+      "typeSpecies": "rex",
+      "intro": "暴龙是晚白垩世的大型肉食恐龙，化石发现于加拿大和美国。伦敦自然史博物馆目录将常见体长估为约 12 米，体重约 5,000–7,000 千克，髋高约 3.5–4.0 米；已知较大标本（如 Sue、Scotty）接近 13 米、超过 8,000 千克。三角龙和埃德蒙顿龙化石上有它的齿痕，粪化石里也有碎骨，说明它能咬碎并吞下骨头。目前没有直接证据表明暴龙有羽毛；暴龙及其近缘的皮肤印痕显示有鳞。中文俗称「霸王龙」已写入检索别名。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Tyrannosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "triceratops-horridus",
+      "nameZh": "三角龙",
+      "nameSci": "Triceratops horridus",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 68–66 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 9 米，重约 10 吨",
+      "size": {
+        "lengthM": 9.0,
+        "massKg": 10000,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "distribution": "美国（据该馆目录）",
+      "clade": "恐龙总目，鸟臀目，角龙科，开角龙亚科",
+      "namedBy": "Marsh (1889)",
+      "typeSpecies": "horridus",
+      "intro": "三角龙是晚白垩世的大型植食角龙类，有三只角、喙和宽大的颈盾。伦敦自然史博物馆目录记其长约 9 米、重约 10 吨，发现地列为美国。目前一般认为有两种：T. horridus 和 T. prorsus。有标本的角被咬断后又愈合，齿痕与暴龙相符，说明至少有个体能在这类冲突中活下来；颈盾上的刺创还显示同类之间也会用角相斗。与许多角龙不同，三角龙化石通常是单独发现的，该馆据此推测它可能大部分时间独自活动。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Triceratops",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/triceratops.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "velociraptor-mongoliensis",
+      "nameZh": "伶盗龙",
+      "nameSci": "Velociraptor mongoliensis",
+      "aliases": [
+        "迅猛龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 74–70 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 1.8 米，重约 7 千克",
+      "size": {
+        "lengthM": 1.8,
+        "massKg": 7,
+        "source": "NHM Dino Directory",
+        "notes": "此为该馆目录数字；电影中的形象被放大，并较多参考了恐爪龙"
+      },
+      "diet": "肉食",
+      "distribution": "蒙古",
+      "clade": "恐龙总目，蜥臀目，兽脚类，驰龙科",
+      "namedBy": "Osborn (1924)",
+      "typeSpecies": "mongoliensis",
+      "intro": "伶盗龙是晚白垩世的小型肉食驰龙类，化石发现于蒙古。伦敦自然史博物馆目录记其长约 1.8 米、重约 7 千克。电影里的形象大约被放大了一倍，且较多参考了恐爪龙；该馆也指出，现在一般认为它有细密的羽毛状覆盖物。中文俗称「迅猛龙」已写入检索别名。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Velociraptor",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/velociraptor.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "spinosaurus-aegyptiacus",
+      "nameZh": "棘龙",
+      "nameSci": "Spinosaurus aegyptiacus",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 99–94 Ma（该馆目录年表如此；正文另写 99–93.5 Ma）",
+      "sizeText": "长约 14 米，重约 7.4 吨（不完整标本上的估计）",
+      "size": {
+        "lengthM": 14.0,
+        "massKg": 7400,
+        "source": "NHM Dino Directory",
+        "notes": "没有完整骨架，全长是估计值；形态与生活方式近年修订较多"
+      },
+      "diet": "鱼食 / 肉食",
+      "distribution": "埃及、摩洛哥",
+      "clade": "恐龙总目，蜥臀目，兽脚类，棘龙科",
+      "namedBy": "Stromer (1915)",
+      "typeSpecies": "aegyptiacus",
+      "intro": "棘龙是非洲的大型肉食恐龙，化石发现于埃及和摩洛哥。伦敦自然史博物馆目录记其长约 14 米、重约 7,400 千克，并强调没有完整骨架，全长只是估计；按这一长度，它比已知其他肉食恐龙更长，但后肢较短，髋高仍低于暴龙。颌部窄、近吻端有缺口，适于捕鱼，也可能吃其他恐龙。近年的复原认为它后肢较短、尾巴宽得像桨，可能在水边或水中度过不少时间，但游得有多少、主要在岸上还是水里，仍不清楚。1912 年的首批标本在第二次世界大战中被毁，解读后来变化很大，本条体型只采用该馆目录数字。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Spinosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/spinosaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "ankylosaurus-magniventris",
+      "nameZh": "甲龙",
+      "nameSci": "Ankylosaurus magniventris",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 68–66 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 8 米，重约 8 吨",
+      "size": {
+        "lengthM": 8.0,
+        "massKg": 8000,
+        "source": "NHM Dino Directory",
+        "notes": "尚无完整骨架，背甲排列也不完全确定"
+      },
+      "diet": "植食",
+      "distribution": "加拿大、美国",
+      "clade": "恐龙总目，鸟臀目，甲龙形类，甲龙类，甲龙科",
+      "namedBy": "Brown (1908)",
+      "typeSpecies": "magniventris",
+      "intro": "甲龙是晚白垩世北美的装甲植食恐龙，身体覆有骨板，尾端有沉重的锤状结构。伦敦自然史博物馆目录记其长约 8 米、重约 8,000 千克，发现于加拿大和美国，并指出它虽然最有名，但还没有完整骨架，背甲究竟如何排列也不完全清楚。尾锤多半用于防御大型掠食者，主要能左右横扫。它可能取食低处的蕨类、灌木和果实。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Ankylosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/ankylosaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "parasaurolophus-walkeri",
+      "nameZh": "副栉龙",
+      "nameSci": "Parasaurolophus walkeri",
+      "aliases": [
+        "副龙栉龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 77–73 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 9 米，重约 5 吨",
+      "size": {
+        "lengthM": 9.0,
+        "massKg": 5000,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "distribution": "加拿大、美国",
+      "clade": "恐龙总目，鸟臀目，鸟脚类，鸭嘴龙科，赖氏龙亚科",
+      "namedBy": "Parks (1922)",
+      "typeSpecies": "walkeri",
+      "intro": "副栉龙是晚白垩世北美的鸭嘴龙类，以中空的长头冠著名。伦敦自然史博物馆目录记其长约 9 米、重约 5,000 千克，发现于加拿大和美国。它多半以四足行走，也能抬起身体用后肢站立；皮肤印痕显示身体覆有粒状鳞。头冠里有从鼻孔通到顶端再折回的管道，可能用于辨认同类、发声或调节体温，具体用途还没有定论。已知有三个种，头冠形状和大小并不一样。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Parasaurolophus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/parasaurolophus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "iguanodon-bernissartensis",
+      "nameZh": "禽龙",
+      "nameSci": "Iguanodon bernissartensis",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 140–110 Ma（据该馆目录的属级年代范围；本条种名为 I. bernissartensis）",
+      "sizeText": "长约 10 米，重约 4 吨",
+      "size": {
+        "lengthM": 10.0,
+        "massKg": 4000,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "distribution": "比利时、英国",
+      "clade": "恐龙总目，鸟臀目，鸟脚类，禽龙类",
+      "namedBy": "Boulenger and van Beneden (1881)（该馆对 I. bernissartensis 的记载）",
+      "typeSpecies": "bernissartensis",
+      "intro": "禽龙是早白垩世的大型植食鸟脚类，可以两足或四足行走。伦敦自然史博物馆目录记其长约 10 米、重约 4,000 千克，发现地列为比利时和英国，并记载手上有粗大的拇指刺，可能用来抵御掠食者。本条对应模式种 I. bernissartensis；该馆给出的 140–110 Ma 是较宽的属级年代范围。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Iguanodon",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/iguanodon.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "carnotaurus-sastrei",
+      "nameZh": "食肉牛龙",
+      "nameSci": "Carnotaurus sastrei",
+      "aliases": [
+        "肉牛龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 71–69 Ma（该馆目录写作 69–71 million years ago）",
+      "sizeText": "长约 8 米",
+      "size": {
+        "lengthM": 8.0,
+        "massKg": null,
+        "source": "NHM Dino Directory",
+        "notes": "尚无完整的尾和后下肢，全身复原需参考近缘属"
+      },
+      "diet": "肉食",
+      "distribution": "阿根廷",
+      "clade": "恐龙总目，蜥臀目，兽脚类，角鼻龙类，阿贝力龙科",
+      "namedBy": "Bonaparte (1985)",
+      "typeSpecies": "sastrei",
+      "intro": "食肉牛龙是晚白垩世的肉食恐龙，化石只在阿根廷发现。伦敦自然史博物馆目录记其体长约 8 米，未给体重。它额头有两只角，吻部短而从正面看很窄，前肢很小；已有不少皮肤印痕，显示身体大部分覆鳞，该馆认为没有发现羽毛的证据。目前还没有找到它的尾巴和后下肢，全身复原需要参考近缘的阿贝力龙类。角的用途、以及它到底捕什么猎物，都还没有定论。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Carnotaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/carnotaurus.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "microraptor-zhaoianus",
+      "nameZh": "小盗龙",
+      "nameSci": "Microraptor zhaoianus",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 120 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 0.8 米，重约 1 千克",
+      "size": {
+        "lengthM": 0.8,
+        "massKg": 1,
+        "source": "NHM Dino Directory",
+        "notes": "该馆正文也提到约 77 厘米的说法，并指出是否为最小恐龙仍难下定论"
+      },
+      "diet": "肉食",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，驰龙科",
+      "namedBy": "Xu, Zhou and Wang (2000)",
+      "typeSpecies": "zhaoianus",
+      "intro": "小盗龙是早白垩世的小型、带羽毛的驰龙类，前肢和后肢都有翅膀，化石发现于中国。伦敦自然史博物馆目录记其长约 0.8 米、重约 1 千克，并说已发现大约 300 件标本。胃容物里见过哺乳动物骨头、鸟类残骸和鱼鳞，2019 年还在腹中发现过完整的蜥蜴。该馆称，2012 年的一件标本保存有色素细胞，显示羽毛可能呈亮黑色。它与伶盗龙同属驰龙类，但是否能像现生鸟类那样真正飞行，还是主要滑翔，研究仍有讨论。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Microraptor",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/microraptor.html"
+        }
+      ],
+      "dietNote": "",
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "therizinosaurus-cheloniformis",
+      "nameZh": "镰刀龙",
+      "nameSci": "Therizinosaurus cheloniformis",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 70 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 10 米",
+      "size": {
+        "lengthM": 10.0,
+        "massKg": null,
+        "source": "NHM Dino Directory",
+        "notes": "仅知部分臂、腿和肋骨，全身复原多依据近缘属"
+      },
+      "diet": "植食",
+      "dietNote": "该馆目录记为植食；已知材料很少，全身复原仍依赖近缘属。",
+      "distribution": "蒙古",
+      "clade": "恐龙总目，蜥臀目，兽脚类，镰刀龙超科，镰刀龙科",
+      "namedBy": "Maleev (1954)",
+      "typeSpecies": "cheloniformis",
+      "intro": "镰刀龙是晚白垩世的大型、两足行走的植食兽脚类，化石发现于蒙古。伦敦自然史博物馆目录记其长约 10 米，未给体重，并明确记为植食。它每只手有三指，爪子极大，该馆称手爪长约 50 厘米，可能是已知陆生动物中最长的；更可能用来把植物拉近，是否结实到能当武器还不清楚。目前只发现部分臂骨、腿骨和肋骨，全身复原多半依据近缘属，不能当成完整实测。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Therizinosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/therizinosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "agilisaurus-louderbacki",
+      "nameZh": "灵龙",
+      "nameSci": "Agilisaurus louderbacki",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 169–159 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 1.5 米",
+      "size": {
+        "lengthM": 1.5,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，鸟脚类",
+      "namedBy": "Peng (1990)",
+      "typeSpecies": "louderbacki",
+      "intro": "灵龙是晚侏罗世的小型植食恐龙，化石发现于中国。伦敦自然史博物馆目录记其长约 1.5 米，食性为植食，并将其归入鸟脚类。该馆此页记载它有头骨和近乎完整的骨架。属名在该馆目录中释义为「敏捷的蜥蜴」。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Agilisaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/agilisaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "anchiornis-huxleyi",
+      "nameZh": "近鸟龙",
+      "nameSci": "Anchiornis huxleyi",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 165–153 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 0.6 米",
+      "size": {
+        "lengthM": 0.6,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，近鸟类",
+      "namedBy": "Xu, Zhang, Hou and Hu (2009)",
+      "typeSpecies": "huxleyi",
+      "intro": "近鸟龙是晚侏罗世体型约如乌鸦的带羽毛兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 0.6 米，食性为肉食，并写它有许多细小弯曲的牙齿，食物包括小型蜥蜴和鱼，能两足行走，也能滑翔。该馆称它前后肢都有飞羽，有人把它看作四翼恐龙，但后肢翅膀在空中作用可能不大；翅膀比同时期的始祖鸟更小，未必能拍翅飞行，更可能是滑翔。化石里见过蜥蜴骨头和鱼鳞，而且出现在现生鸟类也会吐出的那种难消化团块中，该馆称它是已知最早会形成这类团块的鸟类近亲。有标本保存了色素：一项研究认为它大体黑灰，头上有红棕色羽冠、面部有褐色斑点，另一件标本则未见红棕色，原因仍有多种解释。该馆指出，它与早期鸟类很近，但本身不是鸟，后来的研究更倾向于把它看作鸟类谱系的近亲，而不是直接祖先。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Anchiornis",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/anchiornis.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "archaeoceratops-oshimai",
+      "nameZh": "古角龙",
+      "nameSci": "Archaeoceratops oshimai",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 121–99 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 1.3 米",
+      "size": {
+        "lengthM": 1.3,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，角龙类，新角龙类",
+      "namedBy": "Dong and Azuma (1987)",
+      "typeSpecies": "oshimai",
+      "intro": "古角龙是早白垩世的小型植食角龙类，化石发现于中国。伦敦自然史博物馆目录记其长约 1.3 米，食性为植食。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Archaeoceratops",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/archaeoceratops.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "bactrosaurus-johnsoni",
+      "nameZh": "巴克龙",
+      "nameSci": "Bactrosaurus johnsoni",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 84–71 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 6 米",
+      "size": {
+        "lengthM": 6.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，鸟脚类，鸭嘴龙科",
+      "namedBy": "Gilmore (1933)",
+      "typeSpecies": "johnsoni",
+      "intro": "巴克龙是晚白垩世的植食鸟脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 6 米，食性为植食，并将其归入鸭嘴龙科。该馆记载至少 12 个个体的头骨碎片和头后骨骼，从幼年到成年都有。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Bactrosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/bactrosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "beipiaosaurus-inexpectus",
+      "nameZh": "北票龙",
+      "nameSci": "Beipiaosaurus inexpectus",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 127–121 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 2 米",
+      "size": {
+        "lengthM": 2.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "杂食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，镰刀龙超科",
+      "namedBy": "Xu, Tang and Wang (1999)",
+      "typeSpecies": "inexpectus",
+      "intro": "北票龙是早白垩世的兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 2 米，食性为杂食，并将其归入镰刀龙超科。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Beipiaosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/beipiaosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "bellusaurus-sui",
+      "nameZh": "巧龙",
+      "nameSci": "Bellusaurus sui",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 180–159 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 5 米",
+      "size": {
+        "lengthM": 5.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，蜥脚类，大鼻龙类",
+      "namedBy": "Dong and Azuma (1990)",
+      "typeSpecies": "sui",
+      "intro": "巧龙是中侏罗世的植食蜥脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 5 米，食性为植食。该馆记载有 17 具不完整骨架，其中包含幼年个体。中文名按汉语通行写法作「巧龙」，不用「美丽龙」。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Bellusaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/bellusaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "caudipteryx-zoui",
+      "nameZh": "尾羽龙",
+      "nameSci": "Caudipteryx zoui",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 125–122 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 1 米，重约 2 千克",
+      "size": {
+        "lengthM": 1.0,
+        "massKg": 2.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "杂食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，偷蛋龙类，尾羽龙科",
+      "namedBy": "Ji, Currie, Norell and Ji (1998)",
+      "typeSpecies": "zoui",
+      "intro": "尾羽龙是早白垩世的小型兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 1 米、重约 2 千克，食性为杂食。该馆称它生活在始祖鸟之后，尾端有扇状羽毛，牙齿细弱，且只见于上颌前端、向外指；标本中见过胃石。该馆正文还写它很可能吃昆虫，也许也吃植物。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Caudipteryx",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/caudipteryx.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "chaoyangsaurus-youngi",
+      "nameZh": "朝阳龙",
+      "nameSci": "Chaoyangsaurus youngi",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 152–145 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 1.1 米",
+      "size": {
+        "lengthM": 1.1,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，角龙类，新角龙类",
+      "namedBy": "Zhao, Cheng and Xu (1999)",
+      "typeSpecies": "youngi",
+      "intro": "朝阳龙是晚侏罗世的植食角龙类，化石发现于中国。伦敦自然史博物馆目录记其长约 1.1 米，食性为植食。该馆此页称它是已知最早的角龙类；同目录隐龙条目也有类似说法，且所给年代更早，本条不把「最早」写成定论。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Chaoyangsaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/chaoyangsaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "chinshakiangosaurus-zhongheensis",
+      "nameZh": "金沙江龙",
+      "nameSci": "Chinshakiangosaurus zhongheensis",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 159–142 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 11 米",
+      "size": {
+        "lengthM": 11.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，蜥脚类",
+      "namedBy": "Yeh (1975)",
+      "typeSpecies": "zhongheensis",
+      "intro": "金沙江龙是晚侏罗世的植食蜥脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 11 米，食性为植食。该馆称它只以一件残破骨架为人所知。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Chinshakiangosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/chinshakiangosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "chungkingosaurus-jiangbeiensis",
+      "nameZh": "重庆龙",
+      "nameSci": "Chungkingosaurus jiangbeiensis",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 159–142 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 4 米",
+      "size": {
+        "lengthM": 4.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，甲龙形类，剑龙类，剑龙科",
+      "namedBy": "Dong, Zhou and Zhang (1983)",
+      "typeSpecies": "jiangbeiensis",
+      "intro": "重庆龙是晚侏罗世的植食剑龙类，化石发现于中国。伦敦自然史博物馆目录记其长约 4 米，食性为植食，并将其归入剑龙科。该馆称已知部分头骨和部分骨架。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Chungkingosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/chungkingosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "confuciusornis-sanctus",
+      "nameZh": "孔子鸟",
+      "nameSci": "Confuciusornis sanctus",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 127–121 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 0.3 米",
+      "size": {
+        "lengthM": 0.3,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，鸟翼类，孔子鸟科（该馆目录还列到今鸟类等，位置后来常有讨论）",
+      "namedBy": "Hou, Zhou, Gu and Zhang (1995)",
+      "typeSpecies": "sanctus",
+      "intro": "孔子鸟是早白垩世的小型、像鸟的兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 0.3 米，食性为肉食，并将其归入孔子鸟科。该馆此页正文几乎只有信息栏，简介先按栏内事实写。本目录将它与始祖鸟一并收入，作为有羽毛、接近鸟类的化石种类。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Confuciusornis",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/confuciusornis.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "datousaurus-bashanensis",
+      "nameZh": "酋龙",
+      "nameSci": "Datousaurus bashanensis",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 170 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 15 米",
+      "size": {
+        "lengthM": 15.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，蜥脚类",
+      "namedBy": "Dong and Tang (1984)",
+      "typeSpecies": "bashanensis",
+      "intro": "酋龙是中侏罗世的植食蜥脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 15 米，食性为植食。该馆此页正文几乎只有信息栏，简介先按栏内事实写。中文名按汉语通行写法作「酋龙」，不用「大头龙」。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Datousaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/datousaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "euhelopus-zdanskyi",
+      "nameZh": "盘足龙",
+      "nameSci": "Euhelopus zdanskyi",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 154–142 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 10 米",
+      "size": {
+        "lengthM": 10.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，蜥脚类，真蜥脚类",
+      "namedBy": "Wiman (1929)",
+      "typeSpecies": "zdanskyi",
+      "intro": "盘足龙是晚侏罗世的植食蜥脚类，化石发现于中国。伦敦自然史博物馆目录将时代记为晚侏罗世，体长约 10 米，食性为植食。该馆记载有头骨和部分头后骨架。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Euhelopus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/euhelopus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "gasosaurus-constructus",
+      "nameZh": "气龙",
+      "nameSci": "Gasosaurus constructus",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 170–160 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 4 米",
+      "size": {
+        "lengthM": 4.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，新兽脚类",
+      "namedBy": "Dong and Tang (1985)",
+      "typeSpecies": "constructus",
+      "intro": "气龙是中侏罗世的肉食兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 4 米，食性为肉食。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Gasosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/gasosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "gigantoraptor-erlianensis",
+      "nameZh": "巨盗龙",
+      "nameSci": "Gigantoraptor erlianensis",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 96 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 8 米，重约 2 吨",
+      "size": {
+        "lengthM": 8.0,
+        "massKg": 2000.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "杂食",
+      "dietNote": "",
+      "distribution": "蒙古",
+      "clade": "恐龙总目，蜥臀目，兽脚类，偷蛋龙类，近颌龙科（分类栏列至近颌龙科，正文将其归入偷蛋龙类）",
+      "namedBy": "Xu, Tan, Wang, Zhao and Tan (2007)",
+      "typeSpecies": "erlianensis",
+      "intro": "巨盗龙是晚白垩世体型最大的已知偷蛋龙类，化石发现于蒙古。伦敦自然史博物馆目录记其长约 8 米、重约 2 吨，食性为杂食；信息栏还写它有喙无齿，食物是植物，也可能有肉。该馆称完整头骨未知，只见到下颌，是否有羽毛也不清楚。目前只发现一件标本，估计死亡时约 12 岁；发现时一块巨大腿骨起初被当成蜥脚类，徐星在拍摄纪录片时挖出后才认出是大型兽脚类。该馆正文把发现地说成「今内蒙古」，信息条仍按该馆「发现于」栏写作蒙古。名称里的 raptor 并不表示它属于驰龙类。同地还记有阿莱龙、索尼德龙，以及巴克龙、吉尔莫龙等鸭嘴龙类。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Gigantoraptor",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/gigantoraptor.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "guanlong-wucaii",
+      "nameZh": "冠龙",
+      "nameSci": "Guanlong wucaii",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 159–154 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 3 米",
+      "size": {
+        "lengthM": 3.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，暴龙超科",
+      "namedBy": "Xu, Clark, Forster, Norell, Erickson, Eberth, Jia and Zhao (2006)",
+      "typeSpecies": "wucaii",
+      "intro": "冠龙是晚侏罗世的肉食兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 3 米，食性为肉食，并将其归入暴龙超科。该馆称它头上有充气的冠饰，是已知最早的暴龙超类恐龙。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Guanlong",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/guanlong.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "huayangosaurus-taibaii",
+      "nameZh": "华阳龙",
+      "nameSci": "Huayangosaurus taibaii",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 170–160 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 4.5 米",
+      "size": {
+        "lengthM": 4.5,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，甲龙形类，剑龙类，华阳龙科",
+      "namedBy": "Dong, Tang and Zhou (1982)",
+      "typeSpecies": "taibaii",
+      "intro": "华阳龙是中侏罗世的植食剑龙类，化石发现于中国。伦敦自然史博物馆目录记其长约 4.5 米，食性为植食，并将其归入华阳龙科。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Huayangosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/huayangosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "jinzhousaurus-yangi",
+      "nameZh": "锦州龙",
+      "nameSci": "Jinzhousaurus yangi",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 127–121 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "",
+      "size": {
+        "lengthM": null,
+        "massKg": null,
+        "source": "NHM Dino Directory",
+        "notes": "该馆此页没有给出体长或体重，本条体型栏先空着"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，鸟脚类，禽龙超科",
+      "namedBy": "Wang and Xu (2001)",
+      "typeSpecies": "yangi",
+      "intro": "锦州龙是早白垩世的植食鸟脚类，化石发现于中国。伦敦自然史博物馆目录此页没有给出体长或体重，本条体型栏先空着。该馆记载有近乎完整的头骨和部分头后骨骼。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Jinzhousaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/jinzhousaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "liaoceratops-yanzigouensis",
+      "nameZh": "辽宁角龙",
+      "nameSci": "Liaoceratops yanzigouensis",
+      "aliases": [
+        "辽角龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 127–121 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "",
+      "size": {
+        "lengthM": null,
+        "massKg": null,
+        "source": "NHM Dino Directory",
+        "notes": "该馆此页没有给出体长或体重，本条体型栏先空着"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，角龙类，新角龙类",
+      "namedBy": "Xu, Makovicky, Wang, Norell and You (2002)",
+      "typeSpecies": "yanzigouensis",
+      "intro": "辽宁角龙是早白垩世的植食角龙类，化石发现于中国。伦敦自然史博物馆目录此页没有给出体长或体重，本条体型栏先空着。该馆记载有两件近乎完整的头骨。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Liaoceratops",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/liaoceratops.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "lufengosaurus-huenei",
+      "nameZh": "禄丰龙",
+      "nameSci": "Lufengosaurus huenei",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "早侏罗世，约 200–195 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 6 米",
+      "size": {
+        "lengthM": 6.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，板龙科（该馆目录仍作原蜥脚类）",
+      "namedBy": "Young (1941)",
+      "typeSpecies": "huenei",
+      "intro": "禄丰龙是早侏罗世的植食蜥脚形类，化石发现于中国。伦敦自然史博物馆目录记其长约 6 米，食性为植食，并将其归入板龙科。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Lufengosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/lufengosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "mamenchisaurus-constructus",
+      "nameZh": "马门溪龙",
+      "nameSci": "Mamenchisaurus constructus",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 155–145 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 22 米",
+      "size": {
+        "lengthM": 22.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，蜥脚类，真蜥脚类",
+      "namedBy": "Young (1954)",
+      "typeSpecies": "constructus",
+      "intro": "马门溪龙是晚侏罗世的植食蜥脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 22 米，食性为植食。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Mamenchisaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/mamenchisaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "monolophosaurus-jiangi",
+      "nameZh": "单冠龙",
+      "nameSci": "Monolophosaurus jiangi",
+      "aliases": [
+        "单脊龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 180–159 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 5.7 米",
+      "size": {
+        "lengthM": 5.7,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，新兽脚类",
+      "namedBy": "Zhao and Currie (1993)",
+      "typeSpecies": "jiangi",
+      "intro": "单冠龙是中侏罗世的肉食兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 5.7 米，食性为肉食。该馆称它头上有长的骨质冠，可能用于展示。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Monolophosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/monolophosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "nanshiungosaurus-brevispinus",
+      "nameZh": "南雄龙",
+      "nameSci": "Nanshiungosaurus brevispinus",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 84–71 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 4.4 米",
+      "size": {
+        "lengthM": 4.4,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "杂食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，镰刀龙超科，镰刀龙科",
+      "namedBy": "Dong (1979)",
+      "typeSpecies": "brevispinus",
+      "intro": "南雄龙是晚白垩世的兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 4.4 米，食性为杂食，并将其归入镰刀龙科。该馆称只发现脊椎和骨盆，没有头骨，复原中的头形是参照相近种类。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Nanshiungosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/nanshiungosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "omeisaurus-junghsiensis",
+      "nameZh": "峨嵋龙",
+      "nameSci": "Omeisaurus junghsiensis",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 169–159 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 20 米",
+      "size": {
+        "lengthM": 20.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，蜥脚类，真蜥脚类",
+      "namedBy": "Young (1939)",
+      "typeSpecies": "junghsiensis",
+      "intro": "峨嵋龙是中侏罗世的植食蜥脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 20 米，食性为植食。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Omeisaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/omeisaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "probactrosaurus-gobiensis",
+      "nameZh": "原巴克龙",
+      "nameSci": "Probactrosaurus gobiensis",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 121–99 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 6 米",
+      "size": {
+        "lengthM": 6.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，鸟脚类，禽龙超科",
+      "namedBy": "Rozhdestvensky (1966)",
+      "typeSpecies": "gobiensis",
+      "intro": "原巴克龙是早白垩世的植食鸟脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 6 米，食性为植食。该馆此页正文几乎只有信息栏，简介先按栏内事实写。属名在该馆目录中释义为「在巴克龙之前」。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Probactrosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/probactrosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "psittacosaurus-mongoliensis",
+      "nameZh": "鹦鹉嘴龙",
+      "nameSci": "Psittacosaurus mongoliensis",
+      "aliases": [
+        "鹦鹉龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 120–100 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 2 米，重约 50 千克",
+      "size": {
+        "lengthM": 2.0,
+        "massKg": 50.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国、蒙古、俄罗斯",
+      "clade": "恐龙总目，鸟臀目，角龙类，鹦鹉嘴龙科",
+      "namedBy": "Osborn (1923)",
+      "typeSpecies": "mongoliensis",
+      "intro": "鹦鹉嘴龙是早白垩世的植食角龙类。伦敦自然史博物馆目录记其长约 2 米、重约 50 千克，食性为植食，能两足或四足行走，有喙；「发现于」栏列为中国、蒙古、俄罗斯。模式种 P. mongoliensis 出自蒙古，后增的许多种出自中国。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Psittacosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/psittacosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": "模式种 P. mongoliensis 出自蒙古；该馆目录把中国、蒙古、俄罗斯都列入发现地，后增的许多种出自中国。"
+    },
+    {
+      "id": "shantungosaurus-giganteus",
+      "nameZh": "山东龙",
+      "nameSci": "Shantungosaurus giganteus",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 78–74 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 15 米",
+      "size": {
+        "lengthM": 15.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，鸟脚类，鸭嘴龙科，鸭嘴龙亚科",
+      "namedBy": "Hu (1973)",
+      "typeSpecies": "giganteus",
+      "intro": "山东龙是晚白垩世的植食鸭嘴龙类，化石发现于中国。伦敦自然史博物馆目录记其长约 15 米，食性为植食，并将其归入鸭嘴龙科。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Shantungosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/shantungosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "shunosaurus-lii",
+      "nameZh": "蜀龙",
+      "nameSci": "Shunosaurus lii",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 170–160 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 10 米",
+      "size": {
+        "lengthM": 10.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，蜥脚类，真蜥脚类",
+      "namedBy": "Dong, Zhou and Zhang (1983)",
+      "typeSpecies": "lii",
+      "intro": "蜀龙是中侏罗世的植食蜥脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 10 米，食性为植食。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Shunosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/shunosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "sinocalliopteryx-gigas",
+      "nameZh": "中华丽羽龙",
+      "nameSci": "Sinocalliopteryx gigas",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 125 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 2.4 米",
+      "size": {
+        "lengthM": 2.4,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目（该馆目录未列到科）",
+      "namedBy": "Ji, Ji, Lü and Yuan (2007)",
+      "typeSpecies": "gigas",
+      "intro": "中华丽羽龙是早白垩世的肉食兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 2.4 米，食性为肉食；分类栏只列到蜥臀目，本条不补未出现的科名。该馆称已知一件完整骨架，并保存有丝状皮肤衍生物（毛发状的「原羽」）；腹腔里见过驰龙类的部分腿骨，也见过胃石。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Sinocalliopteryx",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/sinocalliopteryx.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "sinornithosaurus-millenii",
+      "nameZh": "中国鸟龙",
+      "nameSci": "Sinornithosaurus millenii",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 122–120 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 2 米",
+      "size": {
+        "lengthM": 2.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，驰龙科",
+      "namedBy": "Xu, Wang and Wu (1999)",
+      "typeSpecies": "millenii",
+      "intro": "中国鸟龙是早白垩世的肉食兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 2 米，食性为肉食，并将其归入驰龙科。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Sinornithosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/sinornithosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "sinosauropteryx-prima",
+      "nameZh": "中华龙鸟",
+      "nameSci": "Sinosauropteryx prima",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 125–122 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 1.1 米",
+      "size": {
+        "lengthM": 1.1,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，美颌龙科",
+      "namedBy": "Ji and Ji (1996)",
+      "typeSpecies": "prima",
+      "intro": "中华龙鸟是早白垩世的小型肉食兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 1.1 米，食性为肉食，食物包括小型动物，如哺乳动物和蜥蜴。该馆称季氏在 1996 年发现首批标本。羽毛印痕一度被怀疑是胶原纤维，该馆称后来的研究排除了这一解释。一件标本胃中保存了小型蜥蜴；另一件被部分研究者认为可能是中华龙鸟的骨架，腹中有哺乳动物骨头，其中张和兽踝部有类似鸭嘴兽的距，该馆写这也许表示它有毒。色素研究表明它大体红棕色，尾巴有深浅相间的环带，可能还有浅色腹部，属于逆阴影伪装。该馆还写它与羽王龙、北票龙、鹦鹉嘴龙等生活在同一时期的环境中。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Sinosauropteryx",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/sinosauropteryx.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "sinraptor-hepingensis",
+      "nameZh": "中华盗龙",
+      "nameSci": "Sinraptor hepingensis",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 169–142 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 7.6 米",
+      "size": {
+        "lengthM": 7.6,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，中华盗龙科",
+      "namedBy": "Gao (1992)",
+      "typeSpecies": "hepingensis",
+      "intro": "中华盗龙是中侏罗世的肉食兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 7.6 米，食性为肉食，并将其归入中华盗龙科。该馆称已发现近乎完整的骨架。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Sinraptor",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/sinraptor.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "tanius-sinensis",
+      "nameZh": "谭氏龙",
+      "nameSci": "Tanius sinensis",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 89–66 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "",
+      "size": {
+        "lengthM": null,
+        "massKg": null,
+        "source": "NHM Dino Directory",
+        "notes": "该馆此页没有给出体长或体重，本条体型栏先空着"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，鸟脚类，鸭嘴龙科",
+      "namedBy": "Wiman (1929)",
+      "typeSpecies": "sinensis",
+      "intro": "谭氏龙是晚白垩世的植食鸟脚类，化石发现于中国，该馆将其归入鸭嘴龙科。此页没有给出体长或体重，本条体型栏先空着。该馆记载有头骨和头后骨骼。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Tanius",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/tanius.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "tsintaosaurus-spinorhinus",
+      "nameZh": "青岛龙",
+      "nameSci": "Tsintaosaurus spinorhinus",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 84–71 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 12 米",
+      "size": {
+        "lengthM": 12.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，鸟脚类，鸭嘴龙科，赖氏龙亚科",
+      "namedBy": "Young (1958)",
+      "typeSpecies": "spinorhinus",
+      "intro": "青岛龙是晚白垩世的植食鸭嘴龙类，化石发现于中国。伦敦自然史博物馆目录记其长约 12 米，食性为植食，并将其归入赖氏龙亚科。该馆记载有头骨和部分骨架。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Tsintaosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/tsintaosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "tuojiangosaurus-multispinus",
+      "nameZh": "沱江龙",
+      "nameSci": "Tuojiangosaurus multispinus",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 157–154 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 7 米，重约 1.5 吨",
+      "size": {
+        "lengthM": 7.0,
+        "massKg": 1500.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，甲龙形类，剑龙类，剑龙科",
+      "namedBy": "Dong, Li, Zhou and Zhang (1973)",
+      "typeSpecies": "multispinus",
+      "intro": "沱江龙是晚侏罗世的植食剑龙类，化石发现于中国。伦敦自然史博物馆目录记其长约 7 米、重约 1.5 吨，食性为植食；信息栏还写牙齿细小、适于剪截，食物是嫩芽和蕨类，四足行走。该馆此页几乎没有更长的正文。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Tuojiangosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/tuojiangosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "yangchuanosaurus-shangyouensis",
+      "nameZh": "永川龙",
+      "nameSci": "Yangchuanosaurus shangyouensis",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 160–144 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 10 米",
+      "size": {
+        "lengthM": 10.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，中华盗龙科",
+      "namedBy": "Dong, Chang, Li and Zhou (1978)",
+      "typeSpecies": "shangyouensis",
+      "intro": "永川龙是晚侏罗世的肉食兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 10 米，食性为肉食，并将其归入中华盗龙科。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Yangchuanosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/yangchuanosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "yimenosaurus-youngi",
+      "nameZh": "易门龙",
+      "nameSci": "Yimenosaurus youngi",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "早侏罗世，约 195–190 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 9 米",
+      "size": {
+        "lengthM": 9.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类（该馆目录仍作原蜥脚类）",
+      "namedBy": "Bai, Yang and Wang (1990)",
+      "typeSpecies": "youngi",
+      "intro": "易门龙是早侏罗世的植食蜥脚形类，化石发现于中国。伦敦自然史博物馆目录记其长约 9 米，食性为植食。该馆称有 10 具不完整骨架和一件头骨，对它了解较多。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Yimenosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/yimenosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "yinlong-downsi",
+      "nameZh": "隐龙",
+      "nameSci": "Yinlong downsi",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 159–154 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 1.2 米",
+      "size": {
+        "lengthM": 1.2,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，鸟臀目，角龙类",
+      "namedBy": "Xu, Forster, Clark and Mo (2006)",
+      "typeSpecies": "downsi",
+      "intro": "隐龙是中侏罗世的植食角龙类，化石发现于中国。伦敦自然史博物馆目录记其长约 1.2 米，食性为植食。该馆称它是已知最早的角龙类，同时具有角龙类、肿头龙类和异齿龙类的特征。同目录朝阳龙条目也有「最早角龙类」的说法，但朝阳龙所给年代更晚，本条不把「最早」写成定论。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Yinlong",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/yinlong.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "yunnanosaurus-huangi",
+      "nameZh": "云南龙",
+      "nameSci": "Yunnanosaurus huangi",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "早侏罗世，约 205–190 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 7 米",
+      "size": {
+        "lengthM": 7.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "杂食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，板龙类（该馆目录仍作原蜥脚类）",
+      "namedBy": "Young (1942)",
+      "typeSpecies": "huangi",
+      "intro": "云南龙是早侏罗世的蜥脚形类，化石发现于中国。伦敦自然史博物馆目录记其长约 7 米，食性为杂食。该馆记载已发现 20 具骨架，包括成年和幼年标本。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Yunnanosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/yunnanosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "yutyrannus-huali",
+      "nameZh": "羽王龙",
+      "nameSci": "Yutyrannus huali",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 125 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 7.5 米，重约 1.1 吨",
+      "size": {
+        "lengthM": 7.5,
+        "massKg": 1100.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "中国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，暴龙超科",
+      "namedBy": "Xu 等 (2012)",
+      "typeSpecies": "huali",
+      "intro": "羽王龙是早白垩世的大型肉食兽脚类，化石发现于中国。伦敦自然史博物馆目录记其长约 7.5 米、重约 1,100 千克，是早期暴龙超类成员。该馆称已发现三具骨架，其中两具较小的几乎完整，因此对成年体长较有把握；它仍远小于体长可超过 12 米的暴龙。与后来的暴龙不同，它前肢较长，每手三指，头上有浅冠，眼附近有两只短角。骨骼上有多处羽毛印痕，该馆称它是目前能确定有羽毛的体型最大的恐龙，是否全身覆羽仍不能完全肯定，但因印痕分布较广，显得很可能。标本来自化石商，据说出自辽宁采石场，精确地点不明，因此生活环境不能完全确定；该馆认为较可能是树木、湖泊较多、常有火山活动、气候偏凉（约 10℃）的地区，这也许能解释它需要羽毛。三具标本一起出土，有人据此推测它可能集群捕猎大型蜥脚类，这只是一种看法。种名 huali 在该馆目录中对应汉语「华丽」。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Yutyrannus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/yutyrannus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "apatosaurus-ajax",
+      "nameZh": "迷惑龙",
+      "nameSci": "Apatosaurus ajax",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 152–145 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 21 米",
+      "size": {
+        "lengthM": 21.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "美国",
+      "clade": "恐龙总目，蜥臀目，蜥脚形类，蜥脚类，梁龙科",
+      "namedBy": "Marsh (1877)",
+      "typeSpecies": "ajax",
+      "intro": "迷惑龙是晚侏罗世的大型植食蜥脚类，化石发现于美国。伦敦自然史博物馆目录记其长约 21 米，食性为植食。该馆称它生活在莫里森组一带，与剑龙、梁龙、异特龙共存；幼体大约 10 年长到成年体型；可能用细长的尾巴抽打，体型本身也能吓退较小的捕食者，群居则提供额外保护。属名意为「迷惑的蜥蜴」，因部分骨骼起初容易和海生爬行类混淆。该馆写道，一百多年里多数研究者不再使用「雷龙」这一名称，以为与迷惑龙是同物；2015 年的研究又认为两者是相近但分开的属。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Apatosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/apatosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "compsognathus-longipes",
+      "nameZh": "美颌龙",
+      "nameSci": "Compsognathus longipes",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 145–140 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 0.7 米，重约 3 千克",
+      "size": {
+        "lengthM": 0.7,
+        "massKg": 3.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "法国、德国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，美颌龙科",
+      "namedBy": "Wagner (1859)",
+      "typeSpecies": "longipes",
+      "intro": "美颌龙是晚侏罗世的小型肉食兽脚类，化石发现于法国、德国。伦敦自然史博物馆目录记其长约 0.7 米、重约 3 千克，食性为肉食，牙齿锋利，食物为脊椎动物，两足行走。该馆此页正文几乎只有信息栏，简介先按栏内事实写。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Compsognathus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/compsognathus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "megalosaurus-bucklandii",
+      "nameZh": "斑龙",
+      "nameSci": "Megalosaurus bucklandii",
+      "aliases": [],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 166 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 6 米",
+      "size": {
+        "lengthM": 6.0,
+        "massKg": null,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "英国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，斑龙科",
+      "namedBy": "Mantell (1827)（该馆信息栏如此；同页正文记 1824 年由 Buckland 命名）",
+      "typeSpecies": "bucklandii",
+      "intro": "斑龙是中侏罗世的肉食兽脚类，化石发现于英国。该馆信息栏记长约 6 米、时代约 166 Ma；同页正文把生存时段写得更细，为巴通期，约 168–165 Ma，并称目前还没有在其他时代的岩石里发现它的化石。信息栏将命名人记为 Mantell (1827)；同页正文则写 1824 年由牛津大学的 Buckland 命名，是第一种获得学名的恐龙，且早于 1842 年「恐龙」一词的出现。该馆还回顾：维多利亚时期曾估计长达 20 米，Owen 在 1842 年估计约 9 米，现今看法更接近 6 米。完整骨架尚未发现。历史上许多化石曾被归入本属，该馆称现在一般认为只有模式种 M. bucklandii。正文还提到它曾常与禽龙画在一起，但两者并不同时；羽毛有无不能确定。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Megalosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/megalosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "deinonychus-antirrhopus",
+      "nameZh": "恐爪龙",
+      "nameSci": "Deinonychus antirrhopus",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 115–108 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 3.4 米，重约 100 千克",
+      "size": {
+        "lengthM": 3.4,
+        "massKg": 100.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "美国",
+      "clade": "恐龙总目，蜥臀目，兽脚类，驰龙科",
+      "namedBy": "Ostrom (1969)",
+      "typeSpecies": "antirrhopus",
+      "intro": "恐爪龙是早白垩世的肉食兽脚类，化石发现于美国。伦敦自然史博物馆目录记其长约 3.4 米、重约 100 千克；信息栏还写牙齿向后弯曲，食物包括植食恐龙和其他脊椎动物（如哺乳动物）。第二趾有镰刀状大爪，不用时抬离地面以保持锋利。种名 antirrhopus 意为「配重」，因其尾巴长而硬，有助于平衡。该馆强调口语里的「raptor」并不是正式分类名，恐爪龙与伶盗龙同属驰龙类。小说和电影《侏罗纪公园》里的「伶盗龙」体型，其实更多参照了更大的恐爪龙。尚未发现它有羽毛的直接证据，但该馆认为鉴于近缘种类（包括伶盗龙）已确认有羽毛，它很可能也有。Ostrom 与 Meyer 于 1964 年在蒙大拿南部发现首批化石，1969 年正式命名；这一研究推动了后来常被称为「恐龙文艺复兴」的认识转变。关于它是否特别敏捷、趾爪主要用于挥砍还是攀爬或按住猎物，该馆介绍了不同看法。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Deinonychus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/deinonychus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "baryonyx-walkeri",
+      "nameZh": "重爪龙",
+      "nameSci": "Baryonyx walkeri",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 125 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 10 米，重约 2 吨",
+      "size": {
+        "lengthM": 10.0,
+        "massKg": 2000.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "英国、西班牙",
+      "clade": "恐龙总目，蜥臀目，兽脚类，棘龙科，重爪龙亚科",
+      "namedBy": "Charig and Milner (1987)",
+      "typeSpecies": "walkeri",
+      "intro": "重爪龙是早白垩世的肉食兽脚类，化石发现于西班牙、英国。伦敦自然史博物馆目录记其长约 10 米、重约 2 吨，食性为肉食。该馆称吻部形态很像鳄鱼，并有大概长在拇指上、约 31 厘米的大爪；它可能蹲在河岸或涉入浅水用爪钩鱼，也食腐。信息栏还列有锋利、细锯齿的牙齿，食物包括鱼和禽龙。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Baryonyx",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/baryonyx.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "giganotosaurus-carolinii",
+      "nameZh": "南方巨兽龙",
+      "nameSci": "Giganotosaurus carolinii",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 100–95 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 13 米，重约 13.8 吨",
+      "size": {
+        "lengthM": 13.0,
+        "massKg": 13800.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "肉食",
+      "dietNote": "",
+      "distribution": "阿根廷",
+      "clade": "恐龙总目，蜥臀目，兽脚类，鲨齿龙科",
+      "namedBy": "Coria and Salgado (1995)",
+      "typeSpecies": "carolinii",
+      "intro": "南方巨兽龙是晚白垩世的大型肉食兽脚类，化石发现于阿根廷。伦敦自然史博物馆目录记其长约 13 米、重约 13.8 吨，食性为肉食。该馆强调尚未发现完整标本，因此体型和比较只能是估计；按这一长度，它可能比体更结实的暴龙更长，但棘龙仍是该馆所列已知最长的肉食恐龙（约 14 米）。1993 年发现于阿根廷巴塔哥尼亚，1995 年正式命名。是否集群捕猎巨型蜥脚类，该馆介绍了正反两种看法，本条不写成定论。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Giganotosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/giganotosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "protoceratops-andrewsi",
+      "nameZh": "原角龙",
+      "nameSci": "Protoceratops andrewsi",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 74–70 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 1.8 米，重约 400 千克",
+      "size": {
+        "lengthM": 1.8,
+        "massKg": 400.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "中国、蒙古",
+      "clade": "恐龙总目，鸟臀目，角龙类，新角龙类",
+      "namedBy": "Granger and Gregory (1923)",
+      "typeSpecies": "andrewsi",
+      "intro": "原角龙是晚白垩世的植食角龙类，化石发现于中国、蒙古。伦敦自然史博物馆目录记其长约 1.8 米、重约 400 千克，四足行走，有角质喙和剪切、研磨用的牙齿。该馆记载有一件标本在遭受伶盗龙攻击时被一起保存下来。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Protoceratops",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/protoceratops.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "pachycephalosaurus-wyomingensis",
+      "nameZh": "厚头龙",
+      "nameSci": "Pachycephalosaurus wyomingensis",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 69–66 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 3 米，重约 450 千克",
+      "size": {
+        "lengthM": 3.0,
+        "massKg": 450.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "该馆信息栏记为植食；同页正文称不能完全确定，因部分前牙有些像肉食恐龙，也有人怀疑它偶尔吃肉，本条不改信息栏。",
+      "distribution": "加拿大、美国",
+      "clade": "恐龙总目，鸟臀目，边缘头类，肿头龙类，肿头龙科",
+      "namedBy": "Brown and Schlaikjer (1943)",
+      "typeSpecies": "wyomingensis",
+      "intro": "厚头龙是晚白垩世的鸟臀类，化石发现于加拿大、美国。伦敦自然史博物馆目录记其长约 3 米、重约 450 千克，食性为植食；信息栏写它两足行走，食物是植物，牙齿扁平弯曲并有锯齿。该馆称它有喙，头上有被刺和瘤包围的大型骨质圆顶，圆顶究竟用于顶撞、展示还是兼有用途，仍有不同看法；正面部分牙齿有些像肉食恐龙，因此也有人怀疑它偶尔吃肉，本条食性仍按信息栏作植食。该馆还写，以往分开的 Stygimoloch 和 Dracorex，现在多数研究者认为是厚头龙的幼年形态。化石见于蒙大拿、南达科他、怀俄明和阿尔伯塔。首次碎块约 1860 年被发现，当时被当成类似犰狳的动物并命名为 Tylosteus，1943 年才建立厚头龙这一属名，直到 1980 年代才认识到那件标本属于本属。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Pachycephalosaurus",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/pachycephalosaurus.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    },
+    {
+      "id": "maiasaura-peeblesorum",
+      "nameZh": "慈母龙",
+      "nameSci": "Maiasaura peeblesorum",
+      "aliases": [],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 80–75 Ma（据伦敦自然史博物馆目录）",
+      "sizeText": "长约 9 米，重约 2.5 吨",
+      "size": {
+        "lengthM": 9.0,
+        "massKg": 2500.0,
+        "source": "NHM Dino Directory"
+      },
+      "diet": "植食",
+      "dietNote": "",
+      "distribution": "美国",
+      "clade": "恐龙总目，鸟臀目，鸟脚类，鸭嘴龙科，鸭嘴龙亚科",
+      "namedBy": "Horner and Makela (1979)",
+      "typeSpecies": "peeblesorum",
+      "intro": "慈母龙是晚白垩世的植食鸭嘴龙类，化石发现于美国。伦敦自然史博物馆目录记其长约 9 米、重约 2,500 千克，能两足或四足行走，有角质喙和咀嚼齿，食物是植物。属名在该馆目录中释义为「好母亲蜥蜴」；此页没有展开巢穴或育幼的细节，本条也不补写未出现在该页的情节。",
+      "sources": [
+        {
+          "label": "伦敦自然史博物馆恐龙目录：Maiasaura",
+          "url": "https://www.nhm.ac.uk/discover/dino-directory/maiasaura.html"
+        }
+      ],
+      "typeSpeciesNote": ""
+    }
+  ]
+}

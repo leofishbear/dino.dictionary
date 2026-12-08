@@ -18,7 +18,9 @@ import {
   thumbSrc,
   type Species,
 } from "@/lib/catalog";
-import { SCENE_CAPTIONS, SKELETON_CAPTIONS, hasPlate, hasScene, hasSkeleton, plateSrc, sceneSrc, skeletonSrc } from "@/lib/plates";
+import { toRubySegments } from "@/lib/rubyName";
+import { hasPlate, hasScene, hasSkeleton } from "@/lib/plateFiles";
+import { SCENE_CAPTIONS, SKELETON_CAPTIONS, plateSrc, sceneSrc, skeletonSrc } from "@/lib/plates";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const item = getSpecies(id);
   if (!item) return { title: "未找到条目" };
-  const img = plateSrc(item.id);
+  const img = sceneSrc(item.id);
   const desc = `${item.nameZh}（${item.nameSci}）· ${item.era} · ${item.diet} · ${item.distribution}`;
   return {
     title: item.nameZh,
@@ -40,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title: `${item.nameZh} · 古生物百科`,
       description: desc,
-      images: [{ url: img, width: 1280, height: 720, alt: `${item.nameZh}侧视图版` }],
+      images: [{ url: img, width: 1280, height: 720, alt: `${item.nameZh}生态复原图` }],
     },
     twitter: {
       card: "summary_large_image",
@@ -147,7 +149,18 @@ export default async function SpeciesPage({ params }: Props) {
 
       <header className="species-header">
         <div>
-          <h1>{item.nameZh}</h1>
+          <h1 className="species-ruby-title">
+          {toRubySegments(item.nameZh).map((seg, i) =>
+            seg.pinyin ? (
+              <ruby key={i}>
+                {seg.char}
+                <rt>{seg.pinyin}</rt>
+              </ruby>
+            ) : (
+              <span key={i}>{seg.char}</span>
+            ),
+          )}
+        </h1>
           <p className="binomial" lang="la">
             {item.nameSci}
           </p>

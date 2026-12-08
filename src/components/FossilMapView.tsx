@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { orderedSpecies, sceneThumbSrc, thumbSrc } from "@/lib/catalog";
+import { orderedSpecies, sceneThumbSrc, skeletonThumbSrc, thumbSrc } from "@/lib/catalog";
 import { WORLD_LAND_PATHS } from "@/lib/worldMapPaths";
 
 type Hotspot = {
@@ -207,10 +207,109 @@ function latToY(lat: number): number {
   return ((90 - lat) / 180) * 500;
 }
 
+type PaleoEpoch = {
+  id: string;
+  ma: number;
+  label: string;
+  subtitle: string;
+  fact: string;
+  shapes: Array<{ d: string; label?: string; lx?: number; ly?: number }>;
+  eras?: string[];
+  bridges?: Array<{ x1: number; y1: number; x2: number; y2: number; label: string }>;
+  ancientPins?: Array<{ id: string; name: string; x: number; y: number }>;
+};
+
+const PALEO_EPOCHS: PaleoEpoch[] = [
+  {
+    id: "modern",
+    ma: 0,
+    label: "现代板块（0 Ma）",
+    subtitle: "现代七大洲分布与全站 18 处核心化石产地",
+    fact: "拖动下方滑块可倒回 3.7 亿年前，亲眼看到今天隔海相望的化石产地当年如何拼成一整块超级大陆。",
+    shapes: [],
+  },
+  {
+    id: "cretaceous",
+    ma: 90,
+    eras: ["白垩纪"],
+    ancientPins: [
+      { id: "tyrannosaurus-rex", name: "暴龙", x: 205, y: 142 },
+      { id: "argentinosaurus-huinculensis", name: "阿根廷龙", x: 318, y: 382 },
+      { id: "spinosaurus-aegyptiacus", name: "棘龙", x: 495, y: 262 },
+      { id: "mosasaurus-hoffmannii", name: "沧龙", x: 425, y: 170 },
+      { id: "shantungosaurus-giganteus", name: "山东龙", x: 748, y: 168 },
+    ],
+    label: "晚白垩世（90 Ma）",
+    subtitle: "大西洋扩张、西部内陆海贯穿北美、印度板块向北疾驰",
+    fact: "此时沧龙与蛇颈龙畅游在横贯北美的「西部内陆海」与宽阔的特提斯洋中；南美与非洲刚刚分离，南北半球恐龙各自独立演化。",
+    shapes: [
+      { d: "M 135 90 Q 225 65 280 120 Q 250 185 205 215 Q 155 180 135 90 Z", label: "劳亚西陆", lx: 198, ly: 148 },
+      { d: "M 285 95 Q 355 85 375 155 Q 335 205 280 190 Z", label: "劳亚东陆", lx: 325, ly: 148 },
+      { d: "M 455 75 Q 690 55 815 115 Q 845 195 750 225 Q 605 210 475 185 Q 435 135 455 75 Z", label: "欧亚大陆", lx: 645, ly: 145 },
+      { d: "M 275 265 Q 345 255 375 345 Q 345 430 295 435 Q 255 360 275 265 Z", label: "南美洲", lx: 318, ly: 345 },
+      { d: "M 445 225 Q 555 210 590 295 Q 560 390 495 395 Q 435 320 445 225 Z", label: "非洲", lx: 515, ly: 305 },
+      { d: "M 635 305 Q 680 295 695 345 Q 665 375 630 355 Z", label: "印度板块↗", lx: 662, ly: 338 },
+      { d: "M 745 335 Q 845 325 865 395 Q 815 435 745 405 Z", label: "澳大利亚", lx: 805, ly: 380 },
+      { d: "M 365 442 Q 520 422 695 445 Q 660 478 405 478 Z", label: "南极洲", lx: 530, ly: 462 },
+    ],
+    bridges: [
+      { x1: 278, y1: 155, x2: 288, y2: 155, label: "西部内陆海" },
+      { x1: 590, y1: 255, x2: 710, y2: 240, label: "特提斯洋" },
+    ],
+  },
+  {
+    id: "pangaea",
+    ma: 250,
+    eras: ["二叠纪", "三叠纪"],
+    ancientPins: [
+      { id: "dimetrodon-limbatus", name: "异齿龙", x: 375, y: 210 },
+      { id: "lystrosaurus-murrayi", name: "水龙兽", x: 515, y: 342 },
+      { id: "inostrancevia-alexandri", name: "丽齿兽", x: 545, y: 138 },
+      { id: "plateosaurus-engelhardti", name: "板龙", x: 465, y: 172 },
+      { id: "eoraptor-lunensis", name: "始盗龙", x: 365, y: 358 },
+    ],
+    label: "盘古超级大陆（250 Ma）",
+    subtitle: "二叠纪末至三叠纪：几乎所有陆地拼接成一块「C」形超级大陆",
+    fact: "化石铁证：陆生动物水龙兽（Lystrosaurus）无法横渡大洋，但它的化石同时出现在南非、印度与南极洲——正因为 2.5 亿年前这三块大陆严丝合缝地连在盘古大陆南部！",
+    shapes: [
+      { d: "M 330 85 Q 520 48 675 95 Q 725 145 640 185 Q 520 198 465 245 Q 540 275 660 285 Q 745 335 675 415 Q 525 462 365 425 Q 290 365 310 265 Q 275 185 330 85 Z", label: "盘古超级大陆 (PANGAEA)", lx: 465, ly: 235 },
+      { d: "M 695 155 Q 775 135 815 185 Q 780 235 715 215 Z", label: "华北/华南微陆块", lx: 758, ly: 186 },
+    ],
+    bridges: [
+      { x1: 455, y1: 325, x2: 565, y2: 355, label: "水龙兽化石带（南非↔印度↔南极连通）" },
+      { x1: 430, y1: 175, x2: 555, y2: 155, label: "盘古陆桥（合弓纲与早期恐龙自由迁徙）" },
+    ],
+  },
+  {
+    id: "devonian",
+    ma: 370,
+    eras: ["泥盆纪", "志留纪", "石炭纪"],
+    ancientPins: [
+      { id: "dunkleosteus-terrelli", name: "邓氏鱼", x: 320, y: 222 },
+      { id: "tiktaalik-roseae", name: "提塔利克鱼", x: 425, y: 192 },
+      { id: "ichthyostega-stensioei", name: "鱼石螈", x: 465, y: 210 },
+      { id: "arthropleura-armata", name: "节胸蜈蚣", x: 375, y: 242 },
+    ],
+    label: "晚泥盆世（370 Ma）",
+    subtitle: "劳俄大陆与冈瓦纳大陆隔古雷克洋相望，脊椎动物首次登上陆地",
+    fact: "东格陵兰、苏格兰与加拿大魁北克当时同处赤道附近的「劳俄大陆」（老红砂岩大陆），因此提塔利克鱼与鱼石螈化石密集分布在这片热带红层中。",
+    shapes: [
+      { d: "M 265 165 Q 430 135 515 195 Q 495 260 365 268 Q 255 245 265 165 Z", label: "劳俄大陆（赤道红层）", lx: 385, ly: 210 },
+      { d: "M 575 115 Q 695 100 735 165 Q 680 205 590 185 Z", label: "西伯利亚板块", lx: 655, ly: 152 },
+      { d: "M 340 305 Q 560 285 735 335 Q 765 425 620 465 Q 410 470 315 395 Z", label: "冈瓦纳超级大陆", lx: 535, ly: 385 },
+    ],
+    bridges: [
+      { x1: 385, y1: 235, x2: 455, y2: 225, label: "四足动物登陆赤道带" },
+    ],
+  },
+];
+
 export function FossilMapView() {
   const [activeId, setActiveId] = useState<string>("china-north");
   const [hoverId, setHoverId] = useState<string | null>(null);
-  const [cardMedia, setCardMedia] = useState<"scene" | "plate">("scene");
+  const [cardMedia, setCardMedia] = useState<"scene" | "plate" | "skeleton">("scene");
+  const [paleoIdx, setPaleoIdx] = useState<number>(0);
+  const paleo = PALEO_EPOCHS[paleoIdx] ?? PALEO_EPOCHS[0];
   const [eraFilter, setEraFilter] = useState<string>("");
 
   const hotspotCounts = useMemo(() => {
@@ -235,10 +334,12 @@ export function FossilMapView() {
     () => Array.from(new Set(rawList.map((s) => s.era))),
     [rawList],
   );
-  const currentList = useMemo(
-    () => (eraFilter ? rawList.filter((s) => s.era === eraFilter) : rawList),
-    [rawList, eraFilter],
-  );
+  const currentList = useMemo(() => {
+    if (paleoIdx > 0 && paleo.eras && paleo.eras.length > 0) {
+      return orderedSpecies.filter((s) => paleo.eras!.includes(s.era));
+    }
+    return eraFilter ? rawList.filter((s) => s.era === eraFilter) : rawList;
+  }, [rawList, eraFilter, paleoIdx, paleo]);
 
   const hoveredSpot = hoverId ? HOTSPOTS.find((h) => h.id === hoverId) : null;
 
@@ -254,6 +355,38 @@ export function FossilMapView() {
       <p className="deck">
         基于 Natural Earth 真实海岸线绘制的博物志地图。点击世界各地 {HOTSPOTS.length} 处著名化石宝库与经典地层，探索跨越 6 亿年的 {orderedSpecies.length} 种古生物。
       </p>
+
+            <div className="paleo-bar" aria-label="板块漂移地质年代切换">
+        <div className="paleo-bar-head">
+          <div>
+            <strong>板块漂移视图：{paleo.label}</strong>
+            <span className="paleo-sub">{paleo.subtitle}</span>
+          </div>
+          <div className="paleo-btns">
+            {PALEO_EPOCHS.map((ep, idx) => (
+              <button
+                key={ep.id}
+                type="button"
+                className={`chip ${idx === paleoIdx ? "is-active" : ""}`}
+                onClick={() => setPaleoIdx(idx)}
+              >
+                {ep.ma === 0 ? "现代" : `${ep.ma} Ma`}
+              </button>
+            ))}
+          </div>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={PALEO_EPOCHS.length - 1}
+          step={1}
+          value={paleoIdx}
+          onChange={(e) => setPaleoIdx(Number(e.target.value))}
+          className="paleo-range"
+          aria-label="拖动回溯古大陆板块位置"
+        />
+        <p className="paleo-fact">{paleo.fact}</p>
+      </div>
 
       <div className="map-stage" style={{ position: "relative" }}>
         <svg
@@ -333,12 +466,75 @@ export function FossilMapView() {
             );
           })}
 
-          {/* Real Natural Earth 110m vector land polygons */}
-          <g fill="#dfd4be" stroke="#9e8f75" strokeWidth="0.85" strokeLinejoin="round" filter="url(#landShadow)">
-            {WORLD_LAND_PATHS.map((d, i) => (
-              <path key={i} d={d} />
-            ))}
-          </g>
+          {/* Modern Natural Earth vectors vs. Paleogeographic supercontinent reconstruction */}
+          {paleoIdx === 0 ? (
+            <g fill="#dfd4be" stroke="#9e8f75" strokeWidth="0.85" strokeLinejoin="round" filter="url(#landShadow)">
+              {WORLD_LAND_PATHS.map((d, i) => (
+                <path key={i} d={d} />
+              ))}
+            </g>
+          ) : (
+            <g>
+              <g fill="#d5c6a8" stroke="#8c7a5b" strokeWidth="1.2" filter="url(#landShadow)">
+                {paleo.shapes.map((sh, i) => (
+                  <path key={i} d={sh.d} />
+                ))}
+              </g>
+              {paleo.shapes.map((sh, i) =>
+                sh.label && sh.lx && sh.ly ? (
+                  <text
+                    key={`lbl-${i}`}
+                    x={sh.lx}
+                    y={sh.ly}
+                    textAnchor="middle"
+                    fontSize="12"
+                    fontWeight="700"
+                    fill="#3a3026"
+                    fontFamily="serif"
+                  >
+                    {sh.label}
+                  </text>
+                ) : null,
+              )}
+              {paleo.bridges?.map((br, i) => (
+                <g key={`br-${i}`}>
+                  <line
+                    x1={br.x1}
+                    y1={br.y1}
+                    x2={br.x2}
+                    y2={br.y2}
+                    stroke="#8f3d2c"
+                    strokeWidth="2.2"
+                    strokeDasharray="6 4"
+                  />
+                  <circle cx={br.x1} cy={br.y1} r="4" fill="#8f3d2c" />
+                  <circle cx={br.x2} cy={br.y2} r="4" fill="#8f3d2c" />
+                  <text
+                    x={(br.x1 + br.x2) / 2}
+                    y={Math.min(br.y1, br.y2) - 8}
+                    textAnchor="middle"
+                    fontSize="10"
+                    fontWeight="600"
+                    fill="#8f3d2c"
+                    fontFamily="serif"
+                  >
+                    {br.label}
+                  </text>
+                </g>
+              ))}
+              {paleo.ancientPins?.map((pin) => (
+                <a key={pin.id} href={`/species/${pin.id}`}>
+                  <g transform={`translate(${pin.x}, ${pin.y})`} style={{ cursor: "pointer" }}>
+                    <circle r="7" fill="#8f3d2c" stroke="#f3eee4" strokeWidth="1.8" />
+                    <rect x="9" y="-10" width={pin.name.length * 10 + 12} height="20" rx="3" fill="rgba(34,28,23,0.86)" />
+                    <text x="15" y="3.5" fontSize="9.5" fill="#f3eee4" fontFamily="serif">
+                      {pin.name}
+                    </text>
+                  </g>
+                </a>
+              ))}
+            </g>
+          )}
 
           {/* Vintage cartographic compass rose (bottom-left) */}
           <g transform="translate(64, 434)" opacity="0.58">
@@ -371,8 +567,8 @@ export function FossilMapView() {
             <text x="92" y="18" fontSize="9.5" fill="#2d2620">著名化石产地（数字为收录种数）</text>
           </g>
 
-          {/* Interactive fossil hotspot pins */}
-          {HOTSPOTS.map((h) => {
+          {/* Interactive fossil hotspot pins (shown on modern plate view) */}
+          {paleoIdx === 0 && HOTSPOTS.map((h) => {
             const count = hotspotCounts.get(h.id)?.length ?? 0;
             const isActive = h.id === activeId;
             const isHover = h.id === hoverId;
@@ -457,7 +653,7 @@ export function FossilMapView() {
       <section className="map-results">
         <div className="map-results-head">
           <div>
-            <h2>{currentSpot.name}</h2>
+            <h2>{paleoIdx > 0 ? `${paleo.label} · 同期代表古生物` : currentSpot.name}</h2>
             <p className="map-results-meta">
               代表地层：{currentSpot.formation} · 时代：{currentSpot.eraNote} · 共 {currentList.length} 种
             </p>
@@ -478,6 +674,14 @@ export function FossilMapView() {
               onClick={() => setCardMedia("plate")}
             >
               侧视图
+            </button>
+            <button
+              type="button"
+              className="view-btn"
+              aria-pressed={cardMedia === "skeleton"}
+              onClick={() => setCardMedia("skeleton")}
+            >
+              骨骼图
             </button>
           </div>
         </div>
@@ -512,7 +716,7 @@ export function FossilMapView() {
               <Link className="plate-card" data-era={item.era} href={`/species/${item.id}`}>
                 <div className="plate-card-media" aria-hidden="true">
                   <img
-                    src={cardMedia === "scene" ? sceneThumbSrc(item.id) : thumbSrc(item.id)}
+                    src={cardMedia === "scene" ? sceneThumbSrc(item.id) : cardMedia === "skeleton" ? skeletonThumbSrc(item.id) : thumbSrc(item.id)}
                     alt=""
                     loading="lazy"
                     decoding="async"

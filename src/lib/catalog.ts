@@ -76,8 +76,8 @@ export const INFO_BAR_LABELS: Record<string, string> = {
 };
 
 function assertEntries(file: EntryFile) {
-  if (file.version !== "v3.0.0") {
-    throw new Error(`Expected entries v3.0.0, received ${file.version}`);
+  if (file.version !== "v4.0.0") {
+    throw new Error(`Expected entries v4.0.0, received ${file.version}`);
   }
   if (!file.page.useDistributionNotHabitat) {
     throw new Error("Entries require the distribution field");
@@ -93,7 +93,7 @@ function assertEntries(file: EntryFile) {
     }
   }
   if (!Array.isArray(file.entries) || file.entries.length !== 256) {
-    throw new Error(`Entries v3.0.0 must list exactly 256 species, got ${file.entries?.length}`);
+    throw new Error(`Entries v4.0.0 must list exactly 256 species, got ${file.entries?.length}`);
   }
   const ids = new Set<string>();
   for (const entry of file.entries) {
@@ -205,6 +205,11 @@ export function thumbSrc(id: string): string {
 /** Lightweight WebP thumbnail path for ecological scenes. */
 export function sceneThumbSrc(id: string): string {
   return `/scenes-thumb/${id}.webp`;
+}
+
+/** Lightweight WebP thumbnail path for skeletal / fossil-structure reconstructions. */
+export function skeletonThumbSrc(id: string): string {
+  return `/skeletons-thumb/${id}.webp`;
 }
 
 export const ERA_CHRONOLOGY = [

@@ -9,7 +9,7 @@ type Question = {
   options: Species[];
 };
 
-type QuizMedia = "scene" | "plate";
+type QuizMedia = "scene" | "plate" | "skeleton";
 const BEST_STREAK_KEY = "paleo-quiz-best-streak";
 
 function makeQuestion(excludeId?: string): Question {
@@ -113,7 +113,7 @@ export function QuizView() {
       <p className="kicker">图鉴 · 测验</p>
       <h1>看图猜古生物</h1>
       <p className="deck">
-        从 {orderedSpecies.length} 种古生物图版中随机抽题，可自由切换「猜生态复原图」或「猜标准侧视图」，支持键盘 1–4 键作答与回车切题。
+        从 {orderedSpecies.length} 种古生物图版中随机抽题，可自由切换「猜生态图」「猜侧视图」或「猜骨骼图」，支持键盘 1–4 键作答与回车切题。
       </p>
 
       <div className="quiz-stats">
@@ -137,6 +137,14 @@ export function QuizView() {
           >
             猜侧视图
           </button>
+          <button
+            type="button"
+            className="view-btn"
+            aria-pressed={media === "skeleton"}
+            onClick={() => setMedia("skeleton")}
+          >
+            猜骨骼图
+          </button>
         </div>
         <button type="button" className="quick-btn" onClick={() => setShowHint(true)} disabled={showHint || answered}>
           {showHint ? `${q.target.era} · ${q.target.diet} · ${q.target.distribution}` : "显示时代与分布提示"}
@@ -146,7 +154,7 @@ export function QuizView() {
       <div className="quiz-stage">
         <div className="quiz-plate">
           <img
-            src={media === "scene" ? `/scenes/${q.target.id}.jpg` : `/plates/${q.target.id}.jpg`}
+            src={media === "scene" ? `/scenes/${q.target.id}.jpg` : media === "skeleton" ? `/skeletons/${q.target.id}.jpg` : `/plates/${q.target.id}.jpg`}
             width={1280}
             height={720}
             alt="待辨认的古生物图版"

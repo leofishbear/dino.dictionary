@@ -10,7 +10,7 @@ function fail(message) {
   process.exit(1);
 }
 
-if (catalog.version !== "v3.0.0") fail(`version ${catalog.version}`);
+if (catalog.version !== "v4.0.0") fail(`version ${catalog.version}`);
 if (catalog.entries.length !== 256) fail(`expected 256 species, got ${catalog.entries.length}`);
 if (!catalog.page.useDistributionNotHabitat) fail("distribution flag missing");
 if (JSON.stringify(catalog.page.infoBar) !== JSON.stringify(["nameSci", "era", "size", "diet", "distribution"])) {
@@ -83,6 +83,12 @@ for (const id of platedIds) {
   const file = path.join(plateDir, `${id}.jpg`);
   const buf = fs.readFileSync(file);
   if (buf.length < 50000 || buf[0] !== 0xff || buf[1] !== 0xd8) fail(`bad plate ${id}`);
+  for (const sub of ["scenes", "skeletons"]) {
+    const f2 = path.join(root, "public", sub, `${id}.jpg`);
+    if (!fs.existsSync(f2)) fail(`missing ${sub} ${id}`);
+    const b2 = fs.readFileSync(f2);
+    if (b2.length < 50000 || b2[0] !== 0xff || b2[1] !== 0xd8) fail(`bad ${sub} ${id}`);
+  }
 }
 
 function walk(dir, out = []) {

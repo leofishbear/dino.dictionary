@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { parseMaRange, sceneThumbSrc, species, thumbSrc } from "@/lib/catalog";
+import { Fragment, useMemo, useState } from "react";
+import { parseMaRange, sceneThumbSrc, skeletonThumbSrc, species, thumbSrc } from "@/lib/catalog";
 
 type EpochBand = {
   id: string;
@@ -12,6 +12,17 @@ type EpochBand = {
   rangeText: string;
   minMa: number;
   maxMa: number;
+};
+
+type ExtinctionEvent = {
+  id: string;
+  afterBandId: string;
+  rankLabel: string;
+  title: string;
+  ageText: string;
+  lossRate: string;
+  cause: string;
+  survivors: string;
 };
 
 const BANDS: EpochBand[] = [
@@ -33,9 +44,63 @@ const BANDS: EpochBand[] = [
   { id: "quaternary", eon: "新生代", era: "第四纪", label: "第四纪", rangeText: "2.6 Ma–今", minMa: 0, maxMa: 2.6 },
 ];
 
+const BIG_FIVE_EXTINCTIONS: Record<string, ExtinctionEvent> = {
+  ordovician: {
+    id: "ext-ordovician",
+    afterBandId: "ordovician",
+    rankLabel: "第一次大灭绝",
+    title: "奥陶纪末生物大灭绝",
+    ageText: "约 444 Ma",
+    lossRate: "约 85% 海洋物种灭绝",
+    cause: "冈瓦纳大陆南移引发大规模冰川期与海平面骤降，随后气候回暖又造成浅海缺氧。",
+    survivors: "早期有颌鱼类与部分头足类、三叶虫幸存，在志留纪开启有颌脊椎动物崛起。",
+  },
+  devonian: {
+    id: "ext-devonian",
+    afterBandId: "devonian",
+    rankLabel: "第二次大灭绝",
+    title: "晚泥盆世生物大灭绝",
+    ageText: "约 372–359 Ma",
+    lossRate: "约 75% 物种灭绝",
+    cause: "陆生森林扩张加速风化消耗二氧化碳，引发海洋富营养化缺氧与多期降温事件。",
+    survivors: "邓氏鱼等盾皮鱼全军覆没；肉鳍鱼后裔（早期四足类）与软骨鱼类成功度过危机。",
+  },
+  permian: {
+    id: "ext-permian",
+    afterBandId: "permian",
+    rankLabel: "第三次大灭绝 · 最惨烈",
+    title: "二叠纪—三叠纪大灭绝（P-Tr）",
+    ageText: "约 252 Ma",
+    lossRate: "约 96% 海洋物种、70% 陆生脊椎动物灭绝",
+    cause: "西伯利亚暗色岩超级火山持续喷发引发极端温室升温、海洋酸化与大洋硫化氢缺氧。",
+    survivors: "三叶虫与板足鲎彻底谢幕；水龙兽等少数兽孔类与主龙类幸存，为三叠纪恐龙时代腾出生态位。",
+  },
+  "late-triassic": {
+    id: "ext-triassic",
+    afterBandId: "late-triassic",
+    rankLabel: "第四次大灭绝",
+    title: "三叠纪末生物大灭绝（Tr-J）",
+    ageText: "约 201 Ma",
+    lossRate: "约 80% 物种灭绝",
+    cause: "盘古大陆裂解引发中大西洋岩浆省巨量火山喷发，导致剧烈气候震荡与海洋酸化。",
+    survivors: "多数大型伪鳄类竞争者消失，恐龙借机在侏罗纪全面接管陆地生态主导权。",
+  },
+  "late-cretaceous": {
+    id: "ext-kpg",
+    afterBandId: "late-cretaceous",
+    rankLabel: "第五次大灭绝 · K-Pg",
+    title: "白垩纪—古近纪大灭绝",
+    ageText: "约 66 Ma",
+    lossRate: "约 75% 物种灭绝",
+    cause: "希克苏鲁伯小行星撞击尤卡坦半岛叠加德干暗色岩火山喷发，尘埃遮天导致全球光合作用崩溃。",
+    survivors: "非鸟恐龙、翼龙、沧龙与菊石全灭；鸟类（恐龙直系后裔）、鳄类与哺乳动物迎来新生代大辐射。",
+  },
+};
+
 export function TimelineView() {
   const [activeEon, setActiveEon] = useState<string>("");
-  const [cardMedia, setCardMedia] = useState<"scene" | "plate">("scene");
+  const [cardMedia, setCardMedia] = useState<"scene" | "plate" | "skeleton">("scene");
+  const [openExtId, setOpenExtId] = useState<string | null>("ext-kpg");
 
   const banded = useMemo(() => {
     const withMa = species.map((item) => ({
@@ -61,10 +126,10 @@ export function TimelineView() {
 
   return (
     <article>
-      <p className="kicker">图鉴 · 时间轴</p>
+      <p className="kicker">图鉴 · 时间轴 · 含五次生物大灭绝</p>
       <h1>地球生命地质时间轴</h1>
       <p className="deck">
-        跨越元古宙埃迪卡拉纪及显生宙古生代、中生代与新生代全部 13 个地质纪，按百万年前（Ma）年代排列，共 {species.length} 种古生物。
+        跨越元古宙埃迪卡拉纪及显生宙古生代、中生代与新生代全部 13 个地质纪，按百万年前（Ma）年代排列，共 {species.length} 种古生物，并标注显生宙五次大灭绝分界红线。
       </p>
 
       <div className="tl-controls">
@@ -98,45 +163,96 @@ export function TimelineView() {
           >
             侧视图
           </button>
+          <button
+            type="button"
+            className="view-btn"
+            aria-pressed={cardMedia === "skeleton"}
+            onClick={() => setCardMedia("skeleton")}
+          >
+            骨骼图
+          </button>
         </div>
       </div>
 
       <div className="timeline-stack">
-        {banded.map(({ band, items }) => (
-          <section key={band.id} className="tl-band" data-era={band.era}>
-            <div className="tl-head">
-              <span className="tl-dot" aria-hidden="true" />
-              <h2>{band.label}</h2>
-              <span className="tl-range">{band.rangeText}</span>
-              <span className="tl-count">{items.length} 种</span>
-            </div>
-            <ul className="tl-list">
-              {items.map(({ item, ma }) => (
-                <li key={item.id}>
-                  <Link className="tl-card" href={`/species/${item.id}`}>
-                    <div className="tl-thumb" aria-hidden="true">
-                      <img
-                        src={cardMedia === "scene" ? sceneThumbSrc(item.id) : thumbSrc(item.id)}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                      />
+        {banded.map(({ band, items }) => {
+          const ext = BIG_FIVE_EXTINCTIONS[band.id];
+          const extOpen = ext ? openExtId === ext.id : false;
+          return (
+            <Fragment key={band.id}>
+              <section className="tl-band" data-era={band.era}>
+                <div className="tl-head">
+                  <span className="tl-dot" aria-hidden="true" />
+                  <h2>{band.label}</h2>
+                  <span className="tl-range">{band.rangeText}</span>
+                  <span className="tl-count">{items.length} 种</span>
+                </div>
+                <ul className="tl-list">
+                  {items.map(({ item, ma }) => (
+                    <li key={item.id}>
+                      <Link className="tl-card" href={`/species/${item.id}`}>
+                        <div className="tl-thumb" aria-hidden="true">
+                          <img
+                            src={
+                              cardMedia === "scene"
+                                ? sceneThumbSrc(item.id)
+                                : cardMedia === "skeleton"
+                                  ? skeletonThumbSrc(item.id)
+                                  : thumbSrc(item.id)
+                            }
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                        <div className="tl-copy">
+                          <span className="tl-ma">
+                            {ma.start === ma.end ? `约 ${ma.start} Ma` : `${ma.start}–${ma.end} Ma`}
+                          </span>
+                          <span className="tl-zh">{item.nameZh}</span>
+                          <span className="tl-meta">
+                            {item.diet} · {item.distribution}
+                          </span>
+                        </div>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              {ext ? (
+                <div className={`ext-divider ${extOpen ? "is-open" : ""}`}>
+                  <button
+                    type="button"
+                    className="ext-trigger"
+                    aria-expanded={extOpen}
+                    onClick={() => setOpenExtId(extOpen ? null : ext.id)}
+                  >
+                    <span className="ext-badge">{ext.rankLabel}</span>
+                    <strong className="ext-title">{ext.title}</strong>
+                    <span className="ext-age">{ext.ageText}</span>
+                    <span className="ext-loss">{ext.lossRate}</span>
+                    <span className="ext-arrow" aria-hidden="true">
+                      {extOpen ? "收起 ▴" : "详情 ▾"}
+                    </span>
+                  </button>
+                  {extOpen ? (
+                    <div className="ext-detail">
+                      <p>
+                        <strong>成因：</strong>
+                        {ext.cause}
+                      </p>
+                      <p>
+                        <strong>演化转折与幸存者：</strong>
+                        {ext.survivors}
+                      </p>
                     </div>
-                    <div className="tl-copy">
-                      <span className="tl-ma">
-                        {ma.start === ma.end ? `约 ${ma.start} Ma` : `${ma.start}–${ma.end} Ma`}
-                      </span>
-                      <span className="tl-zh">{item.nameZh}</span>
-                      <span className="tl-meta">
-                        {item.diet} · {item.distribution}
-                      </span>
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+                  ) : null}
+                </div>
+              ) : null}
+            </Fragment>
+          );
+        })}
       </div>
     </article>
   );

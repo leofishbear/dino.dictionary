@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { useCollectionState } from "@/lib/userState";
+import { SpeciesAudioGuide } from "./SpeciesAudioGuide";
+import { SpeciesPosterButton } from "./SpeciesPosterButton";
 
 export function SpeciesActions({ id }: { id: string }) {
   const { favIds, markRead, toggleFav } = useCollectionState();
@@ -25,6 +27,8 @@ export function SpeciesActions({ id }: { id: string }) {
       <Link className="action-btn action-link" href={`/compare?a=${encodeURIComponent(id)}`}>
         体型对比
       </Link>
+      <SpeciesPosterButton id={id} />
+      <SpeciesAudioGuide id={id} />
     </div>
   );
 }

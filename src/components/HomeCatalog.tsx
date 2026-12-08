@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   catalog,
   diets,
@@ -16,6 +16,7 @@ import {
   regionFacets,
   species,
   sceneThumbSrc,
+  skeletonThumbSrc,
   thumbSrc,
   type Species,
 } from "@/lib/catalog";
@@ -30,6 +31,7 @@ import { useCollectionState } from "@/lib/userState";
 
 type ViewMode = "list" | "gallery";
 type SortMode = "era" | "size" | "name";
+type CardMedia = "scene" | "plate" | "skeleton";
 
 const QUICK_QUERIES = ["霸王龙", "奇虾", "风神翼龙", "沧龙", "巨齿鲨", "猛犸象"] as const;
 const TOP_REGION_COUNT = 6;
@@ -95,7 +97,7 @@ function SpeciesRow({
   plated: boolean;
   isFav: boolean;
   isRead: boolean;
-  cardMedia: "scene" | "plate";
+  cardMedia: CardMedia;
 }) {
   const no = displayNoById.get(item.id) ?? item.catalogNo;
   return (
@@ -118,7 +120,7 @@ function SpeciesRow({
         {plated ? (
           <span className="thumbslot" aria-hidden="true">
             <img
-              src={cardMedia === "scene" ? sceneThumbSrc(item.id) : thumbSrc(item.id)}
+              src={cardMedia === "scene" ? sceneThumbSrc(item.id) : cardMedia === "skeleton" ? skeletonThumbSrc(item.id) : thumbSrc(item.id)}
               alt=""
               loading="lazy"
               decoding="async"
@@ -148,7 +150,7 @@ function SpeciesCard({
   item: Species;
   plated: boolean;
   isFav: boolean;
-  cardMedia: "scene" | "plate";
+  cardMedia: CardMedia;
 }) {
   const no = displayNoById.get(item.id) ?? item.catalogNo;
   const len = parseLengthMeters(item.sizeText);
@@ -158,7 +160,7 @@ function SpeciesCard({
         <div className="plate-card-media" aria-hidden="true">
           {plated ? (
             <img
-              src={cardMedia === "scene" ? sceneThumbSrc(item.id) : thumbSrc(item.id)}
+              src={cardMedia === "scene" ? sceneThumbSrc(item.id) : cardMedia === "skeleton" ? skeletonThumbSrc(item.id) : thumbSrc(item.id)}
               alt=""
               loading="lazy"
               decoding="async"
@@ -191,6 +193,18 @@ function SpeciesCard({
   );
 }
 
+const BATCH_SIZE = 36;
+
+function dailyBaseIndex(total: number): number {
+  const now = new Date();
+  const key = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+  let h = 0;
+  for (let i = 0; i < key.length; i++) {
+    h = (h * 31 + key.charCodeAt(i)) >>> 0;
+  }
+  return total > 0 ? h % total : 0;
+}
+
 export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
   const router = useRouter();
   const plated = useMemo(() => new Set(platedIds), [platedIds]);
@@ -198,7 +212,11 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
   const [filters, setFilters] = useState<Filters>(blankFilters);
   const [onlyFavs, setOnlyFavs] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>("gallery");
-  const [cardMedia, setCardMedia] = useState<"scene" | "plate">("scene");
+  const [cardMedia, setCardMedia] = useState<CardMedia>("scene");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(BATCH_SIZE);
+  const [dailyOffset, setDailyOffset] = useState(0);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const [sortMode, setSortMode] = useState<SortMode>("era");
   const [showAllRegions, setShowAllRegions] = useState(false);
   const [showBackTop, setShowBackTop] = useState(false);
@@ -210,7 +228,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
     const savedView = window.localStorage.getItem("dino-view");
     if (savedView === "list" || savedView === "gallery") setViewMode(savedView);
     const savedMedia = window.localStorage.getItem("dino-card-media");
-    if (savedMedia === "scene" || savedMedia === "plate") setCardMedia(savedMedia);
+    if (savedMedia === "scene" || savedMedia === "plate" || savedMedia === "skeleton") setCardMedia(savedMedia);
     const onScroll = () => setShowBackTop(window.scrollY > 520);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -226,7 +244,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
     }
   };
 
-  const changeCardMedia = (mode: "scene" | "plate") => {
+  const changeCardMedia = (mode: CardMedia) => {
     setCardMedia(mode);
     if (typeof window !== "undefined") {
       window.localStorage.setItem("dino-card-media", mode);
@@ -279,14 +297,43 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
     [],
   );
 
+  useEffect(() => {
+    setVisibleCount(BATCH_SIZE);
+  }, [filters, sortMode, onlyFavs]);
+
+  useEffect(() => {
+    const el = loadMoreRef.current;
+    if (!el || visibleCount >= results.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => Math.min(results.length, prev + BATCH_SIZE));
+        }
+      },
+      { rootMargin: "320px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [visibleCount, results.length]);
+
+  const visibleResults = useMemo(
+    () => results.slice(0, visibleCount),
+    [results, visibleCount],
+  );
+
   const grouped = useMemo(() => {
     return eras
       .map((era) => ({
         era,
-        items: results.filter((item) => item.era === era),
+        items: visibleResults.filter((item) => item.era === era),
       }))
       .filter((group) => group.items.length > 0);
-  }, [results]);
+  }, [visibleResults]);
+
+  const dailySpecies = useMemo(() => {
+    const base = dailyBaseIndex(orderedSpecies.length);
+    return orderedSpecies[(base + dailyOffset) % orderedSpecies.length];
+  }, [dailyOffset]);
 
   const topRegions = useMemo(() => regionFacets.slice(0, TOP_REGION_COUNT), []);
   const extraRegions = useMemo(() => regionFacets.slice(TOP_REGION_COUNT), []);
@@ -319,6 +366,41 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
 
       <h1>古生物百科</h1>
       <p className="deck">{homeDeck()}</p>
+
+      {!filtersActive(filters) && !onlyFavs && dailySpecies ? (
+        <section className="daily-card" aria-label="今日古生物推荐">
+          <Link className="daily-card-thumb" href={`/species/${dailySpecies.id}`}>
+            <img
+              src={
+                cardMedia === "scene"
+                  ? sceneThumbSrc(dailySpecies.id)
+                  : cardMedia === "skeleton"
+                    ? skeletonThumbSrc(dailySpecies.id)
+                    : thumbSrc(dailySpecies.id)
+              }
+              alt={dailySpecies.nameZh}
+            />
+          </Link>
+          <div className="daily-card-body">
+            <div className="daily-card-head">
+              <span className="daily-badge">今日古生物</span>
+              <span className="daily-era">{dailySpecies.era}</span>
+              <button
+                type="button"
+                className="daily-shuffle"
+                onClick={() => setDailyOffset((n) => n + 1)}
+              >
+                换一只 ↻
+              </button>
+            </div>
+            <Link className="daily-title-link" href={`/species/${dailySpecies.id}`}>
+              <strong>{dailySpecies.nameZh}</strong>
+              <em lang="la">{dailySpecies.nameSci}</em>
+            </Link>
+            <p className="daily-intro">{dailySpecies.intro}</p>
+          </div>
+        </section>
+      ) : null}
 
       <form
         className="search"
@@ -367,7 +449,38 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
         ))}
       </div>
 
-      <div className="facets">
+      <div className="facets-toggle-bar">
+        <button
+          type="button"
+          className={`facets-toggle-btn ${mobileFiltersOpen ? "is-open" : ""}`}
+          aria-expanded={mobileFiltersOpen}
+          onClick={() => setMobileFiltersOpen((v) => !v)}
+        >
+          <span>
+            筛选
+            {(() => {
+              const active = [filters.era, filters.group, filters.diet, filters.distribution].filter(Boolean);
+              return active.length > 0
+                ? ` · 已选 ${active.length} 项（${active.join(" / ")}）`
+                : "（时代 · 类群 · 食性 · 分布）";
+            })()}
+          </span>
+          <span className="facets-toggle-arrow" aria-hidden="true">
+            {mobileFiltersOpen ? "收起 ▴" : "展开 ▾"}
+          </span>
+        </button>
+        {(filters.era || filters.group || filters.diet || filters.distribution) ? (
+          <button
+            type="button"
+            className="facets-quick-clear"
+            onClick={() => updateFilters({ era: "", group: "", diet: "", distribution: "" }, "push")}
+          >
+            清空
+          </button>
+        ) : null}
+      </div>
+
+      <div className={`facets ${mobileFiltersOpen ? "is-open" : ""}`}>
         <div className="facet facet-era">
           <div className="facet-name">时代</div>
           <div className="facet-options" role="group" aria-label="按时代筛选">
@@ -547,6 +660,14 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
             >
               侧视图
             </button>
+            <button
+              type="button"
+              className="view-btn"
+              aria-pressed={cardMedia === "skeleton"}
+              onClick={() => changeCardMedia("skeleton")}
+            >
+              骨骼图
+            </button>
           </div>
 
           <div className="view-switch" role="group" aria-label="切换浏览视图">
@@ -616,7 +737,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
         <div className="era-catalog">
           {viewMode === "list" ? (
             <ul className="ledger">
-              {results.map((item) => (
+              {visibleResults.map((item) => (
                 <SpeciesRow
                   key={item.id}
                   item={item}
@@ -629,7 +750,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
             </ul>
           ) : (
             <ul className="plate-grid">
-              {results.map((item) => (
+              {visibleResults.map((item) => (
                 <SpeciesCard
                   key={item.id}
                   item={item}
@@ -642,6 +763,25 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
           )}
         </div>
       )}
+
+      {visibleCount < results.length ? (
+        <div ref={loadMoreRef} className="load-more-bar">
+          <button
+            type="button"
+            className="load-more-btn"
+            onClick={() => setVisibleCount((prev) => Math.min(results.length, prev + BATCH_SIZE))}
+          >
+            加载更多（已显示 {visibleCount} / {results.length}）
+          </button>
+          <button
+            type="button"
+            className="load-more-all"
+            onClick={() => setVisibleCount(results.length)}
+          >
+            显示全部
+          </button>
+        </div>
+      ) : null}
 
       {showBackTop ? (
         <button

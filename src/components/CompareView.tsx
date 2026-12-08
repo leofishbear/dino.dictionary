@@ -12,12 +12,19 @@ const PRESETS: Array<{ label: string; a: string; b: string }> = [
   { label: "奇虾 vs 邓氏鱼", a: "anomalocaris-canadensis", b: "dunkleosteus-terrelli" },
 ];
 
-const HUMAN_M = 1.75;
+const REF_PRESETS: Array<{ id: string; label: string; meters: number }> = [
+  { id: "human", label: "成年人 (1.75 m)", meters: 1.75 },
+  { id: "car", label: "家用轿车 (4.5 m)", meters: 4.5 },
+  { id: "bus", label: "双层公交 (12 m)", meters: 12 },
+  { id: "court", label: "标准篮球场 (28 m)", meters: 28 },
+  { id: "whale", label: "成年蓝鲸 (30 m)", meters: 30 },
+];
 
 export function CompareView() {
   const [idA, setIdA] = useState("tyrannosaurus-rex");
   const [idB, setIdB] = useState("otodus-megalodon");
-  const [media, setMedia] = useState<"plate" | "scene">("plate");
+  const [media, setMedia] = useState<"plate" | "scene" | "skeleton">("plate");
+  const [refId, setRefId] = useState<string>("bus");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -32,13 +39,14 @@ export function CompareView() {
 
   const lenA = parseLengthMeters(spA.sizeText);
   const lenB = parseLengthMeters(spB.sizeText);
-  const maxLen = Math.max(lenA ?? 0, lenB ?? 0, HUMAN_M, 2);
+  const refObj = REF_PRESETS.find((r) => r.id === refId) ?? REF_PRESETS[0];
+  const maxLen = Math.max(lenA ?? 0, lenB ?? 0, refObj.meters, 2);
 
   const widthA = lenA !== null ? Math.max(10, Math.round((lenA / maxLen) * 100)) : 50;
   const widthB = lenB !== null ? Math.max(10, Math.round((lenB / maxLen) * 100)) : 50;
-  const widthHuman = Math.max(4, Math.round((HUMAN_M / maxLen) * 100));
+  const widthHuman = Math.max(4, Math.round((refObj.meters / maxLen) * 100));
 
-  const imgSrc = (id: string) => (media === "scene" ? `/scenes/${id}.jpg` : `/plates/${id}.jpg`);
+  const imgSrc = (id: string) => (media === "scene" ? `/scenes/${id}.jpg` : media === "skeleton" ? `/skeletons/${id}.jpg` : `/plates/${id}.jpg`);
 
   return (
     <article>
@@ -118,6 +126,14 @@ export function CompareView() {
             >
               生态图
             </button>
+            <button
+              type="button"
+              className="view-btn"
+              aria-pressed={media === "skeleton"}
+              onClick={() => setMedia("skeleton")}
+            >
+              骨骼图
+            </button>
           </div>
         </div>
       </div>
@@ -133,7 +149,7 @@ export function CompareView() {
           <div className="compare-silhouette-box">
             <img
               src={imgSrc(spA.id)}
-              alt={`${spA.nameZh}${media === "scene" ? "生态复原" : "侧视"}`}
+              alt={`${spA.nameZh}${media === "scene" ? "生态复原" : media === "skeleton" ? "骨骼复原" : "侧视"}`}
               style={{ width: `${widthA}%` }}
             />
           </div>
@@ -149,7 +165,7 @@ export function CompareView() {
           <div className="compare-silhouette-box">
             <img
               src={imgSrc(spB.id)}
-              alt={`${spB.nameZh}${media === "scene" ? "生态复原" : "侧视"}`}
+              alt={`${spB.nameZh}${media === "scene" ? "生态复原" : media === "skeleton" ? "骨骼复原" : "侧视"}`}
               style={{ width: `${widthB}%` }}
             />
           </div>

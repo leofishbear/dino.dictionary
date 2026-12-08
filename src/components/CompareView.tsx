@@ -2,20 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { orderedSpecies, parseLengthMeters, speciesGroup } from "@/lib/catalog";
+import { formatLengthLabel, orderedSpecies, parseLengthMeters, speciesGroup } from "@/lib/catalog";
 
 const PRESETS: Array<{ label: string; a: string; b: string }> = [
-  { label: "暴龙 vs 南方巨兽龙", a: "tyrannosaurus-rex", b: "giganotosaurus-carolinii" },
+  { label: "暴龙 vs 巨齿鲨", a: "tyrannosaurus-rex", b: "otodus-megalodon" },
+  { label: "风神翼龙 vs 沧龙", a: "quetzalcoatlus-northropi", b: "mosasaurus-hoffmannii" },
   { label: "马门溪龙 vs 阿根廷龙", a: "mamenchisaurus-constructus", b: "argentinosaurus-huinculensis" },
-  { label: "伶盗龙 vs 恐爪龙", a: "velociraptor-mongoliensis", b: "deinonychus-antirrhopus" },
-  { label: "棘龙 vs 似鳄龙", a: "spinosaurus-aegyptiacus", b: "suchomimus-tenerensis" },
+  { label: "猛犸象 vs 剑齿虎", a: "mammuthus-primigenius", b: "smilodon-fatalis" },
+  { label: "奇虾 vs 邓氏鱼", a: "anomalocaris-canadensis", b: "dunkleosteus-terrelli" },
 ];
 
 const HUMAN_M = 1.75;
 
 export function CompareView() {
   const [idA, setIdA] = useState("tyrannosaurus-rex");
-  const [idB, setIdB] = useState("giganotosaurus-carolinii");
+  const [idB, setIdB] = useState("otodus-megalodon");
+  const [media, setMedia] = useState<"plate" | "scene">("plate");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -32,16 +34,18 @@ export function CompareView() {
   const lenB = parseLengthMeters(spB.sizeText);
   const maxLen = Math.max(lenA ?? 0, lenB ?? 0, HUMAN_M, 2);
 
-  const widthA = lenA !== null ? Math.max(14, Math.round((lenA / maxLen) * 100)) : 50;
-  const widthB = lenB !== null ? Math.max(14, Math.round((lenB / maxLen) * 100)) : 50;
+  const widthA = lenA !== null ? Math.max(10, Math.round((lenA / maxLen) * 100)) : 50;
+  const widthB = lenB !== null ? Math.max(10, Math.round((lenB / maxLen) * 100)) : 50;
   const widthHuman = Math.max(4, Math.round((HUMAN_M / maxLen) * 100));
+
+  const imgSrc = (id: string) => (media === "scene" ? `/scenes/${id}.jpg` : `/plates/${id}.jpg`);
 
   return (
     <article>
       <p className="kicker">图鉴 · 对比</p>
       <h1>体型同框对比</h1>
       <p className="deck">
-        任选两种恐龙，按条目已核体长等比缩放对照；若某条目未收录体长数值，则按默认画幅展示并标注「未记体长」。
+        任选两种古生物，按条目已核体长或翼展等比缩放对照；若某条目未收录体长数值，则按默认画幅展示并标注「未记体长」。
       </p>
 
       <div className="quick-queries" aria-label="热门对比组合">
@@ -62,27 +66,60 @@ export function CompareView() {
         ))}
       </div>
 
-      <div className="compare-controls">
-        <label className="compare-picker">
-          <span>物种 A</span>
-          <select value={idA} onChange={(e) => setIdA(e.target.value)}>
-            {orderedSpecies.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.nameZh}（{s.era}）
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="compare-picker">
-          <span>物种 B</span>
-          <select value={idB} onChange={(e) => setIdB(e.target.value)}>
-            {orderedSpecies.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.nameZh}（{s.era}）
-              </option>
-            ))}
-          </select>
-        </label>
+      <div className="compare-toolbar">
+        <div className="compare-controls">
+          <label className="compare-picker">
+            <span>物种 A</span>
+            <select value={idA} onChange={(e) => setIdA(e.target.value)}>
+              {orderedSpecies.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.nameZh}（{s.era}）
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="compare-picker">
+            <span>物种 B</span>
+            <select value={idB} onChange={(e) => setIdB(e.target.value)}>
+              {orderedSpecies.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.nameZh}（{s.era}）
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="compare-tools">
+          <button
+            type="button"
+            className="action-btn"
+            onClick={() => {
+              setIdA(idB);
+              setIdB(idA);
+            }}
+          >
+            ⇄ 互换位置
+          </button>
+          <div className="view-switch" role="group" aria-label="切换对比图版">
+            <button
+              type="button"
+              className="view-btn"
+              aria-pressed={media === "plate"}
+              onClick={() => setMedia("plate")}
+            >
+              侧视图
+            </button>
+            <button
+              type="button"
+              className="view-btn"
+              aria-pressed={media === "scene"}
+              onClick={() => setMedia("scene")}
+            >
+              生态图
+            </button>
+          </div>
+        </div>
       </div>
 
       <section className="compare-stage" aria-label="等比同框展示">
@@ -91,12 +128,12 @@ export function CompareView() {
             <Link href={`/species/${spA.id}`} className="compare-name">
               {spA.nameZh}
             </Link>
-            <span className="compare-len">{lenA !== null ? `约 ${lenA} 米` : "未记体长"}</span>
+            <span className="compare-len">{lenA !== null ? `约 ${formatLengthLabel(lenA)}` : "未记体长"}</span>
           </div>
           <div className="compare-silhouette-box">
             <img
-              src={`/plates/${spA.id}.jpg`}
-              alt={`${spA.nameZh}侧视`}
+              src={imgSrc(spA.id)}
+              alt={`${spA.nameZh}${media === "scene" ? "生态复原" : "侧视"}`}
               style={{ width: `${widthA}%` }}
             />
           </div>
@@ -107,12 +144,12 @@ export function CompareView() {
             <Link href={`/species/${spB.id}`} className="compare-name">
               {spB.nameZh}
             </Link>
-            <span className="compare-len">{lenB !== null ? `约 ${lenB} 米` : "未记体长"}</span>
+            <span className="compare-len">{lenB !== null ? `约 ${formatLengthLabel(lenB)}` : "未记体长"}</span>
           </div>
           <div className="compare-silhouette-box">
             <img
-              src={`/plates/${spB.id}.jpg`}
-              alt={`${spB.nameZh}侧视`}
+              src={imgSrc(spB.id)}
+              alt={`${spB.nameZh}${media === "scene" ? "生态复原" : "侧视"}`}
               style={{ width: `${widthB}%` }}
             />
           </div>
@@ -120,7 +157,7 @@ export function CompareView() {
 
         <div className="compare-human-ref">
           <div className="compare-human-bar" style={{ width: `${widthHuman}%` }} />
-          <span>参考刻度：1.75 米成年人（当前画幅全宽对应约 {maxLen} 米）</span>
+          <span>参考刻度：1.75 米成年人（当前画幅全宽对应约 {formatLengthLabel(maxLen)}）</span>
         </div>
       </section>
 

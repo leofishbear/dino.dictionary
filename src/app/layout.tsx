@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { TopNav } from "@/components/TopNav";
 import { catalog, species } from "@/lib/catalog";
 import "./globals.css";
 
@@ -37,25 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span className="spine-ver">{catalog.version}</span>
           </Link>
           <div className="sheet">
-            <nav className="top-nav" aria-label="全站栏目">
-              <div className="top-nav-inner">
-                <Link className="top-nav-link" href="/">
-                  目录图鉴
-                </Link>
-                <Link className="top-nav-link" href="/map">
-                  化石地图
-                </Link>
-                <Link className="top-nav-link" href="/timeline">
-                  地质时间轴
-                </Link>
-                <Link className="top-nav-link" href="/compare">
-                  体型对比
-                </Link>
-                <Link className="top-nav-link" href="/quiz">
-                  看图猜物
-                </Link>
-              </div>
-            </nav>
+            <TopNav />
             <main className="wrap">{children}</main>
             <footer className="colophon">
               <p>

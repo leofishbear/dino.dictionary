@@ -1,7 +1,7 @@
 {
-  "name": "恐龙百科",
-  "short_name": "恐龙百科",
-  "description": "面向读者与学生的中文恐龙图鉴，收录三叠纪、侏罗纪与白垩纪 108 个物种。",
+  "name": "古生物百科",
+  "short_name": "古生物百科",
+  "description": "面向读者与学生的中文古生物图鉴，跨越寒武纪至第四纪更新世，收录 174 个代表性古生物物种。",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f3eee4",

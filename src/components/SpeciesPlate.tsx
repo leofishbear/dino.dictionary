@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { sceneThumbSrc, thumbSrc } from "@/lib/catalog";
 
 type Phase = "try" | "ok" | "miss";
 type MediaTab = "scene" | "plate" | "skeleton";
@@ -30,6 +31,14 @@ export function SpeciesPlate({
   const [activeTab, setActiveTab] = useState<MediaTab>(sceneUrl ? "scene" : "plate");
   const [zoomed, setZoomed] = useState(false);
 
+  const availableTabs = useMemo<MediaTab[]>(() => {
+    const tabs: MediaTab[] = [];
+    if (sceneUrl) tabs.push("scene");
+    tabs.push("plate");
+    if (skeletonUrl) tabs.push("skeleton");
+    return tabs;
+  }, [sceneUrl, skeletonUrl]);
+
   const showingScene = activeTab === "scene" && Boolean(sceneUrl);
   const showingSkeleton = activeTab === "skeleton" && Boolean(skeletonUrl);
 
@@ -51,16 +60,26 @@ export function SpeciesPlate({
       ? `${name} · 生态复原${sceneCaption ? `（${sceneCaption}）` : ""}`
       : `${name} · 侧视`;
 
-  const hasMultiple = Boolean(sceneUrl) || Boolean(skeletonUrl);
+  const hasMultiple = availableTabs.length > 1;
 
   useEffect(() => {
     if (!zoomed) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setZoomed(false);
+      if (event.key === "Escape") {
+        setZoomed(false);
+      } else if (hasMultiple && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
+        event.preventDefault();
+        event.stopPropagation();
+        setActiveTab((prev) => {
+          const idx = availableTabs.indexOf(prev);
+          const step = event.key === "ArrowRight" ? 1 : -1;
+          return availableTabs[(idx + step + availableTabs.length) % availableTabs.length];
+        });
+      }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [zoomed]);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [zoomed, hasMultiple, availableTabs]);
 
   return (
     <>
@@ -134,7 +153,7 @@ export function SpeciesPlate({
                 className={`strip-thumb ${activeTab === "scene" ? "strip-thumb-active" : ""}`}
                 onClick={() => setActiveTab("scene")}
               >
-                <img src={sceneUrl} alt="生态复原缩略图" />
+                <img src={sceneThumbSrc(id)} alt="生态复原缩略图" loading="lazy" decoding="async" />
                 <span>生态复原</span>
               </button>
             ) : null}
@@ -143,7 +162,7 @@ export function SpeciesPlate({
               className={`strip-thumb ${activeTab === "plate" ? "strip-thumb-active" : ""}`}
               onClick={() => setActiveTab("plate")}
             >
-              <img src={src} alt="侧视图版缩略图" />
+              <img src={thumbSrc(id)} alt="侧视图版缩略图" loading="lazy" decoding="async" />
               <span>侧视图版</span>
             </button>
             {skeletonUrl ? (
@@ -152,7 +171,7 @@ export function SpeciesPlate({
                 className={`strip-thumb ${activeTab === "skeleton" ? "strip-thumb-active" : ""}`}
                 onClick={() => setActiveTab("skeleton")}
               >
-                <img src={skeletonUrl} alt="骨骼复原缩略图" />
+                <img src={skeletonUrl} alt="骨骼复原缩略图" loading="lazy" decoding="async" />
                 <span>骨骼复原</span>
               </button>
             ) : null}
@@ -191,14 +210,19 @@ export function SpeciesPlate({
                   </span>
                 ) : null}
               </div>
-              <button
-                type="button"
-                className="lightbox-close"
-                onClick={() => setZoomed(false)}
-                aria-label="关闭大图"
-              >
-                关闭
-              </button>
+              <div className="lightbox-actions">
+                {hasMultiple ? (
+                  <span className="lightbox-hint">← / → 切换视图</span>
+                ) : null}
+                <button
+                  type="button"
+                  className="lightbox-close"
+                  onClick={() => setZoomed(false)}
+                  aria-label="关闭大图"
+                >
+                  关闭
+                </button>
+              </div>
             </div>
             <img
               className="lightbox-img"

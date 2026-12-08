@@ -157,13 +157,30 @@ export function uniqueInOrder(values: string[]): string[] {
   return out;
 }
 
-/** Extract explicitly stated body length / wingspan in meters from verified sizeText (returns null if absent). */
+/** Extract explicitly stated body length / wingspan in meters (supports 米 and 厘米; returns null if absent). */
 export function parseLengthMeters(sizeText: string): number | null {
   if (!sizeText) return null;
-  const m = sizeText.match(/(\d+(?:\.\d+)?)\s*(?:[-–—~至]\s*(\d+(?:\.\d+)?)\s*)?米/);
-  if (!m) return null;
-  const val = parseFloat(m[1]);
-  return Number.isFinite(val) ? val : null;
+  const cm = sizeText.match(/(\d+(?:\.\d+)?)\s*(?:[-–—~至]\s*(\d+(?:\.\d+)?)\s*)?厘米/);
+  const m = sizeText.match(/(\d+(?:\.\d+)?)\s*(?:[-–—~至]\s*(\d+(?:\.\d+)?)\s*)?(?<!厘)米/);
+  if (m) {
+    const val = parseFloat(m[2] ?? m[1]);
+    return Number.isFinite(val) ? val : null;
+  }
+  if (cm) {
+    const val = parseFloat(cm[2] ?? cm[1]);
+    return Number.isFinite(val) ? Math.round((val / 100) * 1000) / 1000 : null;
+  }
+  return null;
+}
+
+/** Format meter length cleanly (uses cm below 1 m, m at or above 1 m). */
+export function formatLengthLabel(meters: number): string {
+  if (meters < 1) {
+    const cm = Math.round(meters * 100 * 10) / 10;
+    return `${cm} cm`;
+  }
+  const rounded = Math.round(meters * 100) / 100;
+  return `${rounded} m`;
 }
 
 /** Parse geological Ma range from eraDetail (e.g. "231–228 Ma" -> { start: 231, end: 228, mid: 229.5 }). */

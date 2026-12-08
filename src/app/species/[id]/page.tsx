@@ -18,16 +18,7 @@ import {
   thumbSrc,
   type Species,
 } from "@/lib/catalog";
-import {
-  SCENE_CAPTIONS,
-  SKELETON_CAPTIONS,
-  hasPlate,
-  hasScene,
-  hasSkeleton,
-  plateSrc,
-  sceneSrc,
-  skeletonSrc,
-} from "@/lib/plates";
+import { SCENE_CAPTIONS, SKELETON_CAPTIONS, hasPlate, hasScene, hasSkeleton, plateSrc, sceneSrc, skeletonSrc } from "@/lib/plates";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -47,13 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: item.nameZh,
     description: desc,
     openGraph: {
-      title: `${item.nameZh} · 恐龙百科`,
+      title: `${item.nameZh} · 古生物百科`,
       description: desc,
       images: [{ url: img, width: 1280, height: 720, alt: `${item.nameZh}侧视图版` }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${item.nameZh} · 恐龙百科`,
+      title: `${item.nameZh} · 古生物百科`,
       description: desc,
       images: [img],
     },
@@ -122,6 +113,7 @@ export default async function SpeciesPage({ params }: Props) {
   const no = displayNoById.get(item.id) ?? item.catalogNo;
   const { prev, next } = adjacentSpecies(item.id);
   const related = relatedSpecies(item.id, 3);
+  const skeletonUrl = hasSkeleton(item.id) ? skeletonSrc(item.id) : undefined;
   const group = speciesGroup(item.clade, item.nameZh);
   const cladeParts = item.clade
     .split(/[，,]+/)
@@ -243,8 +235,8 @@ export default async function SpeciesPage({ params }: Props) {
             known={hasPlate(item.id)}
             sceneUrl={hasScene(item.id) ? sceneSrc(item.id) : undefined}
             sceneCaption={SCENE_CAPTIONS[item.id]}
-            skeletonUrl={hasSkeleton(item.id) ? skeletonSrc(item.id) : undefined}
-            skeletonCaption={SKELETON_CAPTIONS[item.id]}
+          skeletonUrl={skeletonUrl}
+          skeletonCaption={SKELETON_CAPTIONS[item.id]}
           />
           <SizeScaleBar name={item.nameZh} sizeText={item.sizeText} />
         </div>

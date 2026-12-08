@@ -8,6 +8,7 @@ import {
   diets,
   displayNoById,
   eras,
+  formatLengthLabel,
   groupFacets,
   homeDeck,
   orderedSpecies,
@@ -29,7 +30,6 @@ import { useCollectionState } from "@/lib/userState";
 
 type ViewMode = "list" | "gallery";
 type SortMode = "era" | "size" | "name";
-type CardMedia = "scene" | "plate";
 
 const QUICK_QUERIES = ["霸王龙", "奇虾", "风神翼龙", "沧龙", "巨齿鲨", "猛犸象"] as const;
 const TOP_REGION_COUNT = 6;
@@ -175,7 +175,7 @@ function SpeciesCard({
           )}
           <span className="plate-card-no">{no}</span>
           {isFav ? <span className="plate-card-fav" aria-label="已收藏">★</span> : null}
-          {len !== null ? <span className="plate-card-len">约 {len} m</span> : null}
+          {len !== null ? <span className="plate-card-len">约 {formatLengthLabel(len)}</span> : null}
         </div>
         <div className="plate-card-body">
           <span className="zh">{item.nameZh}</span>
@@ -198,7 +198,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
   const [filters, setFilters] = useState<Filters>(blankFilters);
   const [onlyFavs, setOnlyFavs] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>("gallery");
-  const [cardMedia, setCardMedia] = useState<CardMedia>("scene");
+  const [cardMedia, setCardMedia] = useState<"scene" | "plate">("scene");
   const [sortMode, setSortMode] = useState<SortMode>("era");
   const [showAllRegions, setShowAllRegions] = useState(false);
   const [showBackTop, setShowBackTop] = useState(false);
@@ -209,7 +209,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
     window.addEventListener("popstate", sync);
     const savedView = window.localStorage.getItem("dino-view");
     if (savedView === "list" || savedView === "gallery") setViewMode(savedView);
-    const savedMedia = window.localStorage.getItem("dino-media");
+    const savedMedia = window.localStorage.getItem("dino-card-media");
     if (savedMedia === "scene" || savedMedia === "plate") setCardMedia(savedMedia);
     const onScroll = () => setShowBackTop(window.scrollY > 520);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -226,10 +226,10 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
     }
   };
 
-  const changeCardMedia = (mode: CardMedia) => {
+  const changeCardMedia = (mode: "scene" | "plate") => {
     setCardMedia(mode);
     if (typeof window !== "undefined") {
-      window.localStorage.setItem("dino-media", mode);
+      window.localStorage.setItem("dino-card-media", mode);
     }
   };
 
@@ -317,7 +317,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
         </div>
       </div>
 
-      <h1>恐龙百科</h1>
+      <h1>古生物百科</h1>
       <p className="deck">{homeDeck()}</p>
 
       <form
@@ -530,7 +530,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
             随机翻一条
           </button>
 
-          <div className="view-switch" role="group" aria-label="切换卡片配图">
+          <div className="view-switch" role="group" aria-label="切换卡片图版">
             <button
               type="button"
               className="view-btn"

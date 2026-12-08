@@ -6,7 +6,7 @@ import { parseMaRange, sceneThumbSrc, species, thumbSrc } from "@/lib/catalog";
 
 type EpochBand = {
   id: string;
-  eon: "古生代" | "中生代" | "新生代";
+  eon: "元古宙" | "古生代" | "中生代" | "新生代";
   era: string;
   label: string;
   rangeText: string;
@@ -15,8 +15,10 @@ type EpochBand = {
 };
 
 const BANDS: EpochBand[] = [
-  { id: "cambrian", eon: "古生代", era: "寒武纪", label: "寒武纪", rangeText: "541–485 Ma", minMa: 485, maxMa: 545 },
+  { id: "ediacaran", eon: "元古宙", era: "埃迪卡拉纪", label: "埃迪卡拉纪", rangeText: "635–539 Ma", minMa: 539, maxMa: 640 },
+  { id: "cambrian", eon: "古生代", era: "寒武纪", label: "寒武纪", rangeText: "539–485 Ma", minMa: 485, maxMa: 545 },
   { id: "ordovician", eon: "古生代", era: "奥陶纪", label: "奥陶纪", rangeText: "485–444 Ma", minMa: 444, maxMa: 485 },
+  { id: "silurian", eon: "古生代", era: "志留纪", label: "志留纪", rangeText: "444–419 Ma", minMa: 419, maxMa: 444 },
   { id: "devonian", eon: "古生代", era: "泥盆纪", label: "泥盆纪", rangeText: "419–359 Ma", minMa: 358, maxMa: 420 },
   { id: "carboniferous", eon: "古生代", era: "石炭纪", label: "石炭纪", rangeText: "359–299 Ma", minMa: 299, maxMa: 359 },
   { id: "permian", eon: "古生代", era: "二叠纪", label: "二叠纪", rangeText: "299–252 Ma", minMa: 252, maxMa: 299 },
@@ -60,14 +62,14 @@ export function TimelineView() {
   return (
     <article>
       <p className="kicker">图鉴 · 时间轴</p>
-      <h1>显生宙地质时间轴</h1>
+      <h1>地球生命地质时间轴</h1>
       <p className="deck">
-        跨越古生代、中生代与新生代，按百万年前（Ma）年代从寒武纪生命大爆发排列至更新世冰河时期，共 {species.length} 种古生物。
+        跨越元古宙埃迪卡拉纪及显生宙古生代、中生代与新生代全部 13 个地质纪，按百万年前（Ma）年代排列，共 {species.length} 种古生物。
       </p>
 
       <div className="tl-controls">
         <div className="facet-options" role="group" aria-label="按代筛选时间轴">
-          {["", "古生代", "中生代", "新生代"].map((eon) => (
+          {["", "元古宙", "古生代", "中生代", "新生代"].map((eon) => (
             <button
               key={eon || "all"}
               type="button"
@@ -75,7 +77,7 @@ export function TimelineView() {
               aria-current={activeEon === eon ? "true" : undefined}
               onClick={() => setActiveEon(eon)}
             >
-              {eon || "全部显生宙"}
+              {eon || "全部时代"}
             </button>
           ))}
         </div>

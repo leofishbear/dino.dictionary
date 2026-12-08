@@ -44,57 +44,94 @@ export function distributionRegions(rawDistribution: string): string[] {
 /** Map detailed clade strings into intuitive top-level museum guide groups across all prehistoric life. */
 export function speciesGroup(clade: string | undefined, nameZh = ""): string {
   const c = clade ?? "";
-  if (
-    c.includes("翼龙") ||
-    nameZh.includes("翼龙")
-  ) {
+  if (c.includes("翼龙") || nameZh.includes("翼龙") || nameZh === "翼手龙") {
     return "翼龙类";
   }
   if (
     c.includes("哺乳纲") ||
-    c.includes("软骨鱼") ||
+    c.includes("哺乳形类") ||
+    c.includes("象鸟") ||
     c.includes("恐鸟") ||
     c.includes("恐鹤") ||
     c.includes("冠恐鸟") ||
     c.includes("凯门鳄") ||
-    c.includes("蟒")
+    c.includes("巨蜥科") ||
+    c.includes("蟒") ||
+    nameZh === "巨齿鲨" ||
+    nameZh === "斯特拉大海牛"
   ) {
     return "新生代古兽与海兽";
+  }
+  if (
+    c.includes("离片椎") ||
+    c.includes("两栖纲") ||
+    c.includes("干群四足动物") ||
+    c.includes("壳椎") ||
+    c.includes("无尾目")
+  ) {
+    return "早期四足类与古两栖类";
   }
   if (
     c.includes("沧龙") ||
     c.includes("蛇颈龙") ||
     c.includes("鱼龙") ||
     c.includes("鳍龙") ||
-    c.includes("原龙目") ||
+    c.includes("楯齿龙") ||
     c.includes("龟鳖") ||
+    c.includes("海鳄") ||
+    c.includes("鳄形超目") ||
     c.includes("鳄") ||
+    c.includes("厚茎鱼") ||
+    c.includes("乞丐鱼") ||
     nameZh.includes("沧龙") ||
-    nameZh.includes("蛇颈龙")
+    nameZh.includes("蛇颈龙") ||
+    nameZh === "长颈龙"
   ) {
-    return "中生代海生与水生爬行类";
+    return "中生代海生与水生动物";
   }
   if (
     c.includes("合弓纲") ||
     c.includes("盘龙") ||
     c.includes("兽孔目") ||
-    c.includes("丽齿兽")
+    c.includes("丽齿兽") ||
+    c.includes("副爬行") ||
+    c.includes("伪鳄") ||
+    c.includes("纤肢龙") ||
+    c.includes("威格尔蒂龙") ||
+    c.includes("林蜥") ||
+    c.includes("沙洛维龙") ||
+    c.includes("原龙目")
   ) {
-    return "合弓纲与早期羊膜类";
+    return "合弓纲与早期爬行类";
   }
   if (
+    c.includes("前分节") ||
+    c.includes("叶状形态") ||
+    c.includes("基干后生动物") ||
     c.includes("节肢动物") ||
     c.includes("恐虾") ||
     c.includes("三叶虫") ||
+    c.includes("软体动物") ||
     c.includes("盾皮鱼") ||
     c.includes("头足纲") ||
-    c.includes("肉鳍鱼")
+    c.includes("肉鳍鱼") ||
+    c.includes("软骨鱼") ||
+    c.includes("硬骨鱼") ||
+    c.includes("脊索动物门") ||
+    c.includes("无颌类") ||
+    c.includes("鳍甲鱼") ||
+    c.includes("骨甲鱼") ||
+    c.includes("缺甲鱼")
   ) {
     return "古生代无脊椎与古鱼类";
   }
   if (
     c.includes("孔子鸟") ||
     c.includes("鸟翼") ||
+    c.includes("擅攀鸟龙") ||
+    c.includes("黄昏鸟") ||
+    c.includes("伪齿鸟") ||
+    c.includes("阿根廷巨鹰") ||
     nameZh.includes("始祖鸟") ||
     nameZh.includes("近鸟龙")
   ) {

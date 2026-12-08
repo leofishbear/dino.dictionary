@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { orderedSpecies, sceneThumbSrc, thumbSrc } from "@/lib/catalog";
+import { WORLD_LAND_PATHS } from "@/lib/worldMapPaths";
 
 type Hotspot = {
   id: string;
   name: string;
+  shortName: string;
   formation: string;
   eraNote: string;
-  x: number;
-  y: number;
+  lon: number;
+  lat: number;
   matchTokens: string[];
 };
 
@@ -18,125 +20,198 @@ const HOTSPOTS: Hotspot[] = [
   {
     id: "burgess",
     name: "加拿大西部（布尔吉斯页岩 / 阿尔伯塔）",
-    formation: "布尔吉斯页岩 · 恐龙公园组",
-    eraNote: "寒武纪 / 晚白垩世",
-    x: 185,
-    y: 122,
-    matchTokens: ["加拿大", "布尔吉斯", "阿尔伯塔"],
+    shortName: "加拿大西部",
+    formation: "布尔吉斯页岩 · 恐龙公园组 · 米瓜沙",
+    eraNote: "寒武纪 / 泥盆纪 / 晚白垩世",
+    lon: -115.5,
+    lat: 51.4,
+    matchTokens: ["加拿大", "布尔吉斯", "阿尔伯塔", "魁北克", "新斯科舍"],
   },
   {
-    id: "north-america",
-    name: "美国西部（莫里森组 / 地狱溪组）",
-    formation: "莫里森组 · 地狱溪组 · 钦利组",
-    eraNote: "泥盆纪至第四纪",
-    x: 205,
-    y: 175,
-    matchTokens: ["美国", "北美", "莫里森", "地狱溪", "加州"],
+    id: "us-west",
+    name: "美国西部（莫里森组 / 地狱溪组 / 钦利组）",
+    shortName: "美国西部",
+    formation: "莫里森组 · 地狱溪组 · 钦利组 · 绿河组",
+    eraNote: "二叠纪至第四纪",
+    lon: -108.5,
+    lat: 43.2,
+    matchTokens: ["美国", "北美", "莫里森", "地狱溪", "怀俄明", "犹他", "内布拉斯加", "南达科他", "德克萨斯", "亚利桑那", "堪萨斯"],
+  },
+  {
+    id: "us-california",
+    name: "加州拉布雷亚与西部内陆海",
+    shortName: "加州与内陆海",
+    formation: "拉布雷亚沥青坑 · 尼奥布拉拉白垩层",
+    eraNote: "晚白垩世 / 晚更新世",
+    lon: -118.3,
+    lat: 34.1,
+    matchTokens: ["加州", "加利福尼亚", "拉布雷亚", "堪萨斯", "西部内陆海"],
+  },
+  {
+    id: "greenland",
+    name: "东格陵兰（四足动物登陆遗址）",
+    shortName: "东格陵兰",
+    formation: "东格陵兰晚泥盆世红层",
+    eraNote: "晚泥盆世",
+    lon: -23.0,
+    lat: 72.5,
+    matchTokens: ["格陵兰"],
+  },
+  {
+    id: "south-america-north",
+    name: "南美热带盆地（桑塔纳 / 亚马孙）",
+    shortName: "巴西与亚马孙",
+    formation: "桑塔纳组 · 塞雷洪组 · 佩德拉德福戈组",
+    eraNote: "二叠纪 / 白垩纪 / 古新世",
+    lon: -46.0,
+    lat: -6.5,
+    matchTokens: ["巴西", "哥伦比亚", "秘鲁", "玻利维亚"],
   },
   {
     id: "patagonia",
-    name: "南美洲（巴塔哥尼亚 / 月谷 / 亚马孙）",
-    formation: "伊斯基瓜拉斯托组 · 乌因库尔组",
-    eraNote: "晚三叠世至更新世",
-    x: 295,
-    y: 358,
-    matchTokens: ["阿根廷", "巴西", "秘鲁", "哥伦比亚", "南美", "巴塔哥尼亚"],
+    name: "南美巴塔哥尼亚与潘帕斯",
+    shortName: "巴塔哥尼亚",
+    formation: "伊斯基瓜拉斯托组 · 乌因库尔组 · 潘帕斯层",
+    eraNote: "晚三叠世至晚更新世",
+    lon: -67.5,
+    lat: -39.5,
+    matchTokens: ["阿根廷", "巴塔哥尼亚", "智利", "乌拉圭", "南美"],
   },
   {
-    id: "uk-europe",
-    name: "欧洲（莱姆里吉斯 / 索伦霍芬）",
-    formation: "侏罗纪海岸 · 索伦霍芬灰岩",
-    eraNote: "三叠纪至第四纪",
-    x: 472,
-    y: 132,
-    matchTokens: ["英国", "英格兰", "苏格兰", "德国", "法国", "荷兰", "比利时", "葡萄牙", "西班牙", "罗马尼亚", "瑞士", "意大利", "爱尔兰", "欧洲"],
+    id: "uk-west-europe",
+    name: "不列颠与西欧（莱姆里吉斯 / 苏格兰）",
+    shortName: "英国与西欧",
+    formation: "侏罗纪海岸 · 东柯克顿 · 老红砂岩",
+    eraNote: "埃迪卡拉纪至更新世",
+    lon: -2.8,
+    lat: 53.5,
+    matchTokens: ["英国", "英格兰", "苏格兰", "爱尔兰", "法国", "比利时", "荷兰", "葡萄牙", "西班牙"],
+  },
+  {
+    id: "central-europe",
+    name: "中欧与北欧（索尔恩霍芬 / 挪威）",
+    shortName: "德国与中北欧",
+    formation: "索尔恩霍芬灰岩 · 壳灰岩海 · 奥斯陆志留系",
+    eraNote: "志留纪至新近纪",
+    lon: 11.2,
+    lat: 49.0,
+    matchTokens: ["德国", "瑞士", "意大利", "奥地利", "捷克", "波兰", "罗马尼亚", "希腊", "挪威", "爱沙尼亚", "欧洲"],
   },
   {
     id: "north-africa",
-    name: "北非（凯姆凯姆河群 / 撒哈拉）",
-    formation: "凯姆凯姆群 · 埃尔哈兹组",
-    eraNote: "泥盆纪 / 白垩纪",
-    x: 475,
-    y: 222,
-    matchTokens: ["埃及", "摩洛哥", "尼日尔", "北非", "撒哈拉"],
+    name: "北非撒哈拉与法尤姆盆地",
+    shortName: "北非与撒哈拉",
+    formation: "凯姆凯姆群 · 菲祖阿塔页岩 · 法尤姆洼地",
+    eraNote: "奥陶纪 / 白垩纪 / 古近纪",
+    lon: 8.5,
+    lat: 27.5,
+    matchTokens: ["摩洛哥", "埃及", "尼日尔", "北非", "撒哈拉"],
   },
   {
     id: "east-south-africa",
-    name: "东非与南非（坦达古鲁 / 卡鲁盆地）",
-    formation: "坦达古鲁组 · 艾略特组",
-    eraNote: "二叠纪至白垩纪",
-    x: 548,
-    y: 312,
-    matchTokens: ["坦桑尼亚", "南非", "马达加斯加", "津巴布韦", "非洲"],
+    name: "东非坦达古鲁 · 卡鲁盆地 · 马达加斯加",
+    shortName: "东非与南非",
+    formation: "卡鲁盆地 · 坦达古鲁组 · 梅瓦拉诺组",
+    eraNote: "二叠纪至全新世",
+    lon: 31.5,
+    lat: -22.5,
+    matchTokens: ["南非", "坦桑尼亚", "马达加斯加", "津巴布韦", "纳米比亚", "赞比亚", "非洲"],
   },
   {
     id: "siberia",
-    name: "西伯利亚与乌拉尔（欧亚北方）",
-    formation: "更新世永久冻土带 · 乌拉尔二叠系",
-    eraNote: "二叠纪 / 更新世",
-    x: 700,
-    y: 95,
-    matchTokens: ["俄罗斯", "西伯利亚", "乌拉尔", "哈萨克斯坦", "中亚"],
+    name: "俄罗斯乌拉尔与西伯利亚冻土带",
+    shortName: "乌拉尔与西伯利亚",
+    formation: "永久冻土带 · 乌拉尔二叠系 · 白令海峡",
+    eraNote: "埃迪卡拉纪 / 二叠纪 / 更新世",
+    lon: 96.0,
+    lat: 63.0,
+    matchTokens: ["俄罗斯", "西伯利亚", "乌拉尔", "哈萨克斯坦", "吉尔吉斯斯坦", "中亚"],
   },
   {
     id: "mongolia",
     name: "蒙古戈壁（火焰崖 / 耐梅盖特）",
+    shortName: "蒙古戈壁",
     formation: "德加多克塔组 · 耐梅盖特组",
-    eraNote: "晚白垩世 / 始新世",
-    x: 718,
-    y: 158,
+    eraNote: "晚白垩世 / 始新世 / 中新世",
+    lon: 103.5,
+    lat: 44.0,
     matchTokens: ["蒙古"],
   },
   {
-    id: "china-northeast",
-    name: "中国北方与热河（辽西 / 山东 / 内蒙古）",
-    formation: "义县组 · 九佛堂组 · 王氏群",
-    eraNote: "晚侏罗世至更新世",
-    x: 780,
-    y: 176,
+    id: "china-north",
+    name: "中国北方（辽西热河 / 内蒙古 / 山东）",
+    shortName: "热河与华北",
+    formation: "义县组 · 九佛堂组 · 道虎沟 · 王氏群",
+    eraNote: "中侏罗世至中新世",
+    lon: 120.2,
+    lat: 41.3,
     matchTokens: ["辽宁", "辽西", "热河", "山东", "诸城", "内蒙古", "河北", "东北", "黑龙江", "吉林"],
   },
   {
-    id: "china-southwest",
-    name: "中国西南与西北（自贡 / 禄丰 / 新疆）",
-    formation: "沙溪庙组 · 禄丰组 · 石树沟组",
+    id: "china-south-west",
+    name: "中国西南与西北（澄江 / 曲靖 / 自贡 / 新疆）",
+    shortName: "澄江自贡与新疆",
+    formation: "澄江生物群 · 潇湘动物群 · 沙溪庙组 · 禄丰组 · 石树沟组",
     eraNote: "寒武纪至更新世",
-    x: 726,
-    y: 205,
-    matchTokens: ["四川", "自贡", "云南", "禄丰", "澄江", "新疆", "准噶尔", "广东", "广西", "甘肃", "贵州", "江西", "河南"],
+    lon: 103.8,
+    lat: 29.0,
+    matchTokens: ["云南", "澄江", "曲靖", "四川", "自贡", "禄丰", "新疆", "准噶尔", "甘肃", "广东", "广西", "贵州", "江西", "河南"],
+  },
+  {
+    id: "south-asia",
+    name: "南亚古特提斯海沿岸（巴基斯坦 / 印度）",
+    shortName: "巴基斯坦与南亚",
+    formation: "库尔达纳组（古鲸摇篮）",
+    eraNote: "早始新世",
+    lon: 72.5,
+    lat: 32.5,
+    matchTokens: ["巴基斯坦", "印度"],
   },
   {
     id: "oceania",
-    name: "大洋洲（澳大利亚与新西兰）",
-    formation: "温顿组 · 纳拉库特洞穴",
-    eraNote: "白垩纪 / 更新世",
-    x: 806,
-    y: 350,
+    name: "大洋洲（埃迪卡拉山 / 澳大利亚 / 新西兰）",
+    shortName: "澳大利亚与新西兰",
+    formation: "埃迪卡拉山 · 温顿组 · 纳拉库特洞穴",
+    eraNote: "埃迪卡拉纪 / 白垩纪 / 第四纪",
+    lon: 138.6,
+    lat: -29.5,
     matchTokens: ["澳大利亚", "澳洲", "新西兰"],
   },
   {
     id: "antarctica",
-    name: "南极洲（汉森组）",
-    formation: "横贯南极山脉汉森组",
-    eraNote: "早侏罗世",
-    x: 540,
-    y: 446,
+    name: "南极洲（横贯南极山脉）",
+    shortName: "南极洲",
+    formation: "汉森组 · 弗雷蒙德组",
+    eraNote: "泥盆纪 / 三叠纪 / 早侏罗世",
+    lon: 158.0,
+    lat: -77.5,
     matchTokens: ["南极"],
   },
   {
     id: "global-ocean",
     name: "古大洋与全球温暖海域",
-    formation: "泛大洋 / 特提斯海 / 新近纪暖海",
-    eraNote: "寒武纪至新近纪",
-    x: 382,
-    y: 268,
+    shortName: "古大洋海域",
+    formation: "泛大洋 · 特提斯海 · 新近纪暖海",
+    eraNote: "寒武纪至全新世",
+    lon: -38.0,
+    lat: 16.0,
     matchTokens: ["全球", "海域", "海洋", "大洋", "特提斯"],
   },
 ];
 
+function lonToX(lon: number): number {
+  return ((lon + 180) / 360) * 1000;
+}
+
+function latToY(lat: number): number {
+  return ((90 - lat) / 180) * 500;
+}
+
 export function FossilMapView() {
-  const [activeId, setActiveId] = useState<string>("china-northeast");
+  const [activeId, setActiveId] = useState<string>("china-north");
+  const [hoverId, setHoverId] = useState<string | null>(null);
   const [cardMedia, setCardMedia] = useState<"scene" | "plate">("scene");
+  const [eraFilter, setEraFilter] = useState<string>("");
 
   const hotspotCounts = useMemo(() => {
     const map = new Map<string, typeof orderedSpecies>();
@@ -155,72 +230,213 @@ export function FossilMapView() {
   }, []);
 
   const currentSpot = HOTSPOTS.find((h) => h.id === activeId) ?? HOTSPOTS[0];
-  const currentList = hotspotCounts.get(currentSpot.id) ?? [];
+  const rawList = hotspotCounts.get(currentSpot.id) ?? [];
+  const spotEras = useMemo(
+    () => Array.from(new Set(rawList.map((s) => s.era))),
+    [rawList],
+  );
+  const currentList = useMemo(
+    () => (eraFilter ? rawList.filter((s) => s.era === eraFilter) : rawList),
+    [rawList, eraFilter],
+  );
+
+  const hoveredSpot = hoverId ? HOTSPOTS.find((h) => h.id === hoverId) : null;
+
+  function selectSpot(id: string) {
+    setActiveId(id);
+    setEraFilter("");
+  }
 
   return (
     <article>
       <p className="kicker">图鉴 · 产地</p>
       <h1>全球化石产地分布地图</h1>
       <p className="deck">
-        点击地图上的著名化石产地与经典地层，探索分布在世界各地的 {orderedSpecies.length} 种古生物。
+        基于 Natural Earth 真实海岸线绘制的博物志地图。点击世界各地 {HOTSPOTS.length} 处著名化石宝库与经典地层，探索跨越 6 亿年的 {orderedSpecies.length} 种古生物。
       </p>
 
-      <div className="map-stage">
+      <div className="map-stage" style={{ position: "relative" }}>
         <svg
           className="fossil-svg"
-          viewBox="0 0 960 480"
+          viewBox="0 0 1000 500"
           role="img"
-          aria-label="全球著名古生物化石产地分布交互地图"
+          aria-label="全球著名古生物化石产地高精度分布交互地图"
+          style={{ width: "100%", height: "auto", display: "block", borderRadius: "6px" }}
         >
-          <rect x="0" y="0" width="960" height="480" fill="#ebe4d5" rx="6" />
-          {[96, 192, 288, 384].map((y) => (
-            <line key={y} x1="0" y1={y} x2="960" y2={y} stroke="rgba(34,28,23,0.08)" strokeDasharray="4 4" />
-          ))}
-          {[160, 320, 480, 640, 800].map((x) => (
-            <line key={x} x1={x} y1="0" x2={x} y2="480" stroke="rgba(34,28,23,0.08)" strokeDasharray="4 4" />
-          ))}
+          <defs>
+            <radialGradient id="oceanGrad" cx="50%" cy="46%" r="68%">
+              <stop offset="0%" stopColor="#e6ecea" />
+              <stop offset="65%" stopColor="#dce4e2" />
+              <stop offset="100%" stopColor="#d1dbd8" />
+            </radialGradient>
+            <filter id="landShadow" x="-2%" y="-2%" width="104%" height="104%">
+              <feDropShadow dx="0" dy="1.2" stdDeviation="1.4" floodColor="#5b5243" floodOpacity="0.22" />
+            </filter>
+          </defs>
 
-          <g fill="#d9ceb9" stroke="#b9ab90" strokeWidth="1.2">
-            <path d="M90,78 L165,68 L268,78 L286,120 L256,168 L228,198 L208,235 L186,232 L162,192 L124,158 L84,116 Z" />
-            <path d="M312,48 L368,42 L378,86 L336,98 Z" />
-            <path d="M236,248 L296,248 L342,292 L322,366 L288,418 L264,408 L260,340 L234,286 Z" />
-            <path d="M432,88 L508,74 L548,96 L536,144 L486,158 L442,152 L434,118 Z" />
-            <path d="M436,174 L516,172 L566,214 L582,272 L538,358 L494,364 L468,290 L428,236 Z" />
-            <path d="M542,76 L720,62 L846,96 L838,162 L796,222 L738,246 L678,242 L614,226 L562,186 L538,140 Z" />
-            <path d="M748,312 L836,304 L858,358 L818,392 L752,374 Z" />
-            <path d="M250,452 L710,452 L690,470 L270,470 Z" />
+          {/* Ocean background & double archival atlas frame */}
+          <rect x="0" y="0" width="1000" height="500" fill="url(#oceanGrad)" rx="6" />
+          <rect x="6" y="6" width="988" height="488" fill="none" stroke="rgba(45,42,36,0.22)" strokeWidth="1" rx="3" />
+          <rect x="10" y="10" width="980" height="480" fill="none" stroke="rgba(45,42,36,0.12)" strokeWidth="0.6" />
+
+          {/* Latitude graticules & labels */}
+          {[
+            { lat: 60, label: "60°N" },
+            { lat: 30, label: "30°N" },
+            { lat: 0, label: "0°" },
+            { lat: -30, label: "30°S" },
+            { lat: -60, label: "60°S" },
+          ].map(({ lat, label }) => {
+            const y = latToY(lat);
+            return (
+              <g key={label}>
+                <line
+                  x1="10"
+                  y1={y}
+                  x2="990"
+                  y2={y}
+                  stroke={lat === 0 ? "rgba(110, 65, 45, 0.25)" : "rgba(45, 42, 36, 0.1)"}
+                  strokeWidth={lat === 0 ? "0.9" : "0.7"}
+                  strokeDasharray={lat === 0 ? "6 4" : "3 4"}
+                />
+                <text x="16" y={y - 3} fontSize="8.5" fill="rgba(45,42,36,0.48)" fontFamily="serif">
+                  {label}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Longitude graticules & labels */}
+          {[
+            { lon: -120, label: "120°W" },
+            { lon: -60, label: "60°W" },
+            { lon: 0, label: "0°" },
+            { lon: 60, label: "60°E" },
+            { lon: 120, label: "120°E" },
+          ].map(({ lon, label }) => {
+            const x = lonToX(lon);
+            return (
+              <g key={label}>
+                <line
+                  x1={x}
+                  y1="10"
+                  x2={x}
+                  y2="490"
+                  stroke="rgba(45, 42, 36, 0.09)"
+                  strokeWidth="0.7"
+                  strokeDasharray="3 4"
+                />
+                <text x={x + 4} y="22" fontSize="8.5" fill="rgba(45,42,36,0.48)" fontFamily="serif">
+                  {label}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Real Natural Earth 110m vector land polygons */}
+          <g fill="#dfd4be" stroke="#9e8f75" strokeWidth="0.85" strokeLinejoin="round" filter="url(#landShadow)">
+            {WORLD_LAND_PATHS.map((d, i) => (
+              <path key={i} d={d} />
+            ))}
           </g>
 
+          {/* Vintage cartographic compass rose (bottom-left) */}
+          <g transform="translate(64, 434)" opacity="0.58">
+            <circle r="22" fill="rgba(243,238,228,0.65)" stroke="#6d5f4b" strokeWidth="0.8" />
+            <circle r="17" fill="none" stroke="#6d5f4b" strokeWidth="0.4" strokeDasharray="2 2" />
+            <polygon points="0,-16 3.5,-3.5 0,-5 -3.5,-3.5" fill="#8f3d2c" />
+            <polygon points="0,16 3.5,3.5 0,5 -3.5,3.5" fill="#6d5f4b" />
+            <polygon points="16,0 3.5,-3.5 5,0 3.5,3.5" fill="#6d5f4b" />
+            <polygon points="-16,0 -3.5,-3.5 -5,0 -3.5,3.5" fill="#6d5f4b" />
+            <text y="-18.5" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="#8f3d2c" fontFamily="serif">
+              N
+            </text>
+            <text y="23.5" textAnchor="middle" fontSize="6.5" fill="#6d5f4b" fontFamily="serif">
+              S
+            </text>
+            <text x="20" y="2.5" textAnchor="start" fontSize="6.5" fill="#6d5f4b" fontFamily="serif">
+              E
+            </text>
+            <text x="-20" y="2.5" textAnchor="end" fontSize="6.5" fill="#6d5f4b" fontFamily="serif">
+              W
+            </text>
+          </g>
+
+          {/* Map title plate & legend (bottom-right) */}
+          <g transform="translate(778, 452)" opacity="0.82">
+            <rect width="202" height="30" rx="3" fill="rgba(243,238,228,0.88)" stroke="rgba(110,95,75,0.35)" strokeWidth="0.8" />
+            <circle cx="14" cy="15" r="5" fill="#8f3d2c" stroke="#f3eee4" strokeWidth="1.2" />
+            <text x="24" y="18" fontSize="9.5" fill="#2d2620">当前产地</text>
+            <circle cx="82" cy="15" r="4.5" fill="#2f4d3a" stroke="#f3eee4" strokeWidth="1.2" />
+            <text x="92" y="18" fontSize="9.5" fill="#2d2620">著名化石产地（数字为收录种数）</text>
+          </g>
+
+          {/* Interactive fossil hotspot pins */}
           {HOTSPOTS.map((h) => {
             const count = hotspotCounts.get(h.id)?.length ?? 0;
             const isActive = h.id === activeId;
+            const isHover = h.id === hoverId;
+            const x = lonToX(h.lon);
+            const y = latToY(h.lat);
+            const r = isActive ? 12.5 : isHover ? 11 : Math.min(10.5, 7.5 + Math.sqrt(count) * 0.45);
             return (
               <g
                 key={h.id}
                 className="map-pin"
-                transform={`translate(${h.x}, ${h.y})`}
-                onClick={() => setActiveId(h.id)}
+                transform={`translate(${x.toFixed(1)}, ${y.toFixed(1)})`}
+                onClick={() => selectSpot(h.id)}
+                onMouseEnter={() => setHoverId(h.id)}
+                onMouseLeave={() => setHoverId((cur) => (cur === h.id ? null : cur))}
                 style={{ cursor: "pointer" }}
               >
-                {isActive ? <circle r="19" fill="rgba(143, 61, 44, 0.22)" /> : null}
+                {isActive ? (
+                  <>
+                    <circle r="22" fill="rgba(143, 61, 44, 0.14)" />
+                    <circle r="16.5" fill="rgba(143, 61, 44, 0.24)" />
+                  </>
+                ) : isHover ? (
+                  <circle r="15.5" fill="rgba(47, 77, 58, 0.2)" />
+                ) : null}
                 <circle
-                  r={isActive ? 11 : 8.5}
-                  fill={isActive ? "#8f3d2c" : "#3e4d38"}
-                  stroke="#f3eee4"
+                  r={r}
+                  fill={isActive ? "#8f3d2c" : isHover ? "#235347" : "#2f4d3a"}
+                  stroke="#f8f4eb"
                   strokeWidth="2"
                 />
                 <text
-                  y="3.5"
+                  y="3.4"
                   textAnchor="middle"
-                  fontSize="9.5"
-                  fontWeight="600"
-                  fill="#f3eee4"
+                  fontSize={isActive ? "10" : "8.8"}
+                  fontWeight="700"
+                  fill="#f8f4eb"
                 >
                   {count}
                 </text>
               </g>
             );
           })}
+
+          {/* Crisp SVG hover tooltip */}
+          {hoveredSpot ? (() => {
+            const hx = lonToX(hoveredSpot.lon);
+            const hy = latToY(hoveredSpot.lat);
+            const boxW = 216;
+            const boxH = 44;
+            const tx = hx + 16 + boxW > 988 ? hx - boxW - 14 : hx + 14;
+            const ty = Math.max(16, Math.min(440, hy - 22));
+            const cnt = hotspotCounts.get(hoveredSpot.id)?.length ?? 0;
+            return (
+              <g transform={`translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`} style={{ pointerEvents: "none" }}>
+                <rect width={boxW} height={boxH} rx="4" fill="#231f1b" fillOpacity="0.93" stroke="#d9ceb9" strokeWidth="0.8" />
+                <text x="10" y="18" fontSize="11" fontWeight="600" fill="#f7f2e7">
+                  {hoveredSpot.shortName} · {cnt} 种
+                </text>
+                <text x="10" y="34" fontSize="9.2" fill="#d3c7b4">
+                  {hoveredSpot.formation.slice(0, 22)}
+                </text>
+              </g>
+            );
+          })() : null}
         </svg>
 
         <div className="facet-options" role="group" aria-label="快速切换化石产地" style={{ marginTop: "0.9rem" }}>
@@ -230,9 +446,9 @@ export function FossilMapView() {
               type="button"
               className="chip"
               aria-current={h.id === activeId ? "true" : undefined}
-              onClick={() => setActiveId(h.id)}
+              onClick={() => selectSpot(h.id)}
             >
-              {h.name.split("（")[0]} ({hotspotCounts.get(h.id)?.length ?? 0})
+              {h.shortName} ({hotspotCounts.get(h.id)?.length ?? 0})
             </button>
           ))}
         </div>
@@ -265,6 +481,30 @@ export function FossilMapView() {
             </button>
           </div>
         </div>
+
+        {spotEras.length > 1 ? (
+          <div className="facet-options" role="group" aria-label="按地质时代筛选该产地" style={{ marginTop: "0.75rem" }}>
+            <button
+              type="button"
+              className="chip"
+              aria-current={!eraFilter ? "true" : undefined}
+              onClick={() => setEraFilter("")}
+            >
+              全部时代 ({rawList.length})
+            </button>
+            {spotEras.map((era) => (
+              <button
+                key={era}
+                type="button"
+                className="chip"
+                aria-current={eraFilter === era ? "true" : undefined}
+                onClick={() => setEraFilter(era)}
+              >
+                {era} ({rawList.filter((s) => s.era === era).length})
+              </button>
+            ))}
+          </div>
+        ) : null}
 
         <ul className="plate-grid" style={{ marginTop: "1rem" }}>
           {currentList.map((item) => (

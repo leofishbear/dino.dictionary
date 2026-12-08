@@ -10,8 +10,8 @@ function fail(message) {
   process.exit(1);
 }
 
-if (catalog.version !== "v2.0.0") fail(`version ${catalog.version}`);
-if (catalog.entries.length !== 174) fail(`expected 174 species, got ${catalog.entries.length}`);
+if (catalog.version !== "v3.0.0") fail(`version ${catalog.version}`);
+if (catalog.entries.length !== 256) fail(`expected 256 species, got ${catalog.entries.length}`);
 if (!catalog.page.useDistributionNotHabitat) fail("distribution flag missing");
 if (JSON.stringify(catalog.page.infoBar) !== JSON.stringify(["nameSci", "era", "size", "diet", "distribution"])) {
   fail(`infoBar ${catalog.page.infoBar.join(",")}`);
@@ -23,7 +23,7 @@ if (JSON.stringify(catalog.search.match) !== JSON.stringify(["nameZh", "nameSci"
 const ids = catalog.entries.map((item) => item.id);
 if (new Set(ids).size !== ids.length) fail("duplicate id");
 
-if (ids.length !== 174) fail(`expected 174 species, got ${ids.length}`);
+if (ids.length !== 256) fail(`expected 256 species, got ${ids.length}`);
 
 const byId = Object.fromEntries(catalog.entries.map((item) => [item.id, item]));
 

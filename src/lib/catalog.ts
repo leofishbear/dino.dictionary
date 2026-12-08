@@ -76,8 +76,8 @@ export const INFO_BAR_LABELS: Record<string, string> = {
 };
 
 function assertEntries(file: EntryFile) {
-  if (file.version !== "v2.0.0") {
-    throw new Error(`Expected entries v2.0.0, received ${file.version}`);
+  if (file.version !== "v3.0.0") {
+    throw new Error(`Expected entries v3.0.0, received ${file.version}`);
   }
   if (!file.page.useDistributionNotHabitat) {
     throw new Error("Entries require the distribution field");
@@ -92,8 +92,8 @@ function assertEntries(file: EntryFile) {
       throw new Error(`Search match must include ${key}`);
     }
   }
-  if (!Array.isArray(file.entries) || file.entries.length !== 174) {
-    throw new Error(`Entries v2.0.0 must list exactly 174 species, got ${file.entries?.length}`);
+  if (!Array.isArray(file.entries) || file.entries.length !== 256) {
+    throw new Error(`Entries v3.0.0 must list exactly 256 species, got ${file.entries?.length}`);
   }
   const ids = new Set<string>();
   for (const entry of file.entries) {
@@ -208,6 +208,7 @@ export function sceneThumbSrc(id: string): string {
 }
 
 export const ERA_CHRONOLOGY = [
+  "埃迪卡拉纪",
   "寒武纪",
   "奥陶纪",
   "志留纪",
@@ -234,6 +235,9 @@ export const diets = uniqueInOrder(species.map((item) => item.diet));
 export const distributions = uniqueInOrder(species.map((item) => item.distribution));
 
 export const GROUP_ORDER = [
+  "古生代无脊椎与古鱼类",
+  "早期四足类与古两栖类",
+  "合弓纲与早期爬行类",
   "兽脚类",
   "蜥脚类",
   "鸟脚与鸭嘴龙类",
@@ -241,9 +245,7 @@ export const GROUP_ORDER = [
   "剑龙与甲龙类",
   "早期鸟类与近鸟类",
   "翼龙类",
-  "中生代海生与水生爬行类",
-  "古生代无脊椎与古鱼类",
-  "合弓纲与早期羊膜类",
+  "中生代海生与水生动物",
   "新生代古兽与海兽",
 ] as const;
 
@@ -267,7 +269,7 @@ export const regionFacets: Array<{ name: string; count: number }> = (() => {
     .sort((a, b) => b.count - a.count || order.indexOf(a.name) - order.indexOf(b.name));
 })();
 
-/** Species ordered chronologically from Cambrian to Quaternary with continuous display numbering. */
+/** Species ordered chronologically from Ediacaran to Quaternary with continuous display numbering. */
 export const orderedSpecies: Species[] = eras.flatMap((era) =>
   species.filter((item) => item.era === era),
 );
@@ -328,5 +330,5 @@ export function homeDeck(): string {
     rex && vel && rexAlias && velAlias
       ? `搜「${rexAlias}」打开的是${rex.nameZh}，搜「${velAlias}」打开的是${vel.nameZh}。`
       : "";
-  return `跨越寒武纪至第四纪更新世，已收录 ${species.length} 种古生物。检索以中文名、学名和别名。${example}`;
+  return `跨越埃迪卡拉纪至第四纪更新世，已收录 ${species.length} 种古生物。检索以中文名、学名和别名。${example}`;
 }

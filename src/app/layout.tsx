@@ -5,10 +5,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "恐龙百科",
-    template: "%s · 恐龙百科",
+    default: "古生物百科",
+    template: "%s · 古生物百科",
   },
-  description: "面向读者与学生的中文恐龙图鉴。第一批目录收录三叠纪、侏罗纪与白垩纪的物种。",
+  description: `面向读者与学生的中文古生物图鉴，跨越寒武纪至更新世，已收录 ${species.length} 个代表性古生物物种。`,
+  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
@@ -31,15 +32,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <div className="shell">
-          <Link className="spine" href="/" aria-label="恐龙百科首页">
-            <span className="spine-title">恐龙百科</span>
+          <Link className="spine" href="/" aria-label="古生物百科首页">
+            <span className="spine-title">古生物百科</span>
             <span className="spine-ver">{catalog.version}</span>
           </Link>
           <div className="sheet">
+            <nav className="top-nav" aria-label="全站栏目">
+              <div className="top-nav-inner">
+                <Link className="top-nav-link" href="/">
+                  目录图鉴
+                </Link>
+                <Link className="top-nav-link" href="/map">
+                  化石地图
+                </Link>
+                <Link className="top-nav-link" href="/timeline">
+                  地质时间轴
+                </Link>
+                <Link className="top-nav-link" href="/compare">
+                  体型对比
+                </Link>
+                <Link className="top-nav-link" href="/quiz">
+                  看图猜物
+                </Link>
+              </div>
+            </nav>
             <main className="wrap">{children}</main>
             <footer className="colophon">
               <p>
-                恐龙百科 · 目录 {catalog.version} · 共 {species.length} 条。信息条和简介按已核条目显示。
+                古生物百科 · 目录 {catalog.version} · 共 {species.length} 条。信息条和简介按已核条目显示。
               </p>
             </footer>
           </div>

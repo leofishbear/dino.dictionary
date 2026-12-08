@@ -1,0 +1,186 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { orderedSpecies, parseLengthMeters, speciesGroup } from "@/lib/catalog";
+
+const PRESETS: Array<{ label: string; a: string; b: string }> = [
+  { label: "暴龙 vs 南方巨兽龙", a: "tyrannosaurus-rex", b: "giganotosaurus-carolinii" },
+  { label: "马门溪龙 vs 阿根廷龙", a: "mamenchisaurus-constructus", b: "argentinosaurus-huinculensis" },
+  { label: "伶盗龙 vs 恐爪龙", a: "velociraptor-mongoliensis", b: "deinonychus-antirrhopus" },
+  { label: "棘龙 vs 似鳄龙", a: "spinosaurus-aegyptiacus", b: "suchomimus-tenerensis" },
+];
+
+const HUMAN_M = 1.75;
+
+export function CompareView() {
+  const [idA, setIdA] = useState("tyrannosaurus-rex");
+  const [idB, setIdB] = useState("giganotosaurus-carolinii");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const a = params.get("a");
+    const b = params.get("b");
+    if (a && orderedSpecies.some((s) => s.id === a)) setIdA(a);
+    if (b && orderedSpecies.some((s) => s.id === b)) setIdB(b);
+  }, []);
+
+  const spA = useMemo(() => orderedSpecies.find((s) => s.id === idA) ?? orderedSpecies[0], [idA]);
+  const spB = useMemo(() => orderedSpecies.find((s) => s.id === idB) ?? orderedSpecies[1], [idB]);
+
+  const lenA = parseLengthMeters(spA.sizeText);
+  const lenB = parseLengthMeters(spB.sizeText);
+  const maxLen = Math.max(lenA ?? 0, lenB ?? 0, HUMAN_M, 2);
+
+  const widthA = lenA !== null ? Math.max(14, Math.round((lenA / maxLen) * 100)) : 50;
+  const widthB = lenB !== null ? Math.max(14, Math.round((lenB / maxLen) * 100)) : 50;
+  const widthHuman = Math.max(4, Math.round((HUMAN_M / maxLen) * 100));
+
+  return (
+    <article>
+      <p className="kicker">图鉴 · 对比</p>
+      <h1>体型同框对比</h1>
+      <p className="deck">
+        任选两种恐龙，按条目已核体长等比缩放对照；若某条目未收录体长数值，则按默认画幅展示并标注「未记体长」。
+      </p>
+
+      <div className="quick-queries" aria-label="热门对比组合">
+        <span className="quick-label">经典组合</span>
+        {PRESETS.map((p) => (
+          <button
+            key={p.label}
+            type="button"
+            className="quick-btn"
+            aria-pressed={idA === p.a && idB === p.b}
+            onClick={() => {
+              setIdA(p.a);
+              setIdB(p.b);
+            }}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="compare-controls">
+        <label className="compare-picker">
+          <span>物种 A</span>
+          <select value={idA} onChange={(e) => setIdA(e.target.value)}>
+            {orderedSpecies.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.nameZh}（{s.era}）
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="compare-picker">
+          <span>物种 B</span>
+          <select value={idB} onChange={(e) => setIdB(e.target.value)}>
+            {orderedSpecies.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.nameZh}（{s.era}）
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+
+      <section className="compare-stage" aria-label="等比同框展示">
+        <div className="compare-track-row">
+          <div className="compare-track-label">
+            <Link href={`/species/${spA.id}`} className="compare-name">
+              {spA.nameZh}
+            </Link>
+            <span className="compare-len">{lenA !== null ? `约 ${lenA} 米` : "未记体长"}</span>
+          </div>
+          <div className="compare-silhouette-box">
+            <img
+              src={`/plates/${spA.id}.jpg`}
+              alt={`${spA.nameZh}侧视`}
+              style={{ width: `${widthA}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="compare-track-row">
+          <div className="compare-track-label">
+            <Link href={`/species/${spB.id}`} className="compare-name">
+              {spB.nameZh}
+            </Link>
+            <span className="compare-len">{lenB !== null ? `约 ${lenB} 米` : "未记体长"}</span>
+          </div>
+          <div className="compare-silhouette-box">
+            <img
+              src={`/plates/${spB.id}.jpg`}
+              alt={`${spB.nameZh}侧视`}
+              style={{ width: `${widthB}%` }}
+            />
+          </div>
+        </div>
+
+        <div className="compare-human-ref">
+          <div className="compare-human-bar" style={{ width: `${widthHuman}%` }} />
+          <span>参考刻度：1.75 米成年人（当前画幅全宽对应约 {maxLen} 米）</span>
+        </div>
+      </section>
+
+      <div className="compare-table-wrap">
+        <table className="compare-table">
+          <thead>
+            <tr>
+              <th>项目</th>
+              <th>
+                <Link href={`/species/${spA.id}`}>{spA.nameZh}</Link>
+              </th>
+              <th>
+                <Link href={`/species/${spB.id}`}>{spB.nameZh}</Link>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>学名</th>
+              <td className="latin" lang="la">
+                {spA.nameSci}
+              </td>
+              <td className="latin" lang="la">
+                {spB.nameSci}
+              </td>
+            </tr>
+            <tr>
+              <th>类群</th>
+              <td>{speciesGroup(spA.clade, spA.nameZh)}</td>
+              <td>{speciesGroup(spB.clade, spB.nameZh)}</td>
+            </tr>
+            <tr>
+              <th>时代</th>
+              <td>
+                {spA.era}
+                {spA.eraDetail ? <span className="sub">{spA.eraDetail}</span> : null}
+              </td>
+              <td>
+                {spB.era}
+                {spB.eraDetail ? <span className="sub">{spB.eraDetail}</span> : null}
+              </td>
+            </tr>
+            <tr>
+              <th>体型</th>
+              <td>{spA.sizeText || "—"}</td>
+              <td>{spB.sizeText || "—"}</td>
+            </tr>
+            <tr>
+              <th>食性</th>
+              <td>{spA.diet}</td>
+              <td>{spB.diet}</td>
+            </tr>
+            <tr>
+              <th>分布</th>
+              <td>{spA.distribution}</td>
+              <td>{spB.distribution}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  );
+}

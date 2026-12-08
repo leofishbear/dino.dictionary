@@ -1,43 +1,215 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type Phase = "try" | "ok" | "miss";
+type MediaTab = "scene" | "plate" | "skeleton";
 
 export function SpeciesPlate({
   id,
   name,
+  nameSci,
   src,
   known,
+  sceneUrl,
+  sceneCaption,
+  skeletonUrl,
+  skeletonCaption,
 }: {
   id: string;
   name: string;
+  nameSci?: string;
   src: string;
   known: boolean;
+  sceneUrl?: string;
+  sceneCaption?: string;
+  skeletonUrl?: string;
+  skeletonCaption?: string;
 }) {
-  // When the plate file is absent, skip the request so the page never flashes a broken image.
   const [phase, setPhase] = useState<Phase>(known ? "ok" : "miss");
+  const [activeTab, setActiveTab] = useState<MediaTab>(sceneUrl ? "scene" : "plate");
+  const [zoomed, setZoomed] = useState(false);
+
+  const showingScene = activeTab === "scene" && Boolean(sceneUrl);
+  const showingSkeleton = activeTab === "skeleton" && Boolean(skeletonUrl);
+
+  const currentSrc = showingSkeleton
+    ? skeletonUrl!
+    : showingScene
+      ? sceneUrl!
+      : src;
+
+  const currentAlt = showingSkeleton
+    ? `${name}骨骼复原图：${skeletonCaption || "博物馆骨骼与体廓复原"}`
+    : showingScene
+      ? `${name}生态复原图：${sceneCaption || "古生态环境复原"}`
+      : `${name}，面朝左的全身侧视`;
+
+  const currentCaption = showingSkeleton
+    ? `${name} · 骨骼复原${skeletonCaption ? `（${skeletonCaption}）` : ""}`
+    : showingScene
+      ? `${name} · 生态复原${sceneCaption ? `（${sceneCaption}）` : ""}`
+      : `${name} · 侧视`;
+
+  const hasMultiple = Boolean(sceneUrl) || Boolean(skeletonUrl);
+
+  useEffect(() => {
+    if (!zoomed) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setZoomed(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [zoomed]);
 
   return (
-    <figure className="plate-frame">
-      <div className={`plate phase-${phase}`}>
-        {phase !== "miss" ? (
-          <img
-            src={src}
-            width={1280}
-            height={720}
-            alt={`${name}，面朝左的全身侧视`}
-            fetchPriority="high"
-            onLoad={() => setPhase("ok")}
-            onError={() => setPhase("miss")}
-          />
+    <>
+      <figure className="plate-frame">
+        {hasMultiple ? (
+          <div className="plate-tabs" role="tablist" aria-label="切换图版视图">
+            {sceneUrl ? (
+              <button
+                type="button"
+                role="tab"
+                className="plate-tab"
+                aria-selected={activeTab === "scene"}
+                onClick={() => setActiveTab("scene")}
+              >
+                生态复原
+              </button>
+            ) : null}
+            <button
+              type="button"
+              role="tab"
+              className="plate-tab"
+              aria-selected={activeTab === "plate"}
+              onClick={() => setActiveTab("plate")}
+            >
+              侧视图版
+            </button>
+            {skeletonUrl ? (
+              <button
+                type="button"
+                role="tab"
+                className="plate-tab"
+                aria-selected={activeTab === "skeleton"}
+                onClick={() => setActiveTab("skeleton")}
+              >
+                骨骼复原
+              </button>
+            ) : null}
+          </div>
         ) : null}
-        <div className="plate-fallback">
-          <span>配图待补</span>
-          <small>{id}.jpg</small>
+
+        <div className={`plate phase-${phase}${showingSkeleton ? " plate-skeleton" : ""}`}>
+          {phase !== "miss" ? (
+            <button
+              type="button"
+              className="plate-trigger"
+              onClick={() => setZoomed(true)}
+              aria-label={`放大查看${name}图版`}
+            >
+              <img
+                src={currentSrc}
+                width={1280}
+                height={720}
+                alt={currentAlt}
+                fetchPriority="high"
+                onLoad={() => setPhase("ok")}
+                onError={() => setPhase("miss")}
+              />
+            </button>
+          ) : null}
+          <div className="plate-fallback">
+            <span>配图待补</span>
+            <small>{id}.jpg</small>
+          </div>
         </div>
-      </div>
-      {phase === "ok" ? <figcaption className="plate-caption">{name} · 侧视</figcaption> : null}
-    </figure>
+
+        {hasMultiple ? (
+          <div className="plate-strip" aria-label="图版缩略切换">
+            {sceneUrl ? (
+              <button
+                type="button"
+                className={`strip-thumb ${activeTab === "scene" ? "strip-thumb-active" : ""}`}
+                onClick={() => setActiveTab("scene")}
+              >
+                <img src={sceneUrl} alt="生态复原缩略图" />
+                <span>生态复原</span>
+              </button>
+            ) : null}
+            <button
+              type="button"
+              className={`strip-thumb ${activeTab === "plate" ? "strip-thumb-active" : ""}`}
+              onClick={() => setActiveTab("plate")}
+            >
+              <img src={src} alt="侧视图版缩略图" />
+              <span>侧视图版</span>
+            </button>
+            {skeletonUrl ? (
+              <button
+                type="button"
+                className={`strip-thumb ${activeTab === "skeleton" ? "strip-thumb-active" : ""}`}
+                onClick={() => setActiveTab("skeleton")}
+              >
+                <img src={skeletonUrl} alt="骨骼复原缩略图" />
+                <span>骨骼复原</span>
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+
+        {phase === "ok" ? (
+          <figcaption className="plate-caption">
+            <span>{currentCaption}</span>
+            <button
+              type="button"
+              className="plate-zoom-btn"
+              onClick={() => setZoomed(true)}
+            >
+              查看大图
+            </button>
+          </figcaption>
+        ) : null}
+      </figure>
+
+      {zoomed && phase === "ok" ? (
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${name}图版大图`}
+          onClick={() => setZoomed(false)}
+        >
+          <div className="lightbox-inner" onClick={(event) => event.stopPropagation()}>
+            <div className="lightbox-bar">
+              <div className="lightbox-title">
+                <strong>{name}</strong>
+                {nameSci ? (
+                  <span className="lightbox-sci" lang="la">
+                    {nameSci}
+                  </span>
+                ) : null}
+              </div>
+              <button
+                type="button"
+                className="lightbox-close"
+                onClick={() => setZoomed(false)}
+                aria-label="关闭大图"
+              >
+                关闭
+              </button>
+            </div>
+            <img
+              className="lightbox-img"
+              src={currentSrc}
+              width={1280}
+              height={720}
+              alt={currentAlt}
+            />
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }

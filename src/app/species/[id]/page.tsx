@@ -1,15 +1,33 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SizeScaleBar } from "@/components/SizeScaleBar";
+import { SpeciesActions } from "@/components/SpeciesActions";
+import { SpeciesNavKeys } from "@/components/SpeciesNavKeys";
 import { SpeciesPlate } from "@/components/SpeciesPlate";
 import {
   INFO_BAR_LABELS,
+  adjacentSpecies,
   aliasParts,
   catalog,
+  displayNoById,
   getSpecies,
+  relatedSpecies,
   species,
+  speciesGroup,
+  thumbSrc,
   type Species,
 } from "@/lib/catalog";
-import { hasPlate, plateSrc } from "@/lib/plates";
+import {
+  SCENE_CAPTIONS,
+  SKELETON_CAPTIONS,
+  hasPlate,
+  hasScene,
+  hasSkeleton,
+  plateSrc,
+  sceneSrc,
+  skeletonSrc,
+} from "@/lib/plates";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -23,9 +41,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const item = getSpecies(id);
   if (!item) return { title: "未找到条目" };
+  const img = plateSrc(item.id);
+  const desc = `${item.nameZh}（${item.nameSci}）· ${item.era} · ${item.diet} · ${item.distribution}`;
   return {
     title: item.nameZh,
-    description: `${item.nameZh}，${item.nameSci}。${item.era}。`,
+    description: desc,
+    openGraph: {
+      title: `${item.nameZh} · 恐龙百科`,
+      description: desc,
+      images: [{ url: img, width: 1280, height: 720, alt: `${item.nameZh}侧视图版` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${item.nameZh} · 恐龙百科`,
+      description: desc,
+      images: [img],
+    },
   };
 }
 
@@ -40,16 +71,20 @@ function InfoValue({ item, field }: { item: Species; field: string }) {
     case "era":
       return (
         <>
-          <span>{item.era}</span>
+          <Link className="fact-link" href={`/?era=${encodeURIComponent(item.era)}`}>
+            {item.era}
+          </Link>
           {item.eraDetail ? <span className="sub">{item.eraDetail}</span> : null}
         </>
       );
     case "size":
-      return item.sizeText ? item.sizeText : null;
+      return item.sizeText ? item.sizeText : <span className="pending-value">—</span>;
     case "diet":
       return (
         <>
-          <span>{item.diet}</span>
+          <Link className="fact-link" href={`/?diet=${encodeURIComponent(item.diet)}`}>
+            {item.diet}
+          </Link>
           {item.dietNote ? <span className="sub">{item.dietNote}</span> : null}
         </>
       );
@@ -84,14 +119,49 @@ export default async function SpeciesPage({ params }: Props) {
   const item = getSpecies(id);
   if (!item) notFound();
 
+  const no = displayNoById.get(item.id) ?? item.catalogNo;
+  const { prev, next } = adjacentSpecies(item.id);
+  const related = relatedSpecies(item.id, 3);
+  const group = speciesGroup(item.clade, item.nameZh);
+  const cladeParts = item.clade
+    .split(/[，,]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
   return (
     <article data-species={item.id}>
-      <header>
-        <h1>{item.nameZh}</h1>
-        <p className="binomial" lang="la">
-          {item.nameSci}
-        </p>
-        <AliasLine item={item} />
+      <SpeciesNavKeys prevId={prev?.id ?? null} nextId={next?.id ?? null} />
+
+      <nav className="crumb-bar" aria-label="条目位置">
+        <Link className="crumb-back" href="/">
+          ← 返回目录
+        </Link>
+        <div className="crumb-meta">
+          <Link
+            className="era-pill"
+            data-era={item.era}
+            href={`/?era=${encodeURIComponent(item.era)}`}
+          >
+            {item.era}
+          </Link>
+          <Link className="era-pill" href={`/?group=${encodeURIComponent(group)}`}>
+            {group}
+          </Link>
+          <span className="crumb-no">
+            No. {no} / {species.length}
+          </span>
+        </div>
+      </nav>
+
+      <header className="species-header">
+        <div>
+          <h1>{item.nameZh}</h1>
+          <p className="binomial" lang="la">
+            {item.nameSci}
+          </p>
+          <AliasLine item={item} />
+        </div>
+        <SpeciesActions id={item.id} />
       </header>
 
       <dl className="facts">
@@ -105,9 +175,52 @@ export default async function SpeciesPage({ params }: Props) {
         ))}
       </dl>
 
+      {cladeParts.length > 0 || item.namedBy ? (
+        <div className="taxo-strip">
+          {cladeParts.length > 0 ? (
+            <div className="taxo-item">
+              <span className="taxo-label">分类谱系</span>
+              <span className="taxo-val">{cladeParts.join(" › ")}</span>
+            </div>
+          ) : null}
+          {item.namedBy ? (
+            <div className="taxo-item">
+              <span className="taxo-label">命名记录</span>
+              <span className="taxo-val latin" lang="la">
+                {item.namedBy}
+              </span>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
       <div className="spread">
         <div className="copy">
           <p className="intro">{item.intro}</p>
+
+          {item.details.anatomy || item.details.ecology || item.details.discovery ? (
+            <div className="detail-sections">
+              {item.details.anatomy ? (
+                <section className="detail-card">
+                  <h2>形态特征</h2>
+                  <p>{item.details.anatomy}</p>
+                </section>
+              ) : null}
+              {item.details.ecology ? (
+                <section className="detail-card">
+                  <h2>生态与习性</h2>
+                  <p>{item.details.ecology}</p>
+                </section>
+              ) : null}
+              {item.details.discovery ? (
+                <section className="detail-card">
+                  <h2>发现与研究</h2>
+                  <p>{item.details.discovery}</p>
+                </section>
+              ) : null}
+            </div>
+          ) : null}
+
           <section className="sources" aria-label="来源">
             <h2>来源</h2>
             <ul>
@@ -121,8 +234,74 @@ export default async function SpeciesPage({ params }: Props) {
             </ul>
           </section>
         </div>
-        <SpeciesPlate id={item.id} name={item.nameZh} src={plateSrc(item.id)} known={hasPlate(item.id)} />
+        <div className="plate-col">
+          <SpeciesPlate
+            id={item.id}
+            name={item.nameZh}
+            nameSci={item.nameSci}
+            src={plateSrc(item.id)}
+            known={hasPlate(item.id)}
+            sceneUrl={hasScene(item.id) ? sceneSrc(item.id) : undefined}
+            sceneCaption={SCENE_CAPTIONS[item.id]}
+            skeletonUrl={hasSkeleton(item.id) ? skeletonSrc(item.id) : undefined}
+            skeletonCaption={SKELETON_CAPTIONS[item.id]}
+          />
+          <SizeScaleBar name={item.nameZh} sizeText={item.sizeText} />
+        </div>
       </div>
+
+      {related.length > 0 ? (
+        <section className="related" aria-label="相关物种">
+          <h2>相关物种</h2>
+          <ul className="related-grid">
+            {related.map((rel) => (
+              <li key={rel.id}>
+                <Link className="related-card" href={`/species/${rel.id}`}>
+                  <div className="related-thumb" aria-hidden="true">
+                    {hasPlate(rel.id) ? (
+                      <img src={thumbSrc(rel.id)} alt="" loading="lazy" decoding="async" />
+                    ) : null}
+                  </div>
+                  <div className="related-copy">
+                    <span className="related-zh">{rel.nameZh}</span>
+                    <span className="related-sci" lang="la">
+                      {rel.nameSci}
+                    </span>
+                    <span className="related-meta">
+                      {rel.era} · {rel.diet}
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <nav className="pager" aria-label="翻阅相邻条目">
+        {prev ? (
+          <Link className="pager-link pager-prev" href={`/species/${prev.id}`}>
+            <span className="pager-dir">← 上一条（← 键）</span>
+            <span className="pager-name">{prev.nameZh}</span>
+            <span className="pager-sci" lang="la">
+              {prev.nameSci}
+            </span>
+          </Link>
+        ) : (
+          <span className="pager-spacer" />
+        )}
+        {next ? (
+          <Link className="pager-link pager-next" href={`/species/${next.id}`}>
+            <span className="pager-dir">下一条（→ 键）→</span>
+            <span className="pager-name">{next.nameZh}</span>
+            <span className="pager-sci" lang="la">
+              {next.nameSci}
+            </span>
+          </Link>
+        ) : (
+          <span className="pager-spacer" />
+        )}
+      </nav>
     </article>
   );
 }

@@ -1,0 +1,16 @@
+{
+  "name": "恐龙百科",
+  "short_name": "恐龙百科",
+  "description": "面向读者与学生的中文恐龙图鉴，收录三叠纪、侏罗纪与白垩纪 108 个物种。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3eee4",
+  "theme_color": "#221c17",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

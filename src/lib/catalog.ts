@@ -1,8 +1,17 @@
 import raw from "@/data/entries.json";
+import { distributionRegions, speciesGroup } from "./search";
+
+export { distributionRegions, speciesGroup };
 
 export type SourceLink = {
   label: string;
   url: string;
+};
+
+export type SpeciesDetails = {
+  anatomy: string;
+  ecology: string;
+  discovery: string;
 };
 
 export type Species = {
@@ -16,7 +25,10 @@ export type Species = {
   diet: string;
   dietNote: string;
   distribution: string;
+  clade: string;
+  namedBy: string;
   intro: string;
+  details: SpeciesDetails;
   sources: SourceLink[];
   catalogNo: string;
 };
@@ -36,13 +48,21 @@ type EntryFile = {
     match: string[];
     facets: string[];
   };
-  entries: Array<Omit<Species, "catalogNo" | "eraDetail" | "sizeText" | "dietNote" | "sources"> & {
-    eraDetail?: string;
-    sizeText?: string;
-    dietNote?: string;
-    sources?: SourceLink[];
-    intro?: string;
-  }>;
+  entries: Array<
+    Omit<
+      Species,
+      "catalogNo" | "eraDetail" | "sizeText" | "dietNote" | "sources" | "clade" | "namedBy" | "details"
+    > & {
+      eraDetail?: string;
+      sizeText?: string;
+      dietNote?: string;
+      clade?: string;
+      namedBy?: string;
+      details?: Partial<SpeciesDetails>;
+      sources?: SourceLink[];
+      intro?: string;
+    }
+  >;
 };
 
 const data = raw as unknown as EntryFile;
@@ -56,8 +76,8 @@ export const INFO_BAR_LABELS: Record<string, string> = {
 };
 
 function assertEntries(file: EntryFile) {
-  if (file.version !== "v1.3.0") {
-    throw new Error(`Expected entries v1.3.0, received ${file.version}`);
+  if (file.version !== "v2.0.0") {
+    throw new Error(`Expected entries v2.0.0, received ${file.version}`);
   }
   if (!file.page.useDistributionNotHabitat) {
     throw new Error("Entries require the distribution field");
@@ -72,8 +92,8 @@ function assertEntries(file: EntryFile) {
       throw new Error(`Search match must include ${key}`);
     }
   }
-  if (!Array.isArray(file.entries) || file.entries.length !== 72) {
-    throw new Error("Entries v1.3.0 must list exactly 72 species");
+  if (!Array.isArray(file.entries) || file.entries.length !== 174) {
+    throw new Error(`Entries v2.0.0 must list exactly 174 species, got ${file.entries?.length}`);
   }
   const ids = new Set<string>();
   for (const entry of file.entries) {
@@ -106,9 +126,16 @@ function normalize(entry: EntryFile["entries"][number], index: number): Species 
     diet: entry.diet,
     dietNote: entry.dietNote?.trim() ?? "",
     distribution: entry.distribution,
+    clade: entry.clade ?? "",
+    namedBy: entry.namedBy ?? "",
     intro: entry.intro ?? "",
+    details: {
+      anatomy: entry.details?.anatomy?.trim() ?? "",
+      ecology: entry.details?.ecology?.trim() ?? "",
+      discovery: entry.details?.discovery?.trim() ?? "",
+    },
     sources: (entry.sources ?? []).map((source) => ({ label: source.label, url: source.url })),
-    catalogNo: String(index + 1).padStart(2, "0"),
+    catalogNo: String(index + 1).padStart(3, "0"),
   };
 }
 
@@ -130,9 +157,140 @@ export function uniqueInOrder(values: string[]): string[] {
   return out;
 }
 
-export const eras = uniqueInOrder(species.map((item) => item.era));
+/** Extract explicitly stated body length / wingspan in meters from verified sizeText (returns null if absent). */
+export function parseLengthMeters(sizeText: string): number | null {
+  if (!sizeText) return null;
+  const m = sizeText.match(/(\d+(?:\.\d+)?)\s*(?:[-–—~至]\s*(\d+(?:\.\d+)?)\s*)?米/);
+  if (!m) return null;
+  const val = parseFloat(m[1]);
+  return Number.isFinite(val) ? val : null;
+}
+
+/** Parse geological Ma range from eraDetail (e.g. "231–228 Ma" -> { start: 231, end: 228, mid: 229.5 }). */
+export function parseMaRange(eraDetail: string): { start: number; end: number; mid: number } {
+  const nums = (eraDetail.match(/\d+(?:\.\d+)?/g) ?? []).map(Number).filter(Number.isFinite);
+  if (nums.length >= 2) {
+    const start = Math.max(nums[0], nums[1]);
+    const end = Math.min(nums[0], nums[1]);
+    return { start, end, mid: (start + end) / 2 };
+  }
+  if (nums.length === 1) {
+    return { start: nums[0], end: nums[0], mid: nums[0] };
+  }
+  return { start: 150, end: 150, mid: 150 };
+}
+
+/** Lightweight WebP thumbnail path for lateral plates (94% smaller than full JPG). */
+export function thumbSrc(id: string): string {
+  return `/plates-thumb/${id}.webp`;
+}
+
+/** Lightweight WebP thumbnail path for ecological scenes. */
+export function sceneThumbSrc(id: string): string {
+  return `/scenes-thumb/${id}.webp`;
+}
+
+export const ERA_CHRONOLOGY = [
+  "寒武纪",
+  "奥陶纪",
+  "志留纪",
+  "泥盆纪",
+  "石炭纪",
+  "二叠纪",
+  "三叠纪",
+  "侏罗纪",
+  "白垩纪",
+  "古近纪",
+  "新近纪",
+  "第四纪",
+] as const;
+
+const presentEras = new Set(species.map((item) => item.era));
+export const eras = [
+  ...ERA_CHRONOLOGY.filter((e) => presentEras.has(e)),
+  ...uniqueInOrder(species.map((item) => item.era)).filter(
+    (e) => !(ERA_CHRONOLOGY as readonly string[]).includes(e),
+  ),
+];
+
 export const diets = uniqueInOrder(species.map((item) => item.diet));
 export const distributions = uniqueInOrder(species.map((item) => item.distribution));
+
+export const GROUP_ORDER = [
+  "兽脚类",
+  "蜥脚类",
+  "鸟脚与鸭嘴龙类",
+  "角龙与肿头龙类",
+  "剑龙与甲龙类",
+  "早期鸟类与近鸟类",
+  "翼龙类",
+  "中生代海生与水生爬行类",
+  "古生代无脊椎与古鱼类",
+  "合弓纲与早期羊膜类",
+  "新生代古兽与海兽",
+] as const;
+
+export const groupFacets: Array<{ name: string; count: number }> = GROUP_ORDER.map((name) => ({
+  name,
+  count: species.filter((item) => speciesGroup(item.clade, item.nameZh) === name).length,
+})).filter((g) => g.count > 0);
+
+/** Normalized country/region facets sorted by species count descending, then first appearance. */
+export const regionFacets: Array<{ name: string; count: number }> = (() => {
+  const counts = new Map<string, number>();
+  const order: string[] = [];
+  for (const item of species) {
+    for (const region of distributionRegions(item.distribution)) {
+      if (!counts.has(region)) order.push(region);
+      counts.set(region, (counts.get(region) ?? 0) + 1);
+    }
+  }
+  return order
+    .map((name) => ({ name, count: counts.get(name) ?? 0 }))
+    .sort((a, b) => b.count - a.count || order.indexOf(a.name) - order.indexOf(b.name));
+})();
+
+/** Species ordered chronologically from Cambrian to Quaternary with continuous display numbering. */
+export const orderedSpecies: Species[] = eras.flatMap((era) =>
+  species.filter((item) => item.era === era),
+);
+
+export const displayNoById = new Map<string, string>(
+  orderedSpecies.map((item, idx) => [item.id, String(idx + 1).padStart(3, "0")]),
+);
+
+export function adjacentSpecies(id: string): { prev: Species | null; next: Species | null } {
+  const idx = orderedSpecies.findIndex((item) => item.id === id);
+  if (idx === -1) return { prev: null, next: null };
+  return {
+    prev: idx > 0 ? orderedSpecies[idx - 1] : null,
+    next: idx < orderedSpecies.length - 1 ? orderedSpecies[idx + 1] : null,
+  };
+}
+
+export function relatedSpecies(id: string, limit = 3): Species[] {
+  const target = getSpecies(id);
+  if (!target) return [];
+  const targetRegions = new Set(distributionRegions(target.distribution));
+  const targetGroup = speciesGroup(target.clade, target.nameZh);
+
+  return orderedSpecies
+    .filter((item) => item.id !== target.id)
+    .map((item) => {
+      let score = 0;
+      if (speciesGroup(item.clade, item.nameZh) === targetGroup) score += 3;
+      if (item.era === target.era) score += 3;
+      if (item.diet === target.diet) score += 1;
+      const sharedRegions = distributionRegions(item.distribution).filter((r) =>
+        targetRegions.has(r),
+      ).length;
+      score += sharedRegions * 2;
+      return { item, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((entry) => entry.item);
+}
 
 export function aliasParts(item: Species): { zh: string[]; other: string[] } {
   const zh: string[] = [];
@@ -153,5 +311,5 @@ export function homeDeck(): string {
     rex && vel && rexAlias && velAlias
       ? `搜「${rexAlias}」打开的是${rex.nameZh}，搜「${velAlias}」打开的是${vel.nameZh}。`
       : "";
-  return `从三叠纪到白垩纪，第一批 ${species.length} 条。检索以中文名、学名和别名。${example}`;
+  return `跨越寒武纪至第四纪更新世，已收录 ${species.length} 种古生物。检索以中文名、学名和别名。${example}`;
 }

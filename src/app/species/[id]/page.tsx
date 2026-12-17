@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ReadingProgress } from "@/components/ReadingProgress";
 import { SizeScaleBar } from "@/components/SizeScaleBar";
 import { SpeciesActions } from "@/components/SpeciesActions";
+import { SpeciesEraSeal } from "@/components/SpeciesEraSeal";
+import { SpeciesMobilePager } from "@/components/SpeciesMobilePager";
 import { SpeciesNavKeys } from "@/components/SpeciesNavKeys";
 import { SpeciesPlate } from "@/components/SpeciesPlate";
 import {
@@ -124,6 +127,7 @@ export default async function SpeciesPage({ params }: Props) {
 
   return (
     <article data-species={item.id}>
+      <ReadingProgress />
       <SpeciesNavKeys prevId={prev?.id ?? null} nextId={next?.id ?? null} />
 
       <nav className="crumb-bar" aria-label="条目位置">
@@ -148,8 +152,9 @@ export default async function SpeciesPage({ params }: Props) {
       </nav>
 
       <header className="species-header">
-        <div>
-          <h1 className="species-ruby-title">
+        <div className="species-title-block">
+          <div className="species-title-row">
+            <h1 className="species-ruby-title">
           {toRubySegments(item.nameZh).map((seg, i) =>
             seg.pinyin ? (
               <ruby key={i}>
@@ -160,7 +165,9 @@ export default async function SpeciesPage({ params }: Props) {
               <span key={i}>{seg.char}</span>
             ),
           )}
-        </h1>
+            </h1>
+            <SpeciesEraSeal era={item.era} catalogNo={no} />
+          </div>
           <p className="binomial" lang="la">
             {item.nameSci}
           </p>
@@ -307,6 +314,12 @@ export default async function SpeciesPage({ params }: Props) {
           <span className="pager-spacer" />
         )}
       </nav>
+
+      <SpeciesMobilePager
+        currentId={item.id}
+        prev={prev ? { id: prev.id, nameZh: prev.nameZh } : null}
+        next={next ? { id: next.id, nameZh: next.nameZh } : null}
+      />
     </article>
   );
 }

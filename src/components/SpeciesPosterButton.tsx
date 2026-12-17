@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { displayNoById, getSpecies } from "@/lib/catalog";
+import { getEraSeal } from "@/lib/eraSeal";
 import { plateSrc, sceneSrc, skeletonSrc } from "@/lib/plates";
 
 type PosterMode = "scene" | "plate" | "skeleton";
@@ -39,6 +40,44 @@ function loadImage(src: string): Promise<HTMLImageElement> {
     img.onerror = reject;
     img.src = src;
   });
+}
+
+function drawArchivalSeal(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  era: string,
+  isDark: boolean,
+) {
+  const seal = getEraSeal(era);
+  const sealCol = isDark ? seal.darkColor : seal.color;
+  const size = 84;
+  const chars = Array.from(seal.short);
+  const subChars = Array.from(seal.sub);
+
+  ctx.save();
+  ctx.translate(x + size / 2, y + size / 2);
+  ctx.rotate((-4 * Math.PI) / 180);
+  ctx.globalAlpha = isDark ? 0.88 : 0.84;
+
+  // Outer & inner traditional museum seal borders
+  ctx.strokeStyle = sealCol;
+  ctx.lineWidth = 3;
+  ctx.strokeRect(-size / 2, -size / 2, size, size);
+  ctx.lineWidth = 1;
+  ctx.strokeRect(-size / 2 + 5, -size / 2 + 5, size - 10, size - 10);
+
+  // 2x2 vertical right-to-left Chinese stamp typography
+  ctx.fillStyle = sealCol;
+  ctx.font = '700 26px "Noto Serif SC", "Songti SC", serif';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(chars[0] ?? "", 18, -16);
+  ctx.fillText(chars[1] ?? "", 18, 17);
+  ctx.fillText(subChars[0] ?? "", -18, -16);
+  ctx.fillText(subChars[1] ?? "", -18, 17);
+
+  ctx.restore();
 }
 
 export function SpeciesPosterButton({ id }: { id: string }) {
@@ -110,11 +149,13 @@ export function SpeciesPosterButton({ id }: { id: string }) {
         ctx.lineWidth = 2;
         ctx.strokeRect(imgX, imgY, imgW, imgH);
 
-        // Title & Latin name
+        // Title & Latin name + era archival seal
         let y = imgY + imgH + 68;
         ctx.fillStyle = ink;
         ctx.font = '700 54px "Noto Serif SC", "Songti SC", serif';
         ctx.fillText(item.nameZh, 60, y);
+
+        drawArchivalSeal(ctx, W - 60 - 88, imgY + imgH + 22, item.era, isDark);
 
         y += 40;
         ctx.fillStyle = muted;

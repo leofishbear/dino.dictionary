@@ -9,11 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/rankings",
+    "/dig",
+    "/museum",
+    "/survive",
     "/tree",
     "/map",
     "/timeline",
     "/compare",
-    "/survive",
     "/quiz",
   ].map((path) => ({
     url: `${BASE}${path || "/"}`,

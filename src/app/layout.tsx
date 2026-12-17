@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import Script from "next/script";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { PwaRegister } from "@/components/PwaRegister";
 import { TopNav } from "@/components/TopNav";
 import { catalog, species } from "@/lib/catalog";
 import "./globals.css";
@@ -92,6 +94,8 @@ gtag('config', '${GA_ID}');`}
             </footer>
           </div>
         </div>
+        <MobileBottomNav />
+        <PwaRegister />
       </body>
     </html>
   );

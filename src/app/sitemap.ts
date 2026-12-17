@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/timeline",
     "/compare",
     "/quiz",
+    "/references",
   ].map((path) => ({
     url: `${BASE}${path || "/"}`,
     changeFrequency: "weekly" as const,

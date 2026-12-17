@@ -17,6 +17,7 @@ export function SpeciesPlate({
   sceneCaption,
   skeletonUrl,
   skeletonCaption,
+  skeletonLabel = "骨骼复原",
 }: {
   id: string;
   name: string;
@@ -27,6 +28,7 @@ export function SpeciesPlate({
   sceneCaption?: string;
   skeletonUrl?: string;
   skeletonCaption?: string;
+  skeletonLabel?: string;
 }) {
   const [phase, setPhase] = useState<Phase>(known ? "ok" : "miss");
   const [activeTab, setActiveTab] = useState<MediaTab>(sceneUrl ? "scene" : "plate");
@@ -62,17 +64,17 @@ export function SpeciesPlate({
       : src;
 
   const currentAlt = showingXray
-    ? `${name}骨骼 X 光透视对比：左为${xrayBaseLabel}，右为骨骼复原`
+    ? `${name} X 光透视对比：左为${xrayBaseLabel}，右为${skeletonLabel}`
     : showingSkeleton
-      ? `${name}骨骼复原图：${skeletonCaption || "博物馆骨骼与体廓复原"}`
+      ? `${name}${skeletonLabel}图：${skeletonCaption || "博物馆结构与体廓复原"}`
       : showingScene
         ? `${name}生态复原图：${sceneCaption || "古生态环境复原"}`
         : `${name}，面朝左的全身侧视`;
 
   const currentCaption = showingXray
-    ? `${name} · 骨骼 X 光透视（左右拖动滑块对比${xrayBaseLabel}与骨骼结构）`
+    ? `${name} · X 光透视对比（左右拖动滑块对比${xrayBaseLabel}与${skeletonLabel}）`
     : showingSkeleton
-      ? `${name} · 骨骼复原${skeletonCaption ? `（${skeletonCaption}）` : ""}`
+      ? `${name} · ${skeletonLabel}${skeletonCaption ? `（${skeletonCaption}）` : ""}`
       : showingScene
         ? `${name} · 生态复原${sceneCaption ? `（${sceneCaption}）` : ""}`
         : `${name} · 侧视`;
@@ -166,7 +168,7 @@ export function SpeciesPlate({
                   aria-selected={activeTab === "skeleton"}
                   onClick={() => setActiveTab("skeleton")}
                 >
-                  骨骼复原
+                  {skeletonLabel}
                 </button>
                 <button
                   type="button"
@@ -241,7 +243,7 @@ export function SpeciesPlate({
                 </div>
 
                 <span className="xray-badge xray-badge-left">{xrayBaseLabel}</span>
-                <span className="xray-badge xray-badge-right">骨骼透视</span>
+                <span className="xray-badge xray-badge-right">{skeletonLabel}</span>
 
                 <input
                   type="range"
@@ -307,7 +309,7 @@ export function SpeciesPlate({
                   onClick={() => setActiveTab("skeleton")}
                 >
                   <img src={skeletonUrl} alt="骨骼复原缩略图" loading="lazy" decoding="async" />
-                  <span>骨骼复原</span>
+                  <span>{skeletonLabel}</span>
                 </button>
                 <button
                   type="button"

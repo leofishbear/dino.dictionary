@@ -22,6 +22,7 @@ import {
   type Species,
 } from "@/lib/catalog";
 import { toRubySegments } from "@/lib/rubyName";
+import { classifySource } from "@/lib/sources";
 import { hasPlate, hasScene, hasSkeleton } from "@/lib/plateFiles";
 import { SCENE_CAPTIONS, SKELETON_CAPTIONS, plateSrc, sceneSrc, skeletonSrc } from "@/lib/plates";
 
@@ -108,6 +109,17 @@ function AliasLine({ item }: { item: Species }) {
       ) : null}
     </p>
   );
+}
+
+function skeletonLabelFor(item: Species): string {
+  const txt = `${item.clade} ${item.nameZh}`;
+  if (item.era === "埃迪卡拉纪" || ["节肢", "软体", "刺胞", "棘皮", "叶足", "三叶虫", "头足", "无脊椎", "干群", "海绵"].some((k) => txt.includes(k))) {
+    return "体廓结构";
+  }
+  if (["软骨鱼", "鲨"].some((k) => txt.includes(k))) {
+    return "软骨结构";
+  }
+  return "骨骼复原";
 }
 
 export default async function SpeciesPage({ params }: Props) {
@@ -233,16 +245,25 @@ export default async function SpeciesPage({ params }: Props) {
             </div>
           ) : null}
 
-          <section className="sources" aria-label="来源">
-            <h2>来源</h2>
+          <section className="sources" aria-label="权威文献与来源">
+            <div className="sources-head">
+              <h2>权威文献与来源</h2>
+              <Link className="sources-all-link" href="/references">
+                全站文献总览 →
+              </Link>
+            </div>
             <ul>
-              {item.sources.map((source) => (
-                <li key={source.url}>
-                  <a href={source.url} rel="noreferrer" target="_blank">
-                    {source.label}
-                  </a>
-                </li>
-              ))}
+              {item.sources.map((source) => {
+                const cls = classifySource(source.url);
+                return (
+                  <li key={source.url} className="source-row">
+                    <span className={`source-badge is-${cls.category}`}>{cls.badge}</span>
+                    <a href={source.url} rel="noreferrer" target="_blank">
+                      {source.label}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         </div>
@@ -257,6 +278,7 @@ export default async function SpeciesPage({ params }: Props) {
             sceneCaption={SCENE_CAPTIONS[item.id]}
           skeletonUrl={skeletonUrl}
           skeletonCaption={SKELETON_CAPTIONS[item.id]}
+          skeletonLabel={skeletonLabelFor(item)}
           />
           <SizeScaleBar name={item.nameZh} sizeText={item.sizeText} />
         </div>

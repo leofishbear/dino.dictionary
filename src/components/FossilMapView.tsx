@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { orderedSpecies, sceneThumbSrc, skeletonThumbSrc, thumbSrc } from "@/lib/catalog";
-import { PALEO_EPOCHS, TECTONIC_PLATES } from "@/lib/tectonicPlates";
+import { PALEO_EPOCHS, TECTONIC_PLATES, type PaleoEpochConfig, type PlateId, type PlateTransform } from "@/lib/tectonicPlates";
 
 type Hotspot = {
   id: string;
@@ -199,6 +199,10 @@ const HOTSPOTS: Hotspot[] = [
   },
 ];
 
+// Chronological order: 370 Ma (ancient) -> 0 Ma (modern) for intuitive left-to-right timeline & animation
+const CHRONO_EPOCHS: PaleoEpochConfig[] = [...PALEO_EPOCHS].sort((a, b) => b.ma - a.ma);
+const MAX_MA = CHRONO_EPOCHS[0].ma; // 370
+
 function lonToX(lon: number): number {
   return ((lon + 180) / 360) * 1000;
 }
@@ -207,27 +211,94 @@ function latToY(lat: number): number {
   return ((90 - lat) / 180) * 500;
 }
 
+/** Linearly interpolate plate transforms at any continuous geological age (0..370 Ma). */
+function interpolateTransform(plateId: PlateId, ma: number): PlateTransform {
+  if (ma >= CHRONO_EPOCHS[0].ma) return CHRONO_EPOCHS[0].transforms[plateId];
+  if (ma <= 0) return CHRONO_EPOCHS[CHRONO_EPOCHS.length - 1].transforms[plateId];
+
+  for (let i = 0; i < CHRONO_EPOCHS.length - 1; i++) {
+    const older = CHRONO_EPOCHS[i];
+    const younger = CHRONO_EPOCHS[i + 1];
+    if (ma <= older.ma && ma >= younger.ma) {
+      const span = older.ma - younger.ma;
+      const t = span > 0 ? (older.ma - ma) / span : 0;
+      const a = older.transforms[plateId];
+      const b = younger.transforms[plateId];
+      return {
+        dx: a.dx + (b.dx - a.dx) * t,
+        dy: a.dy + (b.dy - a.dy) * t,
+        rot: a.rot + (b.rot - a.rot) * t,
+      };
+    }
+  }
+  return { dx: 0, dy: 0, rot: 0 };
+}
+
+/** Find the closest epoch keyframe for a given continuous Ma. */
+function nearestEpoch(ma: number): PaleoEpochConfig {
+  let best = CHRONO_EPOCHS[CHRONO_EPOCHS.length - 1];
+  let bestDiff = Math.abs(ma - best.ma);
+  for (const ep of CHRONO_EPOCHS) {
+    const diff = Math.abs(ma - ep.ma);
+    if (diff < bestDiff) {
+      best = ep;
+      bestDiff = diff;
+    }
+  }
+  return best;
+}
+
 export function FossilMapView() {
   const [activeId, setActiveId] = useState<string>("china-north");
   const [hoverId, setHoverId] = useState<string | null>(null);
   const [cardMedia, setCardMedia] = useState<"scene" | "plate" | "skeleton">("scene");
-  const [paleoIdx, setPaleoIdx] = useState<number>(0);
+  // sliderVal goes 0 (370 Ma ancient) -> 370 (0 Ma modern) so dragging right moves forward in time
+  const [driftMa, setDriftMa] = useState<number>(0);
   const [driftPlaying, setDriftPlaying] = useState<boolean>(false);
-  const paleo = PALEO_EPOCHS[paleoIdx] ?? PALEO_EPOCHS[0];
+  const [eraFilter, setEraFilter] = useState<string>("");
+
+  const rafRef = useRef<number | null>(null);
+  const lastTsRef = useRef<number | null>(null);
+
+  const isModern = driftMa < 1;
+  const paleo = useMemo(() => nearestEpoch(driftMa), [driftMa]);
+  const showEpochOverlays = !isModern && Math.abs(driftMa - paleo.ma) <= 22;
 
   useEffect(() => {
-    if (!driftPlaying) return;
-    const timer = window.setInterval(() => {
-      setPaleoIdx((prev) => {
-        // Animate forward in geological time: 370 Ma (5) -> 250 -> 150 -> 90 -> 50 -> 0 Ma (modern)
-        if (prev <= 0) {
+    if (!driftPlaying) {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+      lastTsRef.current = null;
+      return;
+    }
+
+    // Smooth continuous drift from 370 Ma -> 0 Ma over ~8.5 seconds (43.5 Ma / sec)
+    const speedMaPerSec = 44;
+    const tick = (ts: number) => {
+      if (lastTsRef.current === null) {
+        lastTsRef.current = ts;
+      }
+      const dt = Math.min(0.08, (ts - lastTsRef.current) / 1000);
+      lastTsRef.current = ts;
+
+      setDriftMa((prev) => {
+        const next = prev - speedMaPerSec * dt;
+        if (next <= 0) {
           setDriftPlaying(false);
           return 0;
         }
-        return prev - 1;
+        return next;
       });
-    }, 1500);
-    return () => window.clearInterval(timer);
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+      lastTsRef.current = null;
+    };
   }, [driftPlaying]);
 
   function toggleDriftPlay() {
@@ -235,10 +306,18 @@ export function FossilMapView() {
       setDriftPlaying(false);
       return;
     }
-    setPaleoIdx(PALEO_EPOCHS.length - 1);
+    setHoverId(null);
+    if (driftMa <= 2) {
+      setDriftMa(MAX_MA);
+    }
     setDriftPlaying(true);
   }
-  const [eraFilter, setEraFilter] = useState<string>("");
+
+  function jumpToEpoch(ma: number) {
+    setDriftPlaying(false);
+    setHoverId(null);
+    setDriftMa(ma);
+  }
 
   const hotspotCounts = useMemo(() => {
     const map = new Map<string, typeof orderedSpecies>();
@@ -263,31 +342,38 @@ export function FossilMapView() {
     [rawList],
   );
   const currentList = useMemo(() => {
-    if (paleoIdx > 0 && paleo.eras && paleo.eras.length > 0) {
-      return orderedSpecies.filter((s) => paleo.eras!.includes(s.era));
+    if (!isModern && paleo.eras && paleo.eras.length > 0) {
+      return orderedSpecies.filter((s) => paleo.eras.includes(s.era));
     }
     return eraFilter ? rawList.filter((s) => s.era === eraFilter) : rawList;
-  }, [rawList, eraFilter, paleoIdx, paleo]);
+  }, [rawList, eraFilter, isModern, paleo]);
 
-  const hoveredSpot = hoverId ? HOTSPOTS.find((h) => h.id === hoverId) : null;
+  const hoveredSpot = isModern && hoverId ? HOTSPOTS.find((h) => h.id === hoverId) : null;
 
   function selectSpot(id: string) {
+    setDriftPlaying(false);
+    setDriftMa(0);
     setActiveId(id);
     setEraFilter("");
   }
 
+  const displayMa = Math.round(driftMa);
+  const sliderProgress = MAX_MA - driftMa; // 0 = 370 Ma (left), 370 = 0 Ma (right)
+
   return (
     <article>
-      <p className="kicker">图鉴 · 产地</p>
+      <p className="kicker">图鉴 · 产地与板块漂移</p>
       <h1>全球化石产地分布地图</h1>
       <p className="deck">
-        基于 Natural Earth 真实海岸线绘制的博物志地图。点击世界各地 {HOTSPOTS.length} 处著名化石宝库与经典地层，探索跨越 6 亿年的 {orderedSpecies.length} 种古生物。
+        基于 Natural Earth 真实海岸线绘制的博物志地图。点击世界各地 {HOTSPOTS.length} 处著名化石宝库，或拖动时间滑块连续观看 3.7 亿年古大陆板块从泥盆纪、盘古大陆一路漂移至现代。
       </p>
 
-            <div className="paleo-bar" aria-label="板块漂移地质年代切换">
+      <div className="paleo-bar" aria-label="板块漂移地质年代切换">
         <div className="paleo-bar-head">
           <div>
-            <strong>板块漂移视图：{paleo.label}</strong>
+            <strong>
+              板块漂移视图：{displayMa === 0 ? "现代大陆（0 Ma）" : `${paleo.label.split("（")[0]}（约 ${displayMa} Ma）`}
+            </strong>
             <span className="paleo-sub">{paleo.subtitle}</span>
           </div>
           <div className="paleo-btns">
@@ -296,33 +382,41 @@ export function FossilMapView() {
               className={`chip ${driftPlaying ? "is-active" : ""}`}
               onClick={toggleDriftPlay}
             >
-              {driftPlaying ? "⏸ 暂停漂移" : "▶ 播放漂移动画"}
+              {driftPlaying ? "⏸ 暂停漂移" : displayMa > 2 && displayMa < MAX_MA ? "▶ 继续漂移" : "▶ 播放 3.7 亿年漂移"}
             </button>
-            {PALEO_EPOCHS.map((ep, idx) => (
-              <button
-                key={ep.id}
-                type="button"
-                className={`chip ${idx === paleoIdx ? "is-active" : ""}`}
-                onClick={() => {
-                  setDriftPlaying(false);
-                  setPaleoIdx(idx);
-                }}
-              >
-                {ep.shortLabel}
-              </button>
-            ))}
+            {CHRONO_EPOCHS.map((ep) => {
+              const active = Math.abs(driftMa - ep.ma) < 8;
+              return (
+                <button
+                  key={ep.id}
+                  type="button"
+                  className={`chip ${active ? "is-active" : ""}`}
+                  onClick={() => jumpToEpoch(ep.ma)}
+                >
+                  {ep.shortLabel}
+                </button>
+              );
+            })}
           </div>
         </div>
-        <input
-          type="range"
-          min={0}
-          max={PALEO_EPOCHS.length - 1}
-          step={1}
-          value={paleoIdx}
-          onChange={(e) => setPaleoIdx(Number(e.target.value))}
-          className="paleo-range"
-          aria-label="拖动回溯古大陆板块位置"
-        />
+        <div className="paleo-slider-wrap">
+          <span className="paleo-end-label">370 Ma 泥盆纪</span>
+          <input
+            type="range"
+            min={0}
+            max={MAX_MA}
+            step={1}
+            value={Math.round(sliderProgress)}
+            onChange={(e) => {
+              setDriftPlaying(false);
+              setHoverId(null);
+              setDriftMa(MAX_MA - Number(e.target.value));
+            }}
+            className="paleo-range"
+            aria-label="拖动控制 3.7 亿年前至现代的大陆板块位置"
+          />
+          <span className="paleo-end-label">0 Ma 现代</span>
+        </div>
         <p className="paleo-fact">{paleo.fact}</p>
       </div>
 
@@ -404,24 +498,20 @@ export function FossilMapView() {
             );
           })}
 
-          {/* Real Natural Earth 10-plate animated continental drift */}
+          {/* Real Natural Earth 10-plate continuous SVG-native continental drift */}
           <g filter="url(#landShadow)">
             {TECTONIC_PLATES.map((plate) => {
-              const t = paleo.transforms[plate.id];
-              const transform =
-                t.dx === 0 && t.dy === 0 && t.rot === 0
-                  ? "translate(0px, 0px) rotate(0deg)"
-                  : `translate(${t.dx}px, ${t.dy}px) rotate(${t.rot}deg)`;
+              const t = interpolateTransform(plate.id, driftMa);
+              const svgTransform =
+                Math.abs(t.dx) < 0.05 && Math.abs(t.dy) < 0.05 && Math.abs(t.rot) < 0.05
+                  ? undefined
+                  : `translate(${t.dx.toFixed(2)}, ${t.dy.toFixed(2)}) rotate(${t.rot.toFixed(2)}, ${plate.cx}, ${plate.cy})`;
               return (
                 <g
                   key={plate.id}
-                  className="tectonic-plate"
-                  style={{
-                    transformOrigin: `${plate.cx}px ${plate.cy}px`,
-                    transform,
-                  }}
-                  fill={paleoIdx === 0 ? "#dfd4be" : "#d6c7a9"}
-                  stroke={paleoIdx === 0 ? "#9e8f75" : "#87765a"}
+                  transform={svgTransform}
+                  fill={isModern ? "#dfd4be" : "#d6c7a9"}
+                  stroke={isModern ? "#9e8f75" : "#87765a"}
                   strokeWidth="0.9"
                   strokeLinejoin="round"
                 >
@@ -434,63 +524,66 @@ export function FossilMapView() {
           </g>
 
           {/* Epicontinental seaways (e.g. Cretaceous Western Interior Seaway) */}
-          {paleo.seawayPaths?.map((sw, i) => (
-            <g key={`sw-${i}`}>
-              <path d={sw.d} fill="#b9d1cf" fillOpacity="0.82" stroke="#6f9492" strokeWidth="0.9" strokeDasharray="3 2" />
-              {sw.label && sw.lx && sw.ly ? (
-                <text x={sw.lx} y={sw.ly} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#2c5458" fontFamily="serif">
-                  {sw.label}
-                </text>
-              ) : null}
-            </g>
-          ))}
+          {showEpochOverlays &&
+            paleo.seawayPaths?.map((sw, i) => (
+              <g key={`sw-${i}`}>
+                <path d={sw.d} fill="#b9d1cf" fillOpacity="0.82" stroke="#6f9492" strokeWidth="0.9" strokeDasharray="3 2" />
+                {sw.label && sw.lx && sw.ly ? (
+                  <text x={sw.lx} y={sw.ly} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#2c5458" fontFamily="serif">
+                    {sw.label}
+                  </text>
+                ) : null}
+              </g>
+            ))}
 
           {/* Ancient Ocean labels */}
-          {paleo.oceanLabels?.map((oc, i) => (
-            <text
-              key={`oc-${i}`}
-              x={oc.x}
-              y={oc.y}
-              textAnchor="middle"
-              fontSize="11.5"
-              fontStyle="italic"
-              fill="rgba(44, 78, 86, 0.72)"
-              fontFamily="serif"
-            >
-              {oc.text}
-            </text>
-          ))}
-
-          {/* Cross-continental fossil distribution proof bands */}
-          {paleo.fossilBands?.map((br, i) => (
-            <g key={`fb-${i}`}>
-              <line
-                x1={br.x1}
-                y1={br.y1}
-                x2={br.x2}
-                y2={br.y2}
-                stroke="#8f3d2c"
-                strokeWidth="2.2"
-                strokeDasharray="6 4"
-              />
-              <circle cx={br.x1} cy={br.y1} r="3.8" fill="#8f3d2c" />
-              <circle cx={br.x2} cy={br.y2} r="3.8" fill="#8f3d2c" />
+          {showEpochOverlays &&
+            paleo.oceanLabels?.map((oc, i) => (
               <text
-                x={(br.x1 + br.x2) / 2}
-                y={Math.min(br.y1, br.y2) - 8}
+                key={`oc-${i}`}
+                x={oc.x}
+                y={oc.y}
                 textAnchor="middle"
-                fontSize="10"
-                fontWeight="700"
-                fill="#8f3d2c"
+                fontSize="11.5"
+                fontStyle="italic"
+                fill="rgba(44, 78, 86, 0.72)"
                 fontFamily="serif"
               >
-                {br.label}
+                {oc.text}
               </text>
-            </g>
-          ))}
+            ))}
+
+          {/* Cross-continental fossil distribution proof bands */}
+          {showEpochOverlays &&
+            paleo.fossilBands?.map((br, i) => (
+              <g key={`fb-${i}`}>
+                <line
+                  x1={br.x1}
+                  y1={br.y1}
+                  x2={br.x2}
+                  y2={br.y2}
+                  stroke="#8f3d2c"
+                  strokeWidth="2.2"
+                  strokeDasharray="6 4"
+                />
+                <circle cx={br.x1} cy={br.y1} r="3.8" fill="#8f3d2c" />
+                <circle cx={br.x2} cy={br.y2} r="3.8" fill="#8f3d2c" />
+                <text
+                  x={(br.x1 + br.x2) / 2}
+                  y={Math.min(br.y1, br.y2) - 8}
+                  textAnchor="middle"
+                  fontSize="10"
+                  fontWeight="700"
+                  fill="#8f3d2c"
+                  fontFamily="serif"
+                >
+                  {br.label}
+                </text>
+              </g>
+            ))}
 
           {/* Clickable ancient species pins on reconstructed supercontinents */}
-          {paleoIdx > 0 &&
+          {showEpochOverlays &&
             paleo.ancientPins?.map((pin) => (
               <a key={pin.id} href={`/species/${pin.id}`}>
                 <g transform={`translate(${pin.x}, ${pin.y})`} style={{ cursor: "pointer" }}>
@@ -509,6 +602,14 @@ export function FossilMapView() {
                 </g>
               </a>
             ))}
+
+          {/* Live geological age badge (top-right inside frame) */}
+          <g transform="translate(816, 20)" style={{ pointerEvents: "none" }}>
+            <rect width="166" height="32" rx="4" fill="rgba(34, 28, 23, 0.84)" stroke="rgba(243,238,228,0.35)" strokeWidth="0.8" />
+            <text x="83" y="20.5" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#f3eee4" fontFamily="serif">
+              {displayMa === 0 ? "现代 · 0 Ma" : `距今约 ${displayMa} Ma`}
+            </text>
+          </g>
 
           {/* Vintage cartographic compass rose (bottom-left) */}
           <g transform="translate(64, 434)" opacity="0.58">
@@ -536,77 +637,84 @@ export function FossilMapView() {
           <g transform="translate(778, 452)" opacity="0.82">
             <rect width="202" height="30" rx="3" fill="rgba(243,238,228,0.88)" stroke="rgba(110,95,75,0.35)" strokeWidth="0.8" />
             <circle cx="14" cy="15" r="5" fill="#8f3d2c" stroke="#f3eee4" strokeWidth="1.2" />
-            <text x="24" y="18" fontSize="9.5" fill="#2d2620">当前产地</text>
+            <text x="24" y="18" fontSize="9.5" fill="#2d2620">
+              {isModern ? "当前产地" : "代表物种"}
+            </text>
             <circle cx="82" cy="15" r="4.5" fill="#2f4d3a" stroke="#f3eee4" strokeWidth="1.2" />
-            <text x="92" y="18" fontSize="9.5" fill="#2d2620">著名化石产地（数字为收录种数）</text>
+            <text x="92" y="18" fontSize="9.5" fill="#2d2620">
+              {isModern ? "著名化石产地（数字为种数）" : "拖动滑块切回现代查看产地"}
+            </text>
           </g>
 
           {/* Interactive fossil hotspot pins (shown on modern plate view) */}
-          {paleoIdx === 0 && HOTSPOTS.map((h) => {
-            const count = hotspotCounts.get(h.id)?.length ?? 0;
-            const isActive = h.id === activeId;
-            const isHover = h.id === hoverId;
-            const x = lonToX(h.lon);
-            const y = latToY(h.lat);
-            const r = isActive ? 12.5 : isHover ? 11 : Math.min(10.5, 7.5 + Math.sqrt(count) * 0.45);
-            return (
-              <g
-                key={h.id}
-                className="map-pin"
-                transform={`translate(${x.toFixed(1)}, ${y.toFixed(1)})`}
-                onClick={() => selectSpot(h.id)}
-                onMouseEnter={() => setHoverId(h.id)}
-                onMouseLeave={() => setHoverId((cur) => (cur === h.id ? null : cur))}
-                style={{ cursor: "pointer" }}
-              >
-                {isActive ? (
-                  <>
-                    <circle r="22" fill="rgba(143, 61, 44, 0.14)" />
-                    <circle r="16.5" fill="rgba(143, 61, 44, 0.24)" />
-                  </>
-                ) : isHover ? (
-                  <circle r="15.5" fill="rgba(47, 77, 58, 0.2)" />
-                ) : null}
-                <circle
-                  r={r}
-                  fill={isActive ? "#8f3d2c" : isHover ? "#235347" : "#2f4d3a"}
-                  stroke="#f8f4eb"
-                  strokeWidth="2"
-                />
-                <text
-                  y="3.4"
-                  textAnchor="middle"
-                  fontSize={isActive ? "10" : "8.8"}
-                  fontWeight="700"
-                  fill="#f8f4eb"
+          {isModern &&
+            HOTSPOTS.map((h) => {
+              const count = hotspotCounts.get(h.id)?.length ?? 0;
+              const isActive = h.id === activeId;
+              const isHover = h.id === hoverId;
+              const x = lonToX(h.lon);
+              const y = latToY(h.lat);
+              const r = isActive ? 12.5 : isHover ? 11 : Math.min(10.5, 7.5 + Math.sqrt(count) * 0.45);
+              return (
+                <g
+                  key={h.id}
+                  className="map-pin"
+                  transform={`translate(${x.toFixed(1)}, ${y.toFixed(1)})`}
+                  onClick={() => selectSpot(h.id)}
+                  onMouseEnter={() => setHoverId(h.id)}
+                  onMouseLeave={() => setHoverId((cur) => (cur === h.id ? null : cur))}
+                  style={{ cursor: "pointer" }}
                 >
-                  {count}
-                </text>
-              </g>
-            );
-          })}
+                  {isActive ? (
+                    <>
+                      <circle r="22" fill="rgba(143, 61, 44, 0.14)" />
+                      <circle r="16.5" fill="rgba(143, 61, 44, 0.24)" />
+                    </>
+                  ) : isHover ? (
+                    <circle r="15.5" fill="rgba(47, 77, 58, 0.2)" />
+                  ) : null}
+                  <circle
+                    r={r}
+                    fill={isActive ? "#8f3d2c" : isHover ? "#235347" : "#2f4d3a"}
+                    stroke="#f8f4eb"
+                    strokeWidth="2"
+                  />
+                  <text
+                    y="3.4"
+                    textAnchor="middle"
+                    fontSize={isActive ? "10" : "8.8"}
+                    fontWeight="700"
+                    fill="#f8f4eb"
+                  >
+                    {count}
+                  </text>
+                </g>
+              );
+            })}
 
           {/* Crisp SVG hover tooltip */}
-          {hoveredSpot ? (() => {
-            const hx = lonToX(hoveredSpot.lon);
-            const hy = latToY(hoveredSpot.lat);
-            const boxW = 216;
-            const boxH = 44;
-            const tx = hx + 16 + boxW > 988 ? hx - boxW - 14 : hx + 14;
-            const ty = Math.max(16, Math.min(440, hy - 22));
-            const cnt = hotspotCounts.get(hoveredSpot.id)?.length ?? 0;
-            return (
-              <g transform={`translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`} style={{ pointerEvents: "none" }}>
-                <rect width={boxW} height={boxH} rx="4" fill="#231f1b" fillOpacity="0.93" stroke="#d9ceb9" strokeWidth="0.8" />
-                <text x="10" y="18" fontSize="11" fontWeight="600" fill="#f7f2e7">
-                  {hoveredSpot.shortName} · {cnt} 种
-                </text>
-                <text x="10" y="34" fontSize="9.2" fill="#d3c7b4">
-                  {hoveredSpot.formation.slice(0, 22)}
-                </text>
-              </g>
-            );
-          })() : null}
+          {hoveredSpot
+            ? (() => {
+                const hx = lonToX(hoveredSpot.lon);
+                const hy = latToY(hoveredSpot.lat);
+                const boxW = 216;
+                const boxH = 44;
+                const tx = hx + 16 + boxW > 988 ? hx - boxW - 14 : hx + 14;
+                const ty = Math.max(16, Math.min(440, hy - 22));
+                const cnt = hotspotCounts.get(hoveredSpot.id)?.length ?? 0;
+                return (
+                  <g transform={`translate(${tx.toFixed(1)}, ${ty.toFixed(1)})`} style={{ pointerEvents: "none" }}>
+                    <rect width={boxW} height={boxH} rx="4" fill="#231f1b" fillOpacity="0.93" stroke="#d9ceb9" strokeWidth="0.8" />
+                    <text x="10" y="18" fontSize="11" fontWeight="600" fill="#f7f2e7">
+                      {hoveredSpot.shortName} · {cnt} 种
+                    </text>
+                    <text x="10" y="34" fontSize="9.2" fill="#d3c7b4">
+                      {hoveredSpot.formation.slice(0, 22)}
+                    </text>
+                  </g>
+                );
+              })()
+            : null}
         </svg>
 
         <div className="facet-options" role="group" aria-label="快速切换化石产地" style={{ marginTop: "0.9rem" }}>
@@ -615,7 +723,7 @@ export function FossilMapView() {
               key={h.id}
               type="button"
               className="chip"
-              aria-current={h.id === activeId ? "true" : undefined}
+              aria-current={isModern && h.id === activeId ? "true" : undefined}
               onClick={() => selectSpot(h.id)}
             >
               {h.shortName} ({hotspotCounts.get(h.id)?.length ?? 0})
@@ -627,9 +735,11 @@ export function FossilMapView() {
       <section className="map-results">
         <div className="map-results-head">
           <div>
-            <h2>{paleoIdx > 0 ? `${paleo.label} · 同期代表古生物` : currentSpot.name}</h2>
+            <h2>{!isModern ? `${paleo.label} · 同期代表古生物` : currentSpot.name}</h2>
             <p className="map-results-meta">
-              代表地层：{currentSpot.formation} · 时代：{currentSpot.eraNote} · 共 {currentList.length} 种
+              {!isModern
+                ? `古地理格局：${paleo.subtitle} · 涵盖纪元：${paleo.eras.join(" / ")} · 共 ${currentList.length} 种`
+                : `代表地层：${currentSpot.formation} · 时代：${currentSpot.eraNote} · 共 ${currentList.length} 种`}
             </p>
           </div>
           <div className="view-switch" role="group" aria-label="切换卡片图片">
@@ -660,7 +770,7 @@ export function FossilMapView() {
           </div>
         </div>
 
-        {spotEras.length > 1 ? (
+        {isModern && spotEras.length > 1 ? (
           <div className="facet-options" role="group" aria-label="按地质时代筛选该产地" style={{ marginTop: "0.75rem" }}>
             <button
               type="button"

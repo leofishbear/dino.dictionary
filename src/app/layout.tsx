@@ -89,7 +89,10 @@ gtag('config', '${GA_ID}');`}
             <main className="wrap">{children}</main>
             <footer className="colophon">
               <p>
-                古生物百科 · 目录 {catalog.version} · 共 {species.length} 条。信息条和简介按已核条目显示。
+                古生物百科 · 目录 {catalog.version} · 共 {species.length} 条。信息条和简介按已核条目显示。{" "}
+                <Link className="colophon-link" href="/references">
+                  权威文献与资料来源 →
+                </Link>
               </p>
             </footer>
           </div>

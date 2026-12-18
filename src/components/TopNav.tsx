@@ -17,10 +17,10 @@ const EXPLORE_NAV = [
   { href: "/dig", label: "地层发掘现场", desc: "亲手刷开岩层挖化石并复活" },
   { href: "/survive", label: "穿越史前生存", desc: "5 轮真实物种生死抉择" },
   { href: "/museum", label: "我的私人博物馆", desc: "13 纪收集进度与博物徽章" },
-  { href: "/tree", label: "生命演化树", desc: "256 种亲缘谱系展开" },
+  { href: "/tree", label: "生命演化树", desc: "347 种亲缘谱系展开" },
   { href: "/compare", label: "体型参照对比", desc: "公交车 / 篮球场同框尺子" },
   { href: "/quiz", label: "看图猜古生物", desc: "全题库图版识别挑战" },
-  { href: "/references", label: "权威文献与来源", desc: "同行评议期刊与 256 种维基百科索引" },
+  { href: "/references", label: "权威文献与来源", desc: "同行评议期刊与 347 种维基百科索引" },
 ] as const;
 
 export function TopNav() {

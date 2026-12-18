@@ -8,7 +8,7 @@ const EXPLORE_LINKS = [
   { href: "/dig", label: "地层发掘现场", desc: "拿毛刷刮岩层挖骨骼化石" },
   { href: "/survive", label: "穿越史前生存", desc: "五大纪元 · 5 轮生死抉择" },
   { href: "/museum", label: "私人博物馆", desc: "13 纪进度、展柜与徽章" },
-  { href: "/tree", label: "生命演化树", desc: "256 种亲缘谱系逐层展开" },
+  { href: "/tree", label: "生命演化树", desc: "347 种亲缘谱系逐层展开" },
   { href: "/compare", label: "体型参照对比", desc: "公交车 / 篮球场同框尺子" },
   { href: "/quiz", label: "看图猜古生物", desc: "三视角图版全题库挑战" },
 ] as const;

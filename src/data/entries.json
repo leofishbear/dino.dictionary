@@ -1,6 +1,6 @@
 {
-  "version": "v4.0.0",
-  "sourcePolicy": "第一批及扩至 72 种的体型、时代、分布和简介以伦敦自然史博物馆恐龙目录为准；信息条用分布不用栖息地；未在该来源出现的数字不写入信息条。同一页信息栏与正文不一致时，信息条采用信息栏数字，并在简介或注释中写明正文另记的说法。",
+  "version": "v5.0.0",
+  "sourcePolicy": "第一批及扩至 72 种的体型、时代、分布和简介以伦敦自然史博物馆恐龙目录为准；信息条用分布不用生境；未在该来源出现的数字不写入信息条。同一页信息栏与正文不一致时，信息条采用信息栏数字，并在简介或注释中写明正文另记的说法。",
   "page": {
     "title": "古生物百科",
     "subtitle": "跨越寒武纪至更新世的中文古生物图鉴",
@@ -10495,6 +10495,3622 @@
           "url": "https://en.wikipedia.org/wiki/Steller%27s_sea_cow"
         }
       ]
+    },
+    {
+      "id": "kimberella-quadrata",
+      "nameZh": "金伯拉虫",
+      "nameSci": "Kimberella quadrata",
+      "aliases": [
+        "金伯拉水母"
+      ],
+      "era": "埃迪卡拉纪",
+      "eraDetail": "埃迪卡拉纪晚期，约 558–555 Ma",
+      "sizeText": "体长约 15 厘米，宽约 5–7 厘米",
+      "size": {
+        "lengthM": 0.15,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "杂食",
+      "dietNote": "以刮食海底微生物席为生。",
+      "distribution": "澳大利亚、俄罗斯",
+      "clade": "埃迪卡拉生物群 · 两侧对称动物（疑为干群软体动物）",
+      "namedBy": "Glaessner & Wade (1966)",
+      "typeSpecies": "quadrata",
+      "intro": "金伯拉虫是埃迪卡拉纪晚期最著名的两侧对称动物之一，化石大量出土于俄罗斯白海沿岸与澳大利亚弗林德斯山脉，距今约 5.58–5.55 亿年。它呈椭圆形软躯体，体长可达 15 厘米，保留了清晰的前后轴与背腹分化，是前寒武纪动物中极少数被证实能主动移动并刮食海底微生物席的类群。",
+      "sources": [
+        {
+          "label": "维基百科：金伯拉虫",
+          "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E4%BC%AF%E6%8B%89%E8%99%AB"
+        },
+        {
+          "label": "Wikipedia: Kimberella",
+          "url": "https://en.wikipedia.org/wiki/Kimberella"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯体呈卵圆至梨形，背部覆有一层未矿化的柔韧椭圆盾状壳膜，周边环绕褶皱状肉质足缘；前端具可伸缩的吻部结构，虽未保存矿化齿舌，但遗迹化石显示其能刮取海底表层菌毯。",
+        "ecology": "生活在埃迪卡拉纪浅海富氧泥砂质海底，沿微生物席缓慢爬行，并在身后留下成扇形排列的刮痕遗迹（Kimberichnus），代表地球早期底栖主动摄食生态的萌芽。",
+        "discovery": "1966 年首次命名于南澳大利亚埃迪卡拉山，最初被误认为箱水母；1997 年费东金与瓦格纳依据俄罗斯白海数百件精美压模化石重新阐释其两侧对称构造，奠定了其在软体动物干群研究中的关键地位。"
+      }
+    },
+    {
+      "id": "tribrachidium-heraldicum",
+      "nameZh": "三裂虫",
+      "nameSci": "Tribrachidium heraldicum",
+      "aliases": [
+        "三叶盘虫"
+      ],
+      "era": "埃迪卡拉纪",
+      "eraDetail": "埃迪卡拉纪晚期，约 558–550 Ma",
+      "sizeText": "直径约 3–5 厘米",
+      "size": {
+        "lengthM": 0.05,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "其他",
+      "dietNote": "最新流体力学模拟表明其为被动悬浮滤食者。",
+      "distribution": "澳大利亚、俄罗斯、乌克兰",
+      "clade": "埃迪卡拉生物群 · 三叶动物门（Trilobozoa）",
+      "namedBy": "Glaessner (1959)",
+      "typeSpecies": "heraldicum",
+      "intro": "三裂虫是埃迪卡拉纪最具代表性的三辐射对称生物，呈扁平半球圆盘状，直径约 3–5 厘米。它独特的三重旋转对称体构在显生宙动物界几乎绝迹，代表了前寒武纪多细胞生命演化史上一次独立而奇特的体构实验。",
+      "sources": [
+        {
+          "label": "维基百科：三裂虫",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E8%A3%82%E8%99%AB"
+        },
+        {
+          "label": "Wikipedia: Tribrachidium",
+          "url": "https://en.wikipedia.org/wiki/Tribrachidium"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体表呈圆盘状，中央向外伸出三条呈螺旋弯曲的辐射脊臂，脊臂间分布细密的丝状分支结构；整个躯体完全由软组织构成，无口器、肠道或矿化骨骼痕迹。",
+        "ecology": "固着于埃迪卡拉纪浅海陆棚的微生物席表面；2015 年计算流体力学研究表明，其三条螺旋脊臂可将底层水流导向体表凹陷处减速，使悬浮有机颗粒沉降供体表吸收，是已知最早的宏观悬浮滤食动物之一。",
+        "discovery": "1959 年由格拉斯纳依据南澳大利亚弗林德斯山脉的砂岩印痕命名，后来在俄罗斯白海与乌克兰波多利亚地层亦有发现，成为埃迪卡拉纪“三叶动物门”的标志物种。"
+      }
+    },
+    {
+      "id": "yorgia-waggoneri",
+      "nameZh": "约吉亚虫",
+      "nameSci": "Yorgia waggoneri",
+      "aliases": [
+        "约西亚虫"
+      ],
+      "era": "埃迪卡拉纪",
+      "eraDetail": "埃迪卡拉纪晚期，约 555 Ma",
+      "sizeText": "体长约 20–25 厘米",
+      "size": {
+        "lengthM": 0.25,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "杂食",
+      "dietNote": "以腹面消化吸收海底微生物席为生。",
+      "distribution": "俄罗斯",
+      "clade": "埃迪卡拉生物群 · 前分节动物门（Proarticulata）",
+      "namedBy": "Ivantsov (1999)",
+      "typeSpecies": "waggoneri",
+      "intro": "约吉亚虫是俄罗斯白海埃迪卡拉地层中极具研究价值的大型扁平生物，体长可达 25 厘米，与狄更逊水母同属前分节动物。它最惊人的化石证据在于保存了成串的“足迹式”摄食印痕，直接证明了埃迪卡拉大型软体生物具备主动爬行与分步消化菌毯的能力。",
+      "sources": [
+        {
+          "label": "维基百科：约吉亚虫",
+          "url": "https://zh.wikipedia.org/wiki/%E7%BA%A6%E5%90%89%E4%BA%9A%E8%99%AB"
+        },
+        {
+          "label": "Wikipedia: Yorgia",
+          "url": "https://en.wikipedia.org/wiki/Yorgia"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯体扁平呈宽卵圆形，前端具一处明显的不对称弧形“头部”区，其后排列着左右交错（滑移对称）的体节状肋瓣；无明显口部与肛门，推测依靠腹面表皮分泌消化酶进行体外吸收。",
+        "ecology": "栖息于白海地区浅海沙质海床，周期性向前移动一小段距离后停留消化底部的微生物席，在岩层表面留下一连串大小一致的椭圆形凹痕，末端常保存着虫体本身的印模。",
+        "discovery": "1999 年由俄罗斯古生物学家伊万佐夫依据阿尔汉格尔斯克州白海沿岸的化石命名，成为揭示埃迪卡拉生物运动与摄食行为的里程碑标本。"
+      }
+    },
+    {
+      "id": "myllokunmingia-fengjiaoa",
+      "nameZh": "昆明鱼",
+      "nameSci": "Myllokunmingia fengjiaoa",
+      "aliases": [
+        "丰娇昆明鱼"
+      ],
+      "era": "寒武纪",
+      "eraDetail": "早寒武世（约 518 Ma，澄江生物群）",
+      "sizeText": "体长约 2.8 厘米，高约 0.6 厘米",
+      "size": {
+        "lengthM": 0.028,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "杂食",
+      "dietNote": "推测以水中浮游微生物与有机碎屑为食。",
+      "distribution": "中国（云南）",
+      "clade": "脊索动物门 · 脊椎动物亚门 · 昆明鱼目",
+      "namedBy": "Shu, Zhang & Han (1999)",
+      "typeSpecies": "fengjiaoa",
+      "intro": "昆明鱼出土于中国云南澄江帽天山早寒武世地层，距今约 5.18 亿年，是地球上已知最古老的脊椎动物之一（与海口鱼齐名）。这枚仅 2.8 厘米长的微小软体化石保存了软骨头颅、脊索、W 形肌节与鳃囊，将人类所在脊椎动物谱系的起源实证推前至寒武纪大爆发核心期。",
+      "sources": [
+        {
+          "label": "Nature (1999): Lower Cambrian vertebrates from south China",
+          "url": "https://www.nature.com/articles/46965"
+        },
+        {
+          "label": "维基百科：昆明鱼",
+          "url": "https://zh.wikipedia.org/wiki/%E6%98%86%E6%98%8E%E9%B1%BC"
+        },
+        {
+          "label": "Wikipedia: Myllokunmingia",
+          "url": "https://en.wikipedia.org/wiki/Myllokunmingia"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "身体呈纺锤形侧扁，背部具一条低矮连续的帆状背鳍，腹侧具成对腹鳍褶；体内清晰可见贯穿体轴的脊索、25 个以上的 V/W 形肌节、5–6 对羽状鳃囊以及原始软骨构成的头骨与心脏痕迹，尚无上下颌。",
+        "ecology": "游弋于早寒武世滇东浅海暖水盆地中，凭借分节肌肉的左右摆动实现主动游泳，既能避开奇虾等大型节肢掠食者，也能高效滤食或吞食水体中的小型浮游生物。",
+        "discovery": "1999 年由舒德干团队在《自然》杂志正式发表，与海口鱼共同轰动国际古生物学界，现珍藏于西北大学及云南澄江化石地自然博物馆。"
+      }
+    },
+    {
+      "id": "elrathia-kingii",
+      "nameZh": "埃尔拉西亚虫",
+      "nameSci": "Elrathia kingii",
+      "aliases": [
+        "金氏埃尔拉西亚虫",
+        "犹他三叶虫"
+      ],
+      "era": "寒武纪",
+      "eraDetail": "中寒武世，约 506 Ma",
+      "sizeText": "体长约 2–4 厘米",
+      "size": {
+        "lengthM": 0.035,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "杂食",
+      "dietNote": "以海底有机碎屑与微藻为食，部分学者推测其具化能共生菌。",
+      "distribution": "美国（犹他州）",
+      "clade": "节肢动物门 · 三叶虫纲 · 褶颊虫目",
+      "namedBy": "Meek (1870)",
+      "typeSpecies": "kingii",
+      "intro": "埃尔拉西亚虫是世界上最广为人知、化石产出量最丰富的中寒武世三叶虫之一，大量产自美国犹他州惠勒页岩（Wheeler Shale）。它外形端正对称，清晰展示了三叶虫典型的头甲、胸节与尾甲三分结构，是自然史教材中最经典的古生代标本。",
+      "sources": [
+        {
+          "label": "维基百科：埃尔拉西亚虫",
+          "url": "https://zh.wikipedia.org/wiki/%E5%9F%83%E5%B0%94%E6%8B%89%E8%A5%BF%E4%BA%9A%E8%99%AB"
+        },
+        {
+          "label": "Wikipedia: Elrathia kingii",
+          "url": "https://en.wikipedia.org/wiki/Elrathia%20kingii"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "背甲矿化良好，由半圆形头甲、13 节分节胸甲及小型尾甲组成，纵向明显分为中央轴叶与左右肋叶三部分；头甲具小型复眼与面线，利于蜕壳生长。",
+        "ecology": "密集分布于中寒武世低氧泥质海底，常以极高密度成群保存；研究认为它们能耐受其他捕食者难以进入的低氧带，并以海底沉积有机质或硫细菌为食。",
+        "discovery": "1870 年由米克正式命名，犹他州米勒德县的惠勒页岩采石场迄今已产出数以百万计的完整标本，广泛用于三叶虫形态发育与古生态研究。"
+      }
+    },
+    {
+      "id": "sidneyia-inexpectans",
+      "nameZh": "西德尼虫",
+      "nameSci": "Sidneyia inexpectans",
+      "aliases": [
+        "意外西德尼虫"
+      ],
+      "era": "寒武纪",
+      "eraDetail": "中寒武世，约 508 Ma（布尔吉斯页岩）",
+      "sizeText": "体长约 5–13 厘米",
+      "size": {
+        "lengthM": 0.13,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "肠道化石中实证发现小型三叶虫与腕足动物碎壳。",
+      "distribution": "加拿大",
+      "clade": "节肢动物门 · 节肢动物干群（光楯类近亲）",
+      "namedBy": "Walcott (1911)",
+      "typeSpecies": "inexpectans",
+      "intro": "西德尼虫是加拿大布尔吉斯页岩动物群中最著名的底栖碎壳掠食节肢动物之一，体长可达 13 厘米。化石肠道内保存了清晰的破碎三叶虫甲壳与软舌螺残骸，为寒武纪海底食物链与“硬壳军备竞赛”提供了铁证。",
+      "sources": [
+        {
+          "label": "ROM 布尔吉斯页岩库：Sidneyia inexpectans",
+          "url": "https://burgess-shale.rom.on.ca/fossils/sidneyia-inexpectans/"
+        },
+        {
+          "label": "维基百科：西德尼虫",
+          "url": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E5%BE%B7%E5%B0%BC%E8%99%AB"
+        },
+        {
+          "label": "Wikipedia: Sidneyia",
+          "url": "https://en.wikipedia.org/wiki/Sidneyia"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "身体宽扁，前端为短宽的头盾与一对长触角，躯干分 9 节宽阔胸节与 2 节窄腹节，末端具扇形尾扇；腹侧附肢具强壮带刺的基节颚基，专门用于压碎猎物硬壳。",
+        "ecology": "在寒武纪中期的泥质海底爬行巡猎，利用触角探测躲藏在底泥中的小型三叶虫、腕足类与软舌螺，再用胸肢基部的棘齿压碎猎物外壳吞食。",
+        "discovery": "1910 年由沃尔科特的儿子西德尼在布尔吉斯页岩采集到首批标本，1911 年正式以儿子之名命名，种名意为“出乎意料”。"
+      }
+    },
+    {
+      "id": "fuxianhuia-protensa",
+      "nameZh": "抚仙湖虫",
+      "nameSci": "Fuxianhuia protensa",
+      "aliases": [
+        "伸展抚仙湖虫"
+      ],
+      "era": "寒武纪",
+      "eraDetail": "早寒武世，约 518 Ma（澄江生物群）",
+      "sizeText": "体长约 4–11 厘米",
+      "size": {
+        "lengthM": 0.11,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "杂食",
+      "dietNote": "以海底沉积有机质与小型软体生物为食。",
+      "distribution": "中国（云南）",
+      "clade": "节肢动物门 · 抚仙湖虫类（真节肢动物基干）",
+      "namedBy": "Hou (1987)",
+      "typeSpecies": "protensa",
+      "intro": "抚仙湖虫是云南澄江生物群的明星节肢动物，距今约 5.18 亿年，体长约 4–11 厘米。它在全球古生物学界享有极高声誉，因为中国学者在其特异保存的化石中发现了迄今最古老的复杂大脑神经系统与心血管系统实证。",
+      "sources": [
+        {
+          "label": "维基百科：抚仙湖虫",
+          "url": "https://zh.wikipedia.org/wiki/%E6%8A%9A%E4%BB%99%E6%B9%96%E8%99%AB"
+        },
+        {
+          "label": "Wikipedia: Fuxianhuia",
+          "url": "https://en.wikipedia.org/wiki/Fuxianhuia"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头盾宽阔，前方具一对带柄复眼与粗短触角，以及一对特化的后触角附肢；躯干前部宽阔且背甲与腹肢呈现“多肢配一节”的原始特征，后部窄长末端具尖尾刺。",
+        "ecology": "活跃于早寒武世云南浅海泥砂海底，凭借发达的复眼与触角感知周围环境，在海底表层漫游觅食，其高度发达的大脑中枢表明早在 5.18 亿年前节肢动物就已具备复杂的视觉与嗅觉整合能力。",
+        "discovery": "1987 年由侯先光依据云南澄江抚仙湖畔出土的标本命名；2012 年与 2014 年马晓娅等人在《自然》与《自然·通讯》先后报道其大脑与循环系统化石，改写了早期节肢动物解剖史。"
+      }
+    },
+    {
+      "id": "ottoia-prolifica",
+      "nameZh": "奥托亚虫",
+      "nameSci": "Ottoia prolifica",
+      "aliases": [
+        "多产奥托亚虫"
+      ],
+      "era": "寒武纪",
+      "eraDetail": "中寒武世，约 508 Ma（布尔吉斯页岩）",
+      "sizeText": "体长约 8 厘米（最大可达 15 厘米）",
+      "size": {
+        "lengthM": 0.08,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "肠道化石中频繁保存完整软舌螺壳体，亦兼食腐肉。",
+      "distribution": "加拿大",
+      "clade": "曳鳃动物门 · 奥托亚虫科",
+      "namedBy": "Walcott (1911)",
+      "typeSpecies": "prolifica",
+      "intro": "奥托亚虫是布尔吉斯页岩中数量最庞大的穴居蠕虫状掠食者，属于曳鳃动物门（又称鳃曳动物），体长约 8 厘米。超过千件完整标本不仅揭示了寒武纪海底泥沙之下的潜穴生态，更在消化道内保留了大量完整软舌螺化石。",
+      "sources": [
+        {
+          "label": "ROM 布尔吉斯页岩库：Ottoia prolifica",
+          "url": "https://burgess-shale.rom.on.ca/fossils/ottoia-prolifica/"
+        },
+        {
+          "label": "维基百科：奥托亚虫",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A5%A5%E6%89%98%E4%BA%9A%E8%99%AB"
+        },
+        {
+          "label": "Wikipedia: Ottoia",
+          "url": "https://en.wikipedia.org/wiki/Ottoia"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯体呈圆柱形，体表具细密环纹，前端为可完全翻出与缩回的吻部，密布成排几丁质小刺与钩状咽齿；后端具尾钩，用于锚定在 U 形泥洞内防止被水流冲走。",
+        "ecology": "在寒武纪海底软泥中挖掘 U 形管状洞穴，平时将吻部探出洞口埋伏，迅速翻出带钩吻部吞食路过的软舌螺、多毛类蠕虫及同类腐尸。",
+        "discovery": "1911 年由沃尔科特命名，种名意为“繁盛的”；1977 年康威·莫里斯对其千余件标本进行了详尽的系统解剖与食性分析，成为寒武纪底内动物群研究的典范。"
+      }
+    },
+    {
+      "id": "orthoceras-regulare",
+      "nameZh": "直角石",
+      "nameSci": "Orthoceras regulare",
+      "aliases": [
+        "正角石",
+        "直壳鹦鹉螺"
+      ],
+      "era": "奥陶纪",
+      "eraDetail": "中奥陶世，约 470–458 Ma",
+      "sizeText": "壳长约 15–30 厘米（相关直壳鹦鹉螺可达数米）",
+      "size": {
+        "lengthM": 0.25,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "捕食小型三叶虫、腕足类与浮游甲壳动物。",
+      "distribution": "瑞典、爱沙尼亚、俄罗斯",
+      "clade": "软体动物门 · 头足纲 · 直角石目",
+      "namedBy": "Schlotheim (1820)",
+      "typeSpecies": "regulare",
+      "intro": "直角石是奥陶纪浅海极具代表性的直壳头足类，与现生鹦鹉螺具有远亲关系。尽管狭义上的直角石属主要分布于波罗的海地区的中奥陶世灰岩中、壳长约 15–30 厘米，但“直角石”这一经典形态长期作为奥陶纪海洋头足类繁盛的象征。",
+      "sources": [
+        {
+          "label": "维基百科：直角石",
+          "url": "https://zh.wikipedia.org/wiki/%E7%9B%B4%E8%A7%92%E7%9F%B3"
+        },
+        {
+          "label": "Wikipedia: Orthoceras",
+          "url": "https://en.wikipedia.org/wiki/Orthoceras"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "具细长圆锥形钙质外壳，内部由规则排列的隔壁划分为一系列气室，中央贯穿细直的体管以调节浮力；前端住室容纳柔软躯体、发达的眼睛、角质喙与多条触腕。",
+        "ecology": "利用气室浮力调节悬浮于奥陶纪中层至近底水域，通过漏斗喷水反推游动，以触腕捕捉小型三叶虫及其他无脊椎动物。",
+        "discovery": "1820 年由德国古生物学家施洛特海姆正式命名；历史上大量不同地质时期的直壳头足类曾被笼统归入直角石属，现代分类学已将其严格限定于波罗的海中奥陶世类群。"
+      }
+    },
+    {
+      "id": "didymograptus-murchisoni",
+      "nameZh": "对笔石",
+      "nameSci": "Didymograptus murchisoni",
+      "aliases": [
+        "音叉笔石",
+        "双枝笔石"
+      ],
+      "era": "奥陶纪",
+      "eraDetail": "早—中奥陶世，约 480–460 Ma",
+      "sizeText": "群体枝长约 4–10 厘米",
+      "size": {
+        "lengthM": 0.08,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "其他",
+      "dietNote": "以微小触手冠滤食海洋浮游微生物。",
+      "distribution": "英国、中国、欧洲多地",
+      "clade": "半索动物门 · 羽鳃纲 · 笔石亚纲",
+      "namedBy": "Beck (1839)",
+      "typeSpecies": "murchisoni",
+      "intro": "对笔石是奥陶纪最具代表性的浮游群体笔石，外形宛如一把对称展开的“音叉”或“倒 V 字”黑色碳化印痕。由于笔石演化极快且随洋流全球广布，对笔石成为地质学家划分奥陶纪地层年代最重要的标准化石之一。",
+      "sources": [
+        {
+          "label": "维基百科：对笔石",
+          "url": "https://zh.wikipedia.org/wiki/%E5%AF%B9%E7%AC%94%E7%9F%B3"
+        },
+        {
+          "label": "Wikipedia: Didymograptus",
+          "url": "https://en.wikipedia.org/wiki/Didymograptus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "整个群体由一个胎管向外分出两条细长下垂或平伸的笔石枝，每条枝的内侧整齐排列着数十个杯状胞管，生前每个胞管内居住着一只微小的个虫。",
+        "ecology": "借助群体分泌的浮囊或洋流漂浮于奥陶纪开阔大洋的表层水体中，数百只个虫协同伸出纤毛触手滤食微藻与有机微粒，死后沉入深海黑色页岩中压扁保存。",
+        "discovery": "1839 年依据英国威尔士奥陶纪页岩标本命名，种名致敬著名地质学家默奇森；中国华南、华北奥陶系地层中亦广泛产出丰富的对笔石化石带。"
+      }
+    },
+    {
+      "id": "trinucleus-fimbriatus",
+      "nameZh": "三瘤虫",
+      "nameSci": "Trinucleus fimbriatus",
+      "aliases": [
+        "三瘤三叶虫"
+      ],
+      "era": "奥陶纪",
+      "eraDetail": "中—晚奥陶世，约 465–450 Ma",
+      "sizeText": "体长约 2–3 厘米",
+      "size": {
+        "lengthM": 0.03,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "杂食",
+      "dietNote": "通过多孔头甲边缘滤食海底泥沙中的有机质。",
+      "distribution": "英国、挪威、捷克",
+      "clade": "节肢动物门 · 三叶虫纲 · 栉虫目",
+      "namedBy": "Murchison (1839)",
+      "typeSpecies": "fimbriatus",
+      "intro": "三瘤虫是奥陶纪外观最奇特的小型盲眼三叶虫之一，头甲宽大并呈马蹄形，边缘环绕着密密麻麻如同蕾丝花边般的小孔，两侧向后拖出两根细长的颊刺，远超身体本身长度。",
+      "sources": [
+        {
+          "label": "维基百科：三瘤虫",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E7%98%A4%E8%99%AB"
+        },
+        {
+          "label": "Wikipedia: Trinucleus",
+          "url": "https://en.wikipedia.org/wiki/Trinucleus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头甲膨大呈半圆形，中央头鞍与左右颊部隆起形成三个显著圆瘤（“三瘤”之名由此而来），完全没有复眼；头甲外缘具布满规则筛孔的边缘饰带，胸甲仅由 6 节构成。",
+        "ecology": "栖息于奥陶纪光线昏暗的深水细泥海床，利用宽阔头甲和长颊刺如同“雪鞋”般支撑身体避免陷入淤泥，并借水流穿过头甲边缘的微孔筛选底泥中的有机碎屑。",
+        "discovery": "1839 年由默奇森在《志留系》经典著作中首次描述于英国威尔士，是奥陶纪泥质海盆中极具地层对比价值的代表性三叶虫。"
+      }
+    },
+    {
+      "id": "arandaspis-prionotolepis",
+      "nameZh": "阿拉达斯鱼",
+      "nameSci": "Arandaspis prionotolepis",
+      "aliases": [
+        "阿兰达鱼"
+      ],
+      "era": "奥陶纪",
+      "eraDetail": "中奥陶世（达瑞威尔期），约 467–458 Ma",
+      "sizeText": "体长约 15 厘米",
+      "size": {
+        "lengthM": 0.15,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "杂食",
+      "dietNote": "无颌，推测以贴近海底吸食有机碎屑与小型无脊椎动物为生。",
+      "distribution": "澳大利亚",
+      "clade": "脊索动物门 · 脊椎动物亚门 · 鳍甲鱼纲",
+      "namedBy": "Ritchie & Gilbert-Tomlinson (1977)",
+      "typeSpecies": "prionotolepis",
+      "intro": "阿拉达斯鱼是奥陶纪最早拥有完整骨质甲片的无颌鱼类之一，出土于澳大利亚中部爱丽丝泉一带。它长约 15 厘米，头胸部被上下两块流线型骨甲紧密包裹，代表了脊椎动物在海洋中演化出矿化外骨骼以抵御海蝎与巨型头足类捕食的关键一步。",
+      "sources": [
+        {
+          "label": "维基百科：阿拉达斯鱼",
+          "url": "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%8B%89%E8%BE%BE%E6%96%AF%E9%B1%BC"
+        },
+        {
+          "label": "Wikipedia: Arandaspis",
+          "url": "https://en.wikipedia.org/wiki/Arandaspis"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯体呈流线型纺锤状，背部与腹部各覆一块布满橡树叶状纹饰的骨质大甲片，两侧有一排小菱形鳃盖骨片；双眼位于吻端最前方，无上下颌，也无成对胸鳍与腹鳍，全靠覆盖细鳞的后半身与尾鳍推进。",
+        "ecology": "活动于中奥陶世冈瓦纳大陆边缘的温暖浅海砂质底层，游泳姿势略显笨拙，依靠前后摆动尾部贴底巡游，以无颌口吸食海底有机颗粒。",
+        "discovery": "1959 年首次在澳大利亚北领地发现，1977 年由里奇与吉尔伯特-汤姆林森正式命名，属名源自当地原住民阿兰达族（Aranda）。"
+      }
+    },
+    {
+      "id": "eurypterus-remipes",
+      "nameZh": "广翅鲎",
+      "nameSci": "Eurypterus remipes",
+      "aliases": [
+        "宽翼鲎",
+        "纽约海蝎"
+      ],
+      "era": "志留纪",
+      "eraDetail": "晚志留世，约 422–418 Ma",
+      "sizeText": "体长约 15–25 厘米（最大约 1.3 米的近亲属另计）",
+      "size": {
+        "lengthM": 0.22,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "捕食小型鱼类、软体动物及其他节肢动物，亦食腐。",
+      "distribution": "美国、加拿大、欧洲",
+      "clade": "节肢动物门 · 螯肢亚门 · 板足鲎目",
+      "namedBy": "DeKay (1825)",
+      "typeSpecies": "remipes",
+      "intro": "广翅鲎是板足鲎目（海蝎）中最具代表性的模式属，体长通常约 15–25 厘米，广泛分布于晚志留世的浅海潟湖与半咸水河口。它不仅以惊人的化石完整度著称，更在 1984 年被选为美国纽约州的官方州化石。",
+      "sources": [
+        {
+          "label": "维基百科：广翅鲎",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B9%BF%E7%BF%85%E9%B2%8E"
+        },
+        {
+          "label": "Wikipedia: Eurypterus",
+          "url": "https://en.wikipedia.org/wiki/Eurypterus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头胸部近方形，背侧具一对大型肾形复眼与一对单眼；腹侧具 6 对附肢，其中最后一对显著特化为宽大扁平的桨状游泳足；腹部由 12 节组成，末端接一根细长尖锐的尾剑。",
+        "ecology": "栖息于志留纪温暖的浅海碳酸盐潟湖与潮间带，既能用桨足在水中灵活划水巡游，也能用步足在泥沙海底爬行捕猎或集群蜕壳。",
+        "discovery": "1825 年由美国博物学家德凯依据纽约州出土的标本正式命名，是人类最早系统研究并命名的一类古生代海蝎，现已发现数千件精美标本。"
+      }
+    },
+    {
+      "id": "climatius-reticulatus",
+      "nameZh": "栅鱼",
+      "nameSci": "Climatius reticulatus",
+      "aliases": [
+        "棘鲨",
+        "梯棘鱼"
+      ],
+      "era": "志留纪",
+      "eraDetail": "晚志留世—早泥盆世，约 420–408 Ma",
+      "sizeText": "体长约 7.5 厘米",
+      "size": {
+        "lengthM": 0.075,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "捕食小型甲壳类与浮游无脊椎动物。",
+      "distribution": "英国、欧洲",
+      "clade": "脊索动物门 · 棘鱼纲 · 栅鱼目",
+      "namedBy": "Agassiz (1845)",
+      "typeSpecies": "reticulatus",
+      "intro": "栅鱼是最早且最具代表性的有颌棘鱼类之一，生活于晚志留世至早泥盆世的欧洲水域。它体长仅约 7.5 厘米，却在背部、腹部乃至胸腹之间排列着一排排锋利的骨质棘刺，宛如披挂满身尖刺的微型巡洋舰。",
+      "sources": [
+        {
+          "label": "维基百科：栅鱼",
+          "url": "https://zh.wikipedia.org/wiki/%E6%A0%85%E9%B1%BC"
+        },
+        {
+          "label": "Wikipedia: Climatius",
+          "url": "https://en.wikipedia.org/wiki/Climatius"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体形呈流线型，具两个高耸背鳍、大型歪尾以及多达 4 对位于胸鳍与腹鳍之间的额外成对腹刺，每个鳍前缘均由粗壮骨棘支撑；口部已具备真正的上下颌与小型尖齿。",
+        "ecology": "游弋于志留纪末期至泥盆纪早期的浅海与淡水河口上层水域，依靠敏捷的游速追捕小型浮游节肢动物，全身骨棘能有效威慑大型盾皮鱼与海蝎。",
+        "discovery": "1845 年由瑞士著名古鱼类学家阿加西命名于苏格兰老红砂岩地层，是研究有颌类早期成对附肢与鳍棘演化的经典标本。"
+      }
+    },
+    {
+      "id": "guiyu-oneiros",
+      "nameZh": "梦幻鬼鱼",
+      "nameSci": "Guiyu oneiros",
+      "aliases": [
+        "鬼鱼"
+      ],
+      "era": "志留纪",
+      "eraDetail": "晚志留世（罗德洛世晚期），约 425–423 Ma（潇湘动物群）",
+      "sizeText": "体长约 33 厘米",
+      "size": {
+        "lengthM": 0.33,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "具锋利齿列，捕食小型无脊椎动物与原始鱼类。",
+      "distribution": "中国（云南）",
+      "clade": "脊索动物门 · 硬骨鱼纲 · 肉鳍鱼类（基干）",
+      "namedBy": "Zhu, Zhao, Jia, Lu, Qiao & Qu (2009)",
+      "typeSpecies": "oneiros",
+      "intro": "梦幻鬼鱼出土于中国云南曲靖晚志留世地层，距今约 4.25 亿年，是全球已知最古老、保存近乎完整的关联硬骨鱼化石。它奇迹般地兼具肉鳍鱼、辐鳍鱼乃至盾皮鱼和棘鱼的镶嵌特征，填补了有颌脊椎动物早期演化的关键空白。",
+      "sources": [
+        {
+          "label": "Nature (2009): The oldest articulated osteichthyan reveals mosaic gnathostome characters",
+          "url": "https://www.nature.com/articles/nature07855"
+        },
+        {
+          "label": "维基百科：梦幻鬼鱼",
+          "url": "https://zh.wikipedia.org/wiki/%E6%A2%A6%E5%B9%BB%E9%AC%BC%E9%B1%BC"
+        },
+        {
+          "label": "Wikipedia: Guiyu oneiros",
+          "url": "https://en.wikipedia.org/wiki/Guiyu%20oneiros"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体长约 33 厘米，头骨与肩带由厚重纹饰骨片构成，背鳍与胸鳍前方保留了类似棘鱼与盾皮鱼的粗壮棘刺，而头部膜质骨与鳞片构造则已明确展现早期肉鳍鱼的演化特征。",
+        "ecology": "生活于晚志留世华南古海湾温暖的浅海礁区，凭借流线型躯干与强健颌部在珊瑚与海百合丛中伏击小型猎物。",
+        "discovery": "2009 年由中国科学院古脊椎动物与古人类研究所朱敏院士团队在《自然》杂志封面文章正式发表，属名“Guiyu”取自中文“鬼鱼”，意指其如梦幻般不可思议的镶嵌特征。"
+      }
+    },
+    {
+      "id": "tujiaaspis-vividus",
+      "nameZh": "灵动土家鱼",
+      "nameSci": "Tujiaaspis vividus",
+      "aliases": [
+        "土家鱼"
+      ],
+      "era": "志留纪",
+      "eraDetail": "早志留世，约 436 Ma（重庆特异埋藏化石库）",
+      "sizeText": "体长约 6 厘米",
+      "size": {
+        "lengthM": 0.06,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "杂食",
+      "dietNote": "无颌，底栖吸食浅海有机碎屑与微藻。",
+      "distribution": "中国（重庆、湖南）",
+      "clade": "脊索动物门 · 无颌类 · 盔甲鱼亚纲",
+      "namedBy": "Gai, Li, Ferrón, Keating, Wang, Donoghue & Zhu (2022)",
+      "typeSpecies": "vividus",
+      "intro": "灵动土家鱼发现于中国重庆秀山早志留世地层，距今约 4.36 亿年，是全球首例保存完整躯体与鳍褶的无颌盔甲鱼化石。它腹侧一对连续贯穿躯干的纵长鳍褶，为困扰学界百年的“脊椎动物成对附肢（人类四肢）起源”提供了直接化石实证。",
+      "sources": [
+        {
+          "label": "Nature (2022): Galeaspid anatomy and the origin of vertebrate paired appendages",
+          "url": "https://www.nature.com/articles/s41586-022-04897-6"
+        },
+        {
+          "label": "维基百科：灵动土家鱼",
+          "url": "https://zh.wikipedia.org/wiki/%E7%81%B5%E5%8A%A8%E5%9C%9F%E5%AE%B6%E9%B1%BC"
+        },
+        {
+          "label": "Wikipedia: Tujiaaspis",
+          "url": "https://en.wikipedia.org/wiki/Tujiaaspis"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头部覆有马蹄形骨质头甲，具单一背侧中背孔与侧位眼孔；躯干覆细小菱形鳞片，最关键的是腹侧从鳃区后方一直延伸至尾部具一对连续的肌肉化腹侧鳍褶，且具备三个背鳍与下歪尾。",
+        "ecology": "栖息于早志留世扬子海浅水陆棚底层，流体力学模拟显示其腹侧鳍褶在向前游动时可产生被动升力，无需复杂肌肉拍打即可平稳滑翔于海底之上。",
+        "discovery": "2022 年由中科院古脊椎所盖志琨、朱敏团队与英国学者联合在《自然》杂志封面发表，属名致敬化石产地渝湘交界的土家族聚居地。"
+      }
+    },
+    {
+      "id": "cladoselache-fyleri",
+      "nameZh": "裂口鲨",
+      "nameSci": "Cladoselache fyleri",
+      "aliases": [
+        "枝齿鲨"
+      ],
+      "era": "泥盆纪",
+      "eraDetail": "晚泥盆世，约 370–359 Ma",
+      "sizeText": "体长约 1.2–1.8 米",
+      "size": {
+        "lengthM": 1.8,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 30
+      },
+      "diet": "肉食",
+      "dietNote": "胃内容物化石保存完整古鳕鱼与小型无脊椎动物。",
+      "distribution": "美国（俄亥俄州）",
+      "clade": "脊索动物门 · 软骨鱼纲 · 裂口鲨目",
+      "namedBy": "Newberry (1889)",
+      "typeSpecies": "fyleri",
+      "intro": "裂口鲨是晚泥盆世最著名的早期软骨鱼类，与邓氏鱼共享克利夫兰页岩古海。它体长约 1.2–1.8 米，拥有高度流线型的纺锤体态与新月形尾鳍，宛如现代鲭鲨的远古雏形，揭示了鲨鱼早在 3.7 亿年前就已演化出高速追猎能力。",
+      "sources": [
+        {
+          "label": "维基百科：裂口鲨",
+          "url": "https://zh.wikipedia.org/wiki/%E8%A3%82%E5%8F%A3%E9%B2%A8"
+        },
+        {
+          "label": "Wikipedia: Cladoselache",
+          "url": "https://en.wikipedia.org/wiki/Cladoselache"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯干流线型，背侧具两个带棘背鳍，胸鳍宽大呈三角形且基部宽阔，尾柄两侧具水平龙骨突并配以近对称的强力尾鳍；口位于吻端正前方（端位口），牙齿呈多尖冠形适合咬住滑溜鱼类而非切割。",
+        "ecology": "活跃于晚泥盆世北美内陆浅海的中上层水域，依靠惊人的爆发游速追捕古鳕类与无颌鱼，同时也需躲避邓氏鱼等巨型盾皮鱼的掠食。",
+        "discovery": "19 世纪末出土于美国俄亥俄州克利夫兰页岩，部分标本甚至罕见地保存了皮肤印痕、肌纤维与肾脏等软组织，是早期软骨鱼解剖学最重要的模式属。"
+      }
+    },
+    {
+      "id": "titanichthys-agassizi",
+      "nameZh": "泰坦鱼",
+      "nameSci": "Titanichthys agassizi",
+      "aliases": [
+        "巨盾鱼"
+      ],
+      "era": "泥盆纪",
+      "eraDetail": "晚泥盆世，约 360 Ma",
+      "sizeText": "体长约 4–5 米（早期旧估曾达 7 米以上）",
+      "size": {
+        "lengthM": 4.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 1000
+      },
+      "diet": "其他",
+      "dietNote": "最新下颌力学分析证实其为泥盆纪大型滤食性盾皮鱼。",
+      "distribution": "美国、摩洛哥、波兰",
+      "clade": "脊索动物门 · 盾皮鱼纲 · 节颈鱼目",
+      "namedBy": "Newberry (1885)",
+      "typeSpecies": "agassizi",
+      "intro": "泰坦鱼是与邓氏鱼同期生活于晚泥盆世海洋的巨型盾皮鱼，体长约 4–5 米。与以剪刀状骨刃撕咬猎物的邓氏鱼截然不同，泰坦鱼演化出了宽大轻薄、缺乏锋利切割刃的下颌，是地球海洋史上最早出现的巨型滤食性脊椎动物之一。",
+      "sources": [
+        {
+          "label": "维基百科：泰坦鱼",
+          "url": "https://zh.wikipedia.org/wiki/%E6%B3%B0%E5%9D%A6%E9%B1%BC"
+        },
+        {
+          "label": "Wikipedia: Titanichthys",
+          "url": "https://en.wikipedia.org/wiki/Titanichthys"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头甲与胸甲异常宽阔扁平，宽度可达 1.5–2 米；下颌细长微弯且无锐利剪切齿缘，仅能承受较低咬合应力，张口幅度极大，适合在游动中持续吞入大量海水。",
+        "ecology": "如同现代姥鲨或鲸鲨般巡游于晚泥盆世富营养表层海域，张开巨口滤食浮游甲壳类、小型鱼苗与浮游无脊椎动物，生态位与同期凶猛掠食者邓氏鱼完美错开。",
+        "discovery": "1885 年由纽伯里命名于美国俄亥俄州克利夫兰页岩；2020 年布里斯托大学团队通过有限元下颌应力模拟，正式证实了其滤食生态模式。"
+      }
+    },
+    {
+      "id": "panderichthys-rhombolepis",
+      "nameZh": "潘氏鱼",
+      "nameSci": "Panderichthys rhombolepis",
+      "aliases": [
+        "潘德鱼"
+      ],
+      "era": "泥盆纪",
+      "eraDetail": "晚泥盆世，约 380 Ma",
+      "sizeText": "体长约 0.9–1.3 米",
+      "size": {
+        "lengthM": 1.1,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 15
+      },
+      "diet": "肉食",
+      "dietNote": "埋伏于浅水捕食小型鱼类与水生节肢动物。",
+      "distribution": "拉脱维亚、爱沙尼亚",
+      "clade": "脊索动物门 · 硬骨鱼纲 · 肉鳍鱼亚纲 · 四足形类",
+      "namedBy": "Gross (1941)",
+      "typeSpecies": "rhombolepis",
+      "intro": "潘氏鱼是泥盆纪晚期处于真掌鳍鱼与提塔利克鱼之间的关键过渡肉鳍鱼，距今约 3.8 亿年，体长约 1.1 米。它已失去背鳍与臀鳍，头骨扁平如鳄鱼，CT 扫描更揭示其胸鳍内部已萌生类似手指的远端辐射骨，见证了鱼类登陆前夕的形态剧变。",
+      "sources": [
+        {
+          "label": "维基百科：潘氏鱼",
+          "url": "https://zh.wikipedia.org/wiki/%E6%BD%98%E6%B0%8F%E9%B1%BC"
+        },
+        {
+          "label": "Wikipedia: Panderichthys",
+          "url": "https://en.wikipedia.org/wiki/Panderichthys"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨宽扁呈三角状，双眼移至头顶上方并具扩大的喷水孔（后演化为四足类中耳的前身）；躯干延长，背鳍与臀鳍完全退化，肌肉发达的胸鳍可支撑身体在浅滩底泥移动。",
+        "ecology": "生活于晚泥盆世波罗的海地区温暖的浅水三角洲与河口泥滩，常潜伏于浅水植被间突袭猎物，偶可用强健胸鳍在极浅水域支撑爬行。",
+        "discovery": "1941 年由格罗斯命名于拉脱维亚泥盆系地层；2008 年《自然》杂志发表的微米级 CT 扫描研究发现其胸鳍已存在原始趾骨同源结构，打破了“手指仅在登陆后出现”的传统观念。"
+      }
+    },
+    {
+      "id": "osteolepis-macrolepidotus",
+      "nameZh": "骨鳞鱼",
+      "nameSci": "Osteolepis macrolepidotus",
+      "aliases": [
+        "大鳞骨鳞鱼"
+      ],
+      "era": "泥盆纪",
+      "eraDetail": "中泥盆世，约 390–380 Ma",
+      "sizeText": "体长约 20 厘米",
+      "size": {
+        "lengthM": 0.2,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "捕食小型鱼类与淡水无脊椎动物。",
+      "distribution": "英国（苏格兰）",
+      "clade": "脊索动物门 · 硬骨鱼纲 · 肉鳍鱼亚纲 · 骨鳞鱼目",
+      "namedBy": "Agassiz (1835)",
+      "typeSpecies": "macrolepidotus",
+      "intro": "骨鳞鱼是中泥盆世淡水湖泊中经典的早期四足形肉鳍鱼，体长约 20 厘米，因全身覆盖厚实闪亮的菱形“齿鳞”（cosmoid scales）而得名。它保留了通向陆生脊椎动物的诸多基础解剖蓝图，在鱼类演化教科书中占据重要位置。",
+      "sources": [
+        {
+          "label": "维基百科：骨鳞鱼",
+          "url": "https://zh.wikipedia.org/wiki/%E9%AA%A8%E9%B3%9E%E9%B1%BC"
+        },
+        {
+          "label": "Wikipedia: Osteolepis",
+          "url": "https://en.wikipedia.org/wiki/Osteolepis"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体形修长，周身覆盖由釉质层与海绵骨层组成的厚重菱形骨鳞；具两个背鳍、肉质叶状成对胸腹鳍及明显歪尾；头骨具感觉管孔与原始内鼻孔构造。",
+        "ecology": "成群生活于中泥盆世苏格兰奥卡迪亚古湖（Orcadian Lake）的浅水区，凭借灵敏的侧线系统在浑浊湖水中搜寻小型鱼苗与水生节肢动物。",
+        "discovery": "1835 年由阿加西依据苏格兰凯瑟尼斯地区丰富的鱼层标本命名，是人类最早系统认识的肉鳍鱼代表属之一。"
+      }
+    },
+    {
+      "id": "acanthodes-bronni",
+      "nameZh": "棘鱼",
+      "nameSci": "Acanthodes bronni",
+      "aliases": [
+        "布氏棘鱼"
+      ],
+      "era": "二叠纪",
+      "eraDetail": "石炭纪—早二叠世，约 350–290 Ma（模式种布氏棘鱼产于早二叠世，约 295 Ma）",
+      "sizeText": "体长约 30 厘米",
+      "size": {
+        "lengthM": 0.3,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "其他",
+      "dietNote": "无齿且鳃耙细长，为典型的浮游生物滤食鱼类。",
+      "distribution": "德国、欧洲、北美",
+      "clade": "脊索动物门 · 棘鱼纲 · 棘鱼目",
+      "namedBy": "Agassiz (1833)",
+      "typeSpecies": "bronni",
+      "intro": "棘鱼（棘鱼属）是棘鱼纲延续最久、形态最特化的晚出代表，从石炭纪一直延续至早二叠世。它体长约 30 厘米，吻部圆钝、口裂宽大且具细密鳃耙，成为古生代晚期淡水与浅海环境中高度成功的滤食性鱼类。",
+      "sources": [
+        {
+          "label": "维基百科：棘鱼",
+          "url": "https://zh.wikipedia.org/wiki/%E6%A3%98%E9%B1%BC"
+        },
+        {
+          "label": "Wikipedia: Acanthodes",
+          "url": "https://en.wikipedia.org/wiki/Acanthodes"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯干细长近鳗形，体表覆微小方形鳞片；仅保留一个靠后的背鳍，胸鳍、腹鳍、臀鳍与背鳍前缘均具细长骨棘；上下颌无牙，但鳃弓具发达滤食鳃耙。",
+        "ecology": "集群游弋于晚古生代湖泊、泻湖与浅海上层水域，张口滤食水体中的浮游甲壳类与微藻，同时也是大型肉鳍鱼与两栖类的主要猎物。",
+        "discovery": "1833 年由阿加西依据德国莱茵兰地区标本命名，是整个“棘鱼纲”的命名模式属；2012 年对其脑颅的详尽三维重建揭示了棘鱼与软骨鱼类的深层亲缘关系。"
+      }
+    },
+    {
+      "id": "goniatites-sphaericus",
+      "nameZh": "棱菊石",
+      "nameSci": "Goniatites sphaericus",
+      "aliases": [
+        "球形棱菊石",
+        "古菊石"
+      ],
+      "era": "石炭纪",
+      "eraDetail": "早石炭世（维宪期），约 340–330 Ma（棱菊石目延续自中泥盆世至晚二叠世）",
+      "sizeText": "壳径约 3–8 厘米",
+      "size": {
+        "lengthM": 0.06,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "以微小浮游动物与小型底栖生物为食。",
+      "distribution": "英国、德国、北美、北非",
+      "clade": "软体动物门 · 头足纲 · 菊石亚纲 · 棱菊石目",
+      "namedBy": "Sowerby (1814)",
+      "typeSpecies": "sphaericus",
+      "intro": "棱菊石是泥盆纪至石炭纪海洋中最具标志性的早期菊石类群，壳体紧密内卷如圆球，直径约 3–8 厘米。其外壳内部隔壁与壳壁交界处呈现出简洁锐利的“折线形（棱角状）”缝合线，不仅是古生代中晚期地层划分的核心化石，也是此后中生代复杂菊石的先驱。",
+      "sources": [
+        {
+          "label": "维基百科：棱菊石",
+          "url": "https://zh.wikipedia.org/wiki/%E6%A3%B1%E8%8F%8A%E7%9F%B3"
+        },
+        {
+          "label": "Wikipedia: Goniatites",
+          "url": "https://en.wikipedia.org/wiki/Goniatites"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "外壳高度内卷呈近球形，表面光滑或具细密旋纹；隔壁缝合线呈典型的尖棱锯齿折线（棱菊石式缝合线），增强了薄壳抵抗深水静压的能力。",
+        "ecology": "通过气室浮力调节悬浮于浅海至陆棚边缘水层，依靠喷水推进缓慢游动并捕食浮游无脊椎动物，躲避大型鲨类与盾皮鱼。",
+        "discovery": "1814 年由索尔比依据英国石炭系灰岩标本命名，后来在摩洛哥、德国与北美泥盆—石炭系地层中被广泛发现与抛光展示。"
+      }
+    },
+    {
+      "id": "westlothiana-lizziae",
+      "nameZh": "西洛仙蜥",
+      "nameSci": "Westlothiana lizziae",
+      "aliases": [
+        "西洛锡安蜥",
+        "丽兹蜥"
+      ],
+      "era": "石炭纪",
+      "eraDetail": "早石炭世，约 338 Ma（东柯克顿采石场）",
+      "sizeText": "体长约 20 厘米",
+      "size": {
+        "lengthM": 0.2,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "以石炭纪陆地昆虫、蜘蛛与小型蠕虫为食。",
+      "distribution": "英国（苏格兰）",
+      "clade": "脊索动物门 · 四足超纲 · 爬行形类（羊膜动物干群）",
+      "namedBy": "Smithson & Rolfe (1990)",
+      "typeSpecies": "lizziae",
+      "intro": "西洛仙蜥出土于苏格兰东柯克顿早石炭世温泉灰岩，距今约 3.38 亿年，体长约 20 厘米。它体态纤细如现代石龙子，曾因外形酷似早期爬行动物而被称为“蜥蜴丽兹”，目前多被归入接近羊膜动物起源节点的爬行形类。",
+      "sources": [
+        {
+          "label": "维基百科：西洛仙蜥",
+          "url": "https://zh.wikipedia.org/wiki/%E8%A5%BF%E6%B4%9B%E4%BB%99%E8%9C%A5"
+        },
+        {
+          "label": "Wikipedia: Westlothiana",
+          "url": "https://en.wikipedia.org/wiki/Westlothiana"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯干细长多节（具约 36 节荐前椎），四肢短小精悍，趾骨修长；头骨窄长轻巧，保留了部分原始两栖类的耳缺特征，但整体骨骼高度骨化，适应陆地爬行。",
+        "ecology": "生活于早石炭世苏格兰温暖潮湿的火山温泉与蕨类沼泽边缘，穿梭于枯枝落叶间捕食早期陆生昆虫与小型节肢动物。",
+        "discovery": "1984 年由化石猎人斯坦·伍德发现并昵称为“丽兹”（Lizzie），1990 年正式命名，现珍藏于苏格兰国家博物馆，是探索陆生羊膜动物起源的关键过渡标本。"
+      }
+    },
+    {
+      "id": "ophiderpeton-brownriggi",
+      "nameZh": "蛇螈",
+      "nameSci": "Ophiderpeton brownriggi",
+      "aliases": [
+        "无足螈"
+      ],
+      "era": "石炭纪",
+      "eraDetail": "晚石炭世—早二叠世，约 315–295 Ma",
+      "sizeText": "体长约 50–70 厘米",
+      "size": {
+        "lengthM": 0.65,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "捕食沼泽中的小型昆虫、蠕虫与小鱼。",
+      "distribution": "爱尔兰、英国、美国、捷克",
+      "clade": "脊索动物门 · 两栖纲 · 壳椎亚纲 · 缺肢目",
+      "namedBy": "Huxley (1866)",
+      "typeSpecies": "brownriggi",
+      "intro": "蛇螈是石炭纪煤林沼泽中极为奇特的无肢两栖动物，体长可达 70 厘米，全身多达 200 余节脊椎，四肢与肩带、腰带已完全退化消失，早在真蛇出现 2 亿年前就已独立演化出高度特化的蛇形体态。",
+      "sources": [
+        {
+          "label": "维基百科：蛇螈",
+          "url": "https://zh.wikipedia.org/wiki/%E8%9B%87%E8%9E%88"
+        },
+        {
+          "label": "Wikipedia: Ophiderpeton",
+          "url": "https://en.wikipedia.org/wiki/Ophiderpeton"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨小而紧凑，双眼位置靠前；躯干极度拉长，脊椎数量超过 200 节，腹部覆有细密鳞片状腹膜肋以保护贴地滑行的躯体，无任何四肢残留。",
+        "ecology": "栖息于石炭纪赤道煤炭森林的泥炭沼泽与浅水潭中，既能在水中如鳗鱼般蜿蜒游动，也能钻入湿润腐殖土与枯木缝隙中捕食小型节肢动物。",
+        "discovery": "1866 年由赫胥黎依据爱尔兰基尔肯尼煤矿地层标本命名，后续在北美俄亥俄州与欧洲多地晚石炭世煤系地层中广泛发现。"
+      }
+    },
+    {
+      "id": "xenacanthus-decheni",
+      "nameZh": "异棘鲨",
+      "nameSci": "Xenacanthus decheni",
+      "aliases": [
+        "异刺鲨",
+        "淡水古鲨"
+      ],
+      "era": "石炭纪",
+      "eraDetail": "晚泥盆世—三叠纪（繁盛于石炭纪—二叠纪，约 310–250 Ma）",
+      "sizeText": "体长约 1 米",
+      "size": {
+        "lengthM": 1.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 8
+      },
+      "diet": "肉食",
+      "dietNote": "淡水顶级掠食者，捕食小型古鳕鱼、肺鱼与两栖类幼体。",
+      "distribution": "德国、捷克、英国、北美",
+      "clade": "脊索动物门 · 软骨鱼纲 · 异棘鲨目",
+      "namedBy": "Goldfuss (1847)",
+      "typeSpecies": "decheni",
+      "intro": "异棘鲨是石炭纪与二叠纪淡水河流、湖泊与煤林沼泽中最具代表性的史前淡水鲨鱼，体长约 1 米。它外形迥异于现代海洋鲨鱼，更像一条长着脑后毒刺般的锯齿长棘的淡水鳗鲨。",
+      "sources": [
+        {
+          "label": "维基百科：异棘鲨",
+          "url": "https://zh.wikipedia.org/wiki/%E5%BC%82%E6%A3%98%E9%B2%A8"
+        },
+        {
+          "label": "Wikipedia: Xenacanthus",
+          "url": "https://en.wikipedia.org/wiki/Xenacanthus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "身体细长呈鳗形，单一背鳍沿整个背部连续延伸并与对称尖尾相连；最显著的特征是头骨后方斜向后上方伸出一根带锯齿的粗壮骨质颈棘；牙齿呈独特的三叉叉状，适合咬住滑溜猎物。",
+        "ecology": "作为石炭纪热带雨林淡水河网的顶级掠食者，凭借鳗状长躯在水草与树根间灵活潜行，捕食小型鱼类、小型甲壳类与水生壳椎两栖动物。",
+        "discovery": "1847 年命名于德国与捷克二叠—石炭系淡水页岩，由于软骨在特定湖相地层中矿化保存极佳，已发现多件完整头骨与躯体印痕。"
+      }
+    },
+    {
+      "id": "tullimonstrum-gregarium",
+      "nameZh": "塔利怪物",
+      "nameSci": "Tullimonstrum gregarium",
+      "aliases": [
+        "塔利怪兽",
+        "塔利虫"
+      ],
+      "era": "石炭纪",
+      "eraDetail": "晚石炭世，约 307 Ma（梅宗溪化石群）",
+      "sizeText": "体长约 15–35 厘米",
+      "size": {
+        "lengthM": 0.25,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "利用带细齿的伸缩长吻抓取小型水生猎物。",
+      "distribution": "美国（伊利诺伊州）",
+      "clade": "古生代分类未定动物（软体动物或脊椎动物争议）",
+      "namedBy": "Richardson (1966)",
+      "typeSpecies": "gregarium",
+      "intro": "塔利怪物是古生物学史上最著名的未解之谜之一，专产于美国伊利诺伊州晚石炭世梅宗溪（Mazon Creek）菱铁矿结核中。它体长约 15–35 厘米，身体呈软体鱼雷状，长着一对横杠状“眼柄”和一条末端带钳齿的长吻，其门类归属至今仍在激烈争论中。",
+      "sources": [
+        {
+          "label": "维基百科：塔利怪物",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A1%94%E5%88%A9%E6%80%AA%E7%89%A9"
+        },
+        {
+          "label": "Wikipedia: Tullimonstrum",
+          "url": "https://en.wikipedia.org/wiki/Tullimonstrum"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯体柔软分节，无矿化硬骨，后端具菱形尾鳍与背鳍；头部两侧伸出一根细长横杆，两端各生一枚复眼或相机眼；前端延伸出一条灵活长吻，末端具带两排微小角质齿的爪状口器。",
+        "ecology": "游弋于晚石炭世温暖浑浊的河口半咸水浅湾，利用突出的横柄双眼扩大视野，再以带齿长吻从泥沙或水体中夹取小型蠕虫与甲壳动物。",
+        "discovery": "1955 年由业余化石收藏家弗朗西斯·塔利首次发现，1966 年正式命名并被定为伊利诺伊州州化石；2016 年曾被《自然》论文提出为无颌脊椎动物，但 2020–2023 年多项三维扫描研究又提出反驳，至今仍是进化史上的顶级悬案。"
+      }
+    },
+    {
+      "id": "archaeothyris-florensis",
+      "nameZh": "始祖单弓兽",
+      "nameSci": "Archaeothyris florensis",
+      "aliases": [
+        "古窗龙",
+        "始祖合弓兽"
+      ],
+      "era": "石炭纪",
+      "eraDetail": "晚石炭世，约 306 Ma",
+      "sizeText": "体长约 50 厘米",
+      "size": {
+        "lengthM": 0.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 1.5
+      },
+      "diet": "肉食",
+      "dietNote": "捕食石炭纪森林中的大型昆虫、蜘蛛与小型两栖动物。",
+      "distribution": "加拿大（新斯科舍省）",
+      "clade": "合弓纲 · 盘龙目 · 蛇齿龙科",
+      "namedBy": "Reisz (1972)",
+      "typeSpecies": "florensis",
+      "intro": "始祖单弓兽出土于加拿大新斯科舍省晚石炭世树桩化石中，距今约 3.06 亿年，是目前公认最古老、毫无争议的合弓纲（单弓类）动物。尽管它外表酷似一只半米长的蜥蜴，但它头骨眼眶后方的单一颞颥孔，正式开启了最终通向哺乳动物与人类的伟大演化支。",
+      "sources": [
+        {
+          "label": "维基百科：始祖单弓兽",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A7%8B%E7%A5%96%E5%8D%95%E5%BC%93%E5%85%BD"
+        },
+        {
+          "label": "Wikipedia: Archaeothyris",
+          "url": "https://en.wikipedia.org/wiki/Archaeothyris"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体态修长如蜥蜴，体长约 50 厘米；头骨眼眶后下方仅具一个下颞颥孔（合弓纲标志特征），为更强壮的咬肌提供附着空间；上下颌具大小分化初现的圆锥形尖齿，上颌前部已有略微加大的类犬齿。",
+        "ecology": "活跃于晚石炭世茂密石松与树蕨构成的煤炭雨林地面，比同期早期双孔爬行类更擅长在陆地捕食大型节肢动物与小型四足动物。",
+        "discovery": "1972 年由加拿大古生物学家赖斯依据新斯科舍省弗洛伦斯地区枯树树干化石内的标本命名，成为哺乳动物祖先谱系最早的化石坐标。"
+      }
+    },
+    {
+      "id": "ophiacodon-mirus",
+      "nameZh": "蛇齿龙",
+      "nameSci": "Ophiacodon mirus",
+      "aliases": [
+        "奇异蛇齿龙"
+      ],
+      "era": "二叠纪",
+      "eraDetail": "晚石炭世—早二叠世，约 306–272 Ma",
+      "sizeText": "体长约 1.6–2.5 米（大型种可达 3 米）",
+      "size": {
+        "lengthM": 2.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 50
+      },
+      "diet": "肉食",
+      "dietNote": "以淡水鱼类、两栖类及小型陆生脊椎动物为食。",
+      "distribution": "美国、加拿大、欧洲",
+      "clade": "合弓纲 · 盘龙目 · 蛇齿龙科",
+      "namedBy": "Marsh (1878)",
+      "typeSpecies": "mirus",
+      "intro": "蛇齿龙是早二叠世极具代表性的大型原始合弓纲掠食者，体长约 2 米，以其异常巨大狭长的头骨著称——头骨长度甚至可达体长的近五分之一。它虽名字带“龙”，却属于哺乳动物的远古远亲，而非恐龙或爬行动物。",
+      "sources": [
+        {
+          "label": "维基百科：蛇齿龙",
+          "url": "https://zh.wikipedia.org/wiki/%E8%9B%87%E9%BD%BF%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Ophiacodon",
+          "url": "https://en.wikipedia.org/wiki/Ophiacodon"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨极长且高窄，吻部布满密集锋利的圆锥形尖齿；躯干相对细长，四肢呈半匍匐状向外伸展；骨组织学研究表明其生长速率显著快于同期冷血爬行类。",
+        "ecology": "常活动于早二叠世北美红层泛滥平原的河岸与沼泽边缘，既可在陆地巡猎小型四足动物，也可能涉入浅水捕捉肺鱼与小型两栖类。",
+        "discovery": "1878 年由著名古生物学家马什命名于美国新墨西哥州，此后在得克萨斯州与俄克拉荷马州早二叠世地层中发现了大量完整骨架。"
+      }
+    },
+    {
+      "id": "pareiasaurus-serridens",
+      "nameZh": "巨颊龙",
+      "nameSci": "Pareiasaurus serridens",
+      "aliases": [
+        "阔颊龙",
+        "锯齿巨颊龙"
+      ],
+      "era": "二叠纪",
+      "eraDetail": "晚二叠世，约 259–252 Ma",
+      "sizeText": "体长约 2.5 米，重约 600 千克",
+      "size": {
+        "lengthM": 2.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 600
+      },
+      "diet": "植食",
+      "dietNote": "以叶状锯齿牙啃食二叠纪晚期坚韧的舌羊齿与木贼植物。",
+      "distribution": "南非",
+      "clade": "爬行纲 · 副爬行动物 · 锯齿龙科",
+      "namedBy": "Owen (1876)",
+      "typeSpecies": "serridens",
+      "intro": "巨颊龙是晚二叠世南非卡鲁盆地最著名的重甲植食副爬行动物，体长约 2.5 米、体重约 600 千克。它拥有宽阔布满骨瘤的头颊与厚重皮内成骨装甲，是丽齿兽等晚二叠世顶级掠食者最难啃的硬骨头。",
+      "sources": [
+        {
+          "label": "维基百科：巨颊龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B7%A8%E9%A2%8A%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Pareiasaurus",
+          "url": "https://en.wikipedia.org/wiki/Pareiasaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨宽大厚重，两颊向下向外显著扩张并覆满骨质突起与疣状脊；牙齿呈叶状且边缘带多重锯齿，适合切碎粗糙纤维植物；四肢粗壮如柱，背部嵌有皮内骨板。",
+        "ecology": "成群漫步于晚二叠世冈瓦纳大陆干旱季节性河谷，低头啃食低矮蕨类与裸子植物灌丛，依靠厚重骨甲与庞大体型抵御丽齿兽伏击。",
+        "discovery": "1876 年由理查德·欧文命名于南非卡鲁盆地，属名意为“颊蜥”（源自希腊语 pareia“脸颊”与 sauros“蜥蜴”），是副爬行动物锯齿龙科（Pareiasauridae）的模式属。"
+      }
+    },
+    {
+      "id": "diadectes-sideropelicus",
+      "nameZh": "阔齿龙",
+      "nameSci": "Diadectes sideropelicus",
+      "aliases": [
+        "双磨齿龙"
+      ],
+      "era": "二叠纪",
+      "eraDetail": "早二叠世，约 290–272 Ma",
+      "sizeText": "体长约 1.5–3 米，重约 150–300 千克",
+      "size": {
+        "lengthM": 2.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 220
+      },
+      "diet": "植食",
+      "dietNote": "地球史上最早演化出高纤维咀嚼能力的大型陆生植食四足动物之一。",
+      "distribution": "美国（得克萨斯州等）",
+      "clade": "脊索动物门 · 四足超纲 · 爬行形类 · 阔齿龙科",
+      "namedBy": "Cope (1878)",
+      "typeSpecies": "sideropelicus",
+      "intro": "阔齿龙生活于早二叠世北美，体长可达 3 米，是地球陆地生态系统演化史上的里程碑——它与基龙同属史上第一批能够高效啃食并咀嚼高纤维陆生植物的大型四足动物，开启了现代式“大型植食者—顶级掠食者”陆地食物金字塔。",
+      "sources": [
+        {
+          "label": "维基百科：阔齿龙",
+          "url": "https://zh.wikipedia.org/wiki/%E9%98%94%E9%BD%BF%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Diadectes",
+          "url": "https://en.wikipedia.org/wiki/Diadectes"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体型敦实矮胖，肋骨厚重形成宽大桶状胸腔以容纳庞大的发酵肠道；前部具向前伸出的凿状门齿用于拔取植物，后部具横向宽扁的臼齿状颊齿，可进行精准咬合研磨，并具次生腭结构。",
+        "ecology": "栖息于早二叠世北美泛滥平原与湖岸灌丛，以蕨类、种子蕨和木贼为食，凭借沉重身躯与厚实骨骼抵御异齿龙等盘龙类掠食者。",
+        "discovery": "1878 年由爱德华·德林克·科普依据得克萨斯州早二叠世红层标本命名，其兼具两栖类与早期爬行类特征的骨骼至今仍是四足类演化研究热点。"
+      }
+    },
+    {
+      "id": "seymouria-baylorensis",
+      "nameZh": "蜥螈",
+      "nameSci": "Seymouria baylorensis",
+      "aliases": [
+        "西摩螈"
+      ],
+      "era": "二叠纪",
+      "eraDetail": "早二叠世，约 280–270 Ma",
+      "sizeText": "体长约 60 厘米",
+      "size": {
+        "lengthM": 0.6,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 4
+      },
+      "diet": "肉食",
+      "dietNote": "捕食昆虫、小型两栖类与爬行类幼体。",
+      "distribution": "美国、德国",
+      "clade": "脊索动物门 · 四足超纲 · 爬行形类 · 蜥螈目",
+      "namedBy": "Broili (1904)",
+      "typeSpecies": "baylorensis",
+      "intro": "蜥螈是早二叠世著名的过渡型四足动物，体长约 60 厘米，最初出土于美国得克萨斯州西摩镇。它高度适应干旱陆地生活，骨骼兼具原始两栖类特征与爬行类般的强壮四肢，是古生物学教科书中最经典的“两栖—爬行过渡代表”。",
+      "sources": [
+        {
+          "label": "维基百科：蜥螈",
+          "url": "https://zh.wikipedia.org/wiki/%E8%9C%A5%E8%9E%88"
+        },
+        {
+          "label": "Wikipedia: Seymouria",
+          "url": "https://en.wikipedia.org/wiki/Seymouria"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨坚固厚实，保留了两栖类式的耳缺结构；四肢粗壮有力，趾端可能具角质爪，皮肤干燥少黏液腺以减少陆地水分散失；雄性个体头骨较厚，可能用于繁殖季争斗。",
+        "ecology": "活跃于早二叠世半干旱的季节性河谷，成体主要在陆地捕食大型昆虫与小型脊椎动物，但在繁殖期仍需返回淡水水体产卵，幼体具外鳃并在水中发育。",
+        "discovery": "1904 年由德国古生物学家布罗伊利依据得克萨斯州贝勒县西摩镇的标本正式命名，此后在德国坦巴赫等地的早二叠世陆相地层亦发现了成群保存的完整骨架。"
+      }
+    },
+    {
+      "id": "lycaenops-ornatus",
+      "nameZh": "狼蜥兽",
+      "nameSci": "Lycaenops ornatus",
+      "aliases": [
+        "狼面兽（广义近亲）",
+        "华丽狼蜥兽"
+      ],
+      "era": "二叠纪",
+      "eraDetail": "晚二叠世，约 260–254 Ma",
+      "sizeText": "体长约 1–1.2 米，重约 15–25 千克",
+      "size": {
+        "lengthM": 1.1,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 20
+      },
+      "diet": "肉食",
+      "dietNote": "敏捷奔跑型兽孔类掠食者，捕食小型二齿兽与爬行类。",
+      "distribution": "南非",
+      "clade": "合弓纲 · 兽孔目 · 丽齿兽亚目",
+      "namedBy": "Broom (1925)",
+      "typeSpecies": "ornatus",
+      "intro": "狼蜥兽是晚二叠世南非卡鲁盆地最敏捷优雅的丽齿兽类之一，体长约 1.1 米，体态宛如长着剑齿与长尾的史前胡狼。与重型伏击者狼面兽/伊诺斯特拉塞夫兽不同，狼蜥兽的四肢近乎直立于躯干下方，展现出向哺乳动物奔跑姿态迈进的清晰趋势。",
+      "sources": [
+        {
+          "label": "维基百科：狼蜥兽",
+          "url": "https://zh.wikipedia.org/wiki/%E7%8B%BC%E8%9C%A5%E5%85%BD"
+        },
+        {
+          "label": "Wikipedia: Lycaenops",
+          "url": "https://en.wikipedia.org/wiki/Lycaenops"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨狭长精悍，上颌具一对锋利修长的军刀状犬齿，配合宽大颞颥孔提供强劲撕咬力；四肢细长且后肢已趋于直立步态，使其具备出色的追击速度与耐力。",
+        "ecology": "活跃于晚二叠世南非开阔灌木与河岸平原，以二齿兽、小型副爬行动物为主要猎物，很可能采取快速追逐突袭的狩猎策略。",
+        "discovery": "1925 年由南非古生物学家罗伯特·布鲁姆正式命名，属名意为“狼的脸庞”，是美国自然史博物馆等世界名馆长期展出的晚二叠世明星标本。"
+      }
+    },
+    {
+      "id": "cotylorhynchus-romeri",
+      "nameZh": "杯鼻龙",
+      "nameSci": "Cotylorhynchus romeri",
+      "aliases": [
+        "杯喙龙",
+        "罗氏杯鼻龙"
+      ],
+      "era": "二叠纪",
+      "eraDetail": "早二叠世，约 279–272 Ma",
+      "sizeText": "体长约 3–4.5 米（大型种可达 6 米），重约 1–2 吨",
+      "size": {
+        "lengthM": 4.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 1500
+      },
+      "diet": "植食",
+      "dietNote": "巨型桶状躯干容纳庞大发酵肠道，取食低矮蕨类与裸子植物。",
+      "distribution": "美国（俄克拉荷马州、得克萨斯州）",
+      "clade": "合弓纲 · 盘龙目 · 卡色龙科",
+      "namedBy": "Stovall (1937)",
+      "typeSpecies": "romeri",
+      "intro": "杯鼻龙是早二叠世造型最滑稽奇特的巨型合弓纲动物：它拥有长达 4–6 米、如巨大木桶般浑圆鼓胀的躯干，前端却顶着一颗尺寸小得不成比例的微型脑袋（头骨仅约 15–20 厘米），堪称古生代头身比最悬殊的陆生巨兽。",
+      "sources": [
+        {
+          "label": "维基百科：杯鼻龙",
+          "url": "https://zh.wikipedia.org/wiki/%E6%9D%AF%E9%BC%BB%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Cotylorhynchus",
+          "url": "https://en.wikipedia.org/wiki/Cotylorhynchus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨极小而吻部前突，鼻孔异常宽大，可能具敏锐嗅觉或湿润鼻腔结构；胸廓肋骨极度向外拱起呈桶状，重达一至两吨；四肢短粗宽厚，前掌具宽阔扁爪，适合挖掘植物根茎。",
+        "ecology": "成群栖息于早二叠世北美半干旱泛滥平原，整日缓慢移动啃食大量低营养纤维植物，并依靠庞大的发酵胃肠消化，成年后凭巨大体型令异齿龙望而却步。",
+        "discovery": "1937 年由斯托瓦尔依据美国俄克拉荷马州标本命名，种名致敬古脊椎动物学大师阿尔弗雷德·罗默。"
+      }
+    },
+    {
+      "id": "mesosaurus-tenuidens",
+      "nameZh": "中龙",
+      "nameSci": "Mesosaurus tenuidens",
+      "aliases": [
+        "细齿中龙"
+      ],
+      "era": "二叠纪",
+      "eraDetail": "早二叠世，约 299–275 Ma",
+      "sizeText": "体长约 0.7–1 米",
+      "size": {
+        "lengthM": 0.9,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 3
+      },
+      "diet": "肉食",
+      "dietNote": "利用细密如梳的针状长齿滤食小型甲壳类（如中龙虾）。",
+      "distribution": "巴西、南非、纳米比亚、乌拉圭",
+      "clade": "爬行纲 · 副爬行动物 · 中龙目",
+      "namedBy": "Gervais (1865)",
+      "typeSpecies": "tenuidens",
+      "intro": "中龙是地球历史上已知最早重返水生环境的爬行动物之一，体长约 1 米。更重要的是，它在地球科学史上享有崇高地位——由于其化石只出现在南美洲东部与非洲南部隔海相望的早二叠世页岩中，中龙成为魏格纳论证“大陆漂移学说”最著名的古生物铁证。",
+      "sources": [
+        {
+          "label": "维基百科：中龙",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Mesosaurus",
+          "url": "https://en.wikipedia.org/wiki/Mesosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨与吻部极度细长，上下颌密布向外倾斜的细长针状尖齿，构成精密的滤食齿笼；肋骨显著增厚致密（骨肥厚），起到天然压舱石作用便于潜入水底；尾部侧扁修长，趾间具蹼。",
+        "ecology": "生活于早二叠世盘古大陆南部半咸水内陆海湾（白山内海），在浅水中摆动长尾滑行，用针状长齿滤捕小型甲壳动物，无法横渡广阔深海大洋。",
+        "discovery": "1865 年由法国古生物学家热尔韦命名；20 世纪初魏格纳敏锐注意到巴西与南非两岸完全一致的中龙地层分布，从而将其列为南大西洋两岸曾紧密相连的核心证据。"
+      }
+    },
+    {
+      "id": "odontochelys-semitestacea",
+      "nameZh": "半甲齿龟",
+      "nameSci": "Odontochelys semitestacea",
+      "aliases": [
+        "始祖齿龟"
+      ],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世早卡尼期，约 235–228 Ma（贵州法郎组瓦窑段）",
+      "sizeText": "体长约 40 厘米",
+      "size": {
+        "lengthM": 0.4,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 2
+      },
+      "diet": "肉食",
+      "dietNote": "生活于浅海，以小型无脊椎动物与小鱼为食。",
+      "distribution": "中国（贵州）",
+      "clade": "爬行纲 · 龟鳖目（干群）",
+      "namedBy": "Li, Wu, Rieppel, Wang & Zhao (2008)",
+      "typeSpecies": "semitestacea",
+      "intro": "半甲齿龟出土于中国贵州关岭晚三叠世海相灰岩，距今约 2.3 亿年，是龟类演化史上具有划时代意义的“半成品”过渡化石。它上下颌仍长满细小尖齿，腹部已演化出完整的骨质腹甲，而背部却尚未闭合形成背甲，彻底解开了龟壳起源的百年谜题。",
+      "sources": [
+        {
+          "label": "Nature (2008): An ancestral turtle from the Late Triassic of southwestern China",
+          "url": "https://www.nature.com/articles/nature07533"
+        },
+        {
+          "label": "维基百科：半甲齿龟",
+          "url": "https://zh.wikipedia.org/wiki/%E5%8D%8A%E7%94%B2%E9%BD%BF%E9%BE%9F"
+        },
+        {
+          "label": "Wikipedia: Odontochelys",
+          "url": "https://en.wikipedia.org/wiki/Odontochelys"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体长约 40 厘米，尾巴细长；下腹面已形成完全骨化的腹甲，用于保护水中游动时暴露在下的腹部；背部肋骨仅初步加宽平展，尚未融合成完整背甲；上下颌边缘仍保留完整齿列。",
+        "ecology": "生活于晚三叠世华南浅海陆棚环境，腹甲先于背甲演化成型的解剖特征，有力支持了早期龟类曾经历水生阶段以防御来自水下掠食者攻击的演化假说。",
+        "discovery": "2008 年由中科院古脊椎所李淳团队与加拿大、美国学者在《自然》杂志联合发表，属名意为“长着牙齿的龟”，种名意为“只有一半龟壳”。"
+      }
+    },
+    {
+      "id": "utatsusaurus-hataii",
+      "nameZh": "歌津鱼龙",
+      "nameSci": "Utatsusaurus hataii",
+      "aliases": [
+        "歌津龙"
+      ],
+      "era": "三叠纪",
+      "eraDetail": "早三叠世，约 248 Ma",
+      "sizeText": "体长约 2.5–3 米",
+      "size": {
+        "lengthM": 2.8,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 120
+      },
+      "diet": "肉食",
+      "dietNote": "捕食早三叠世浅海鱼类与头足类。",
+      "distribution": "日本、加拿大",
+      "clade": "爬行纲 · 鱼龙超目 · 鱼龙形类（基干）",
+      "namedBy": "Shikama, Kamei & Murata (1978)",
+      "typeSpecies": "hataii",
+      "intro": "歌津鱼龙生活于二叠纪大灭绝后的早三叠世（约 2.48 亿年前），是已知最古老、最原始的鱼龙形类之一，体长约 3 米。与侏罗纪酷似海豚的进步鱼龙不同，它仍保留着类似陆生蜥蜴的修长躯干与不对称低矮尾鳍，清晰展现了爬行动物初入大洋时的过渡形态。",
+      "sources": [
+        {
+          "label": "维基百科：歌津鱼龙",
+          "url": "https://zh.wikipedia.org/wiki/%E6%AD%8C%E6%B4%A5%E9%B1%BC%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Utatsusaurus",
+          "url": "https://en.wikipedia.org/wiki/Utatsusaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯干细长，缺乏背鳍，尾部细长且末端仅略微下弯形成原始浅尾叶；四肢已演化为桨状鳍肢，但仍保留五指与相对较长的近端肢骨；牙齿细小带纵纹，适合咬住鱼类与菊石。",
+        "ecology": "栖息于早三叠世泛大洋西岸的浅海陆棚，采用类似鳗鱼的全身波浪式摆动游动，在二叠纪大灭绝后空旷的海洋生态位中率先开启了鱼龙类长达 1.5 亿年的海洋统治。",
+        "discovery": "1978 年依据日本宫城县歌津町早三叠世海相页岩标本命名，后续在加拿大不列颠哥伦比亚省亦有发现，是鱼龙起源研究的基石类群。"
+      }
+    },
+    {
+      "id": "longisquama-insignis",
+      "nameZh": "长鳞龙",
+      "nameSci": "Longisquama insignis",
+      "aliases": [
+        "长鳞蜥"
+      ],
+      "era": "三叠纪",
+      "eraDetail": "中—晚三叠世，约 235 Ma",
+      "sizeText": "体长约 15 厘米",
+      "size": {
+        "lengthM": 0.15,
+        "source": "维基百科与同行评议古生物文献"
+      },
+      "diet": "肉食",
+      "dietNote": "树栖捕食昆虫等小型节肢动物。",
+      "distribution": "吉尔吉斯斯坦",
+      "clade": "爬行纲 · 双孔亚纲（原蜥形类/主龙形类争议）",
+      "namedBy": "Sharov (1970)",
+      "typeSpecies": "insignis",
+      "intro": "长鳞龙是中亚吉尔吉斯斯坦三叠纪湖相地层中出土的传奇小型爬行动物，体长仅约 15 厘米，背部却沿脊柱耸立着一排长度超过身长的奇特曲棍球杆状皮肤附属物。这些结构究竟是滑翔翼、炫耀鳞片还是类似羽毛的原始同源构造，引发了古生物学界持续数十年的热议。",
+      "sources": [
+        {
+          "label": "维基百科：长鳞龙",
+          "url": "https://zh.wikipedia.org/wiki/%E9%95%BF%E9%B3%9E%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Longisquama",
+          "url": "https://en.wikipedia.org/wiki/Longisquama"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体形纤细似小型树栖蜥蜴，最惊人之处在于背部生有 6–8 对（或单排）长达 10–12 厘米的扁平羽状延长鳞片，基部呈管状并具横褶结构，展开时可形成宽大的升力面或视觉展示屏。",
+        "ecology": "栖息于三叠纪中亚内陆湖泊周边的针叶与银杏林冠层，可能在树干间敏捷攀爬捕食昆虫，并利用背部延长鳞片进行求偶展示或短距离林间滑翔。",
+        "discovery": "1970 年由苏联古生物学家沙罗夫命名于吉尔吉斯斯坦马迪根组地层，唯一正模标本现藏于莫斯科古生物研究所。"
+      }
+    },
+    {
+      "id": "pisanosaurus-mertii",
+      "nameZh": "皮萨诺龙",
+      "nameSci": "Pisanosaurus mertii",
+      "aliases": [
+        "皮萨诺恐龙"
+      ],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世，约 229 Ma",
+      "sizeText": "体长约 1 米，重约 2–9 千克",
+      "size": {
+        "lengthM": 1.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 5
+      },
+      "diet": "植食",
+      "dietNote": "具紧密排列的颊齿与可能存在的肉质颊部，以低矮蕨类为食。",
+      "distribution": "阿根廷",
+      "clade": "恐龙总目 · 鸟臀目（或西里龙科，存在分类争议）",
+      "namedBy": "Casamiquela (1967)",
+      "typeSpecies": "mertii",
+      "intro": "皮萨诺龙出土于阿根廷伊斯基瓜拉斯托组地层，距今约 2.29 亿年，长期被视为地球上最古老的鸟臀目恐龙（体长约 1 米）。尽管近年来部分学者认为它可能是亲缘关系极近的西里龙科非恐龙恐龙形类，但它在破解鸟臀目恐龙神秘起源的拼图中依然无可替代。",
+      "sources": [
+        {
+          "label": "维基百科：皮萨诺龙",
+          "url": "https://zh.wikipedia.org/wiki/%E7%9A%AE%E8%90%A8%E8%AF%BA%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Pisanosaurus",
+          "url": "https://en.wikipedia.org/wiki/Pisanosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体型轻巧，双足行走，后肢细长适于奔跑；下颌齿列紧密排列，齿冠呈叶状且具明显磨损面，表明已具备初步的植物切磨能力，远领先于同期多数杂食恐龙。",
+        "ecology": "生活于晚三叠世南美伊斯基瓜拉斯托盆地的半干旱河谷灌丛，凭借敏捷双足躲避埃雷拉龙与劳氏鳄类掠食者，专精于低矮植物生态位。",
+        "discovery": "1967 年由阿根廷古生物学家卡萨米克拉命名，属名致敬阿根廷古生物学家胡安·皮萨诺；2017 年后的多项系统发育分析重新检视了其与西里龙科的演化过渡关系。"
+      }
+    },
+    {
+      "id": "efraasia-minor",
+      "nameZh": "埃弗拉士龙",
+      "nameSci": "Efraasia minor",
+      "aliases": [
+        "弗拉斯龙"
+      ],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世，约 215–210 Ma",
+      "sizeText": "体长约 6–6.5 米，重约 400–600 千克",
+      "size": {
+        "lengthM": 6.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 500
+      },
+      "diet": "植食",
+      "dietNote": "以针叶树枝叶与蕨类为食，幼体可能偏杂食。",
+      "distribution": "德国",
+      "clade": "恐龙总目 · 蜥臀目 · 蜥脚形亚目",
+      "namedBy": "Huene (1908) / Galton (1973)",
+      "typeSpecies": "minor",
+      "intro": "埃弗拉士龙是晚三叠世欧洲的经典早期蜥脚形类恐龙，生活在板龙之前约数百万年，成体体长可达 6 米。它在演化形态上恰好介于早期小型双足蜥脚形类（如槽齿龙）与大型板龙之间，完整记录了蜥脚形类体型逐步巨型化的中间阶梯。",
+      "sources": [
+        {
+          "label": "维基百科：埃弗拉士龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%9F%83%E5%BC%97%E6%8B%89%E5%A3%AB%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Efraasia",
+          "url": "https://en.wikipedia.org/wiki/Efraasia"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "颈部较长，头骨小巧呈三角形，牙齿呈带粗锯齿的叶状；前肢具可抓握的弯曲大拇指爪，平时多以双足行走，低头觅食或静止时亦可四足着地支撑。",
+        "ecology": "成群活动于晚三叠世德国南部的河漫滩针叶林，依靠较长的颈部和双足直立能力采食中高处枝叶，避开地面竞争。",
+        "discovery": "化石最早于 1902 年出土于德国斯图加特附近的诺利阶砂岩，曾长期被归入不同属种，1973 年由加尔顿确立为独立属，属名致敬德国古生物学家埃伯哈德·弗拉斯（Eberhard Fraas）。"
+      }
+    },
+    {
+      "id": "thecodontosaurus-antiquus",
+      "nameZh": "槽齿龙",
+      "nameSci": "Thecodontosaurus antiquus",
+      "aliases": [
+        "布里斯托恐龙"
+      ],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世，约 205 Ma",
+      "sizeText": "体长约 1.2–2 米，重约 11 千克",
+      "size": {
+        "lengthM": 1.8,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 11
+      },
+      "diet": "植食",
+      "dietNote": "主要植食，可能兼食少量昆虫或小型动物。",
+      "distribution": "英国（英格兰）",
+      "clade": "恐龙总目 · 蜥臀目 · 蜥脚形亚目",
+      "namedBy": "Riley & Stutchbury (1836)",
+      "typeSpecies": "antiquus",
+      "intro": "槽齿龙是人类科学史上第四个被命名的恐龙（仅晚于斑龙、禽龙和林龙），也是最早被发现的三叠纪恐龙。它体长不到 2 米，生活于晚三叠世英国布里斯托地区的古老石灰岩海岛上，因岛屿资源受限而保持着小巧轻盈的原始双足体型。",
+      "sources": [
+        {
+          "label": "维基百科：槽齿龙",
+          "url": "https://zh.wikipedia.org/wiki/%E6%A7%BD%E9%BD%BF%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Thecodontosaurus",
+          "url": "https://en.wikipedia.org/wiki/Thecodontosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨轻巧，颈部细长，牙齿着生于独立齿槽中（“槽齿”之名由此而来），齿冠呈叶状带锯齿；前肢细长具抓握指爪，后肢修长轻盈，是典型的双足敏捷奔跑者。",
+        "ecology": "栖息于晚三叠世末期英国西南部由浅海环绕的喀斯特海岛群落，啃食岛上低矮苏铁、蕨类与针叶灌木，死后骨骼常被暴雨冲入石灰岩溶洞裂隙中得以保存。",
+        "discovery": "1834 年发现于英国布里斯托采石场，1836 年正式命名，比理查德·欧文提出“Dinosauria（恐龙）”一词还要早 6 年；正模标本不幸在二战布里斯托大轰炸中被毁，所幸后续新采获了数百件精美新标本。"
+      }
+    },
+    {
+      "id": "eudimorphodon-ranzii",
+      "nameZh": "真双型齿翼龙",
+      "nameSci": "Eudimorphodon ranzii",
+      "aliases": [
+        "真双齿翼龙"
+      ],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世，约 210 Ma",
+      "sizeText": "翼展约 1 米，重约 0.5–1 千克",
+      "size": {
+        "lengthM": 1.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 0.8
+      },
+      "diet": "鱼食 / 肉食",
+      "dietNote": "胃内容物中发现硬鳞鱼鳞片，亦可能捕食大型昆虫。",
+      "distribution": "意大利",
+      "clade": "爬行纲 · 翼龙目 · 非翼手龙类（基干翼龙）",
+      "namedBy": "Zambelli (1973)",
+      "typeSpecies": "ranzii",
+      "intro": "真双型齿翼龙是已知最古老且保存最完整的早期翼龙之一，出土于意大利北部贝加莫晚三叠世海相灰岩，距今约 2.1 亿年。翼展约 1 米的它证明早在三叠纪晚期，翼龙就已完全掌握了主动振翅飞行能力，成为脊椎动物史上最早征服天空的先行者。",
+      "sources": [
+        {
+          "label": "维基百科：真双型齿翼龙",
+          "url": "https://zh.wikipedia.org/wiki/%E7%9C%9F%E5%8F%8C%E5%9E%8B%E9%BD%BF%E7%BF%BC%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Eudimorphodon",
+          "url": "https://en.wikipedia.org/wiki/Eudimorphodon"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "上下颌具高度分化的异型齿（多达 110 颗牙齿），前部为细长尖牙用于抓捕滑溜鱼类，后部则长有独特的多尖冠（三尖至五尖）牙齿用于咬碎鱼鳞与甲壳；长尾末端具菱形皮膜尾舵以稳定飞行。",
+        "ecology": "翱翔于晚三叠世特提斯洋北缘的浅海潟湖上空，俯冲掠水捕食真骨鱼祖先类的硬鳞鱼（如拟鳞齿鱼），休息时可能栖息于海岸岩崖或树枝上。",
+        "discovery": "1973 年由意大利古生物学家赞贝利依据伦巴第大区贝加莫市附近出土的精美骨架命名，种名致敬意大利动物学家西尔维奥·兰齐教授（Silvio Ranzi）。"
+      }
+    },
+    {
+      "id": "proganochelys-quenstedti",
+      "nameZh": "原颚龟",
+      "nameSci": "Proganochelys quenstedti",
+      "aliases": [
+        "原龟",
+        "原颌龟"
+      ],
+      "era": "三叠纪",
+      "eraDetail": "晚三叠世，约 210 Ma",
+      "sizeText": "壳长约 60–70 厘米，总长约 1 米",
+      "size": {
+        "lengthM": 1.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 35
+      },
+      "diet": "植食",
+      "dietNote": "颌缘已无齿而具角质喙，推测以水陆植物与小型无脊椎动物为食。",
+      "distribution": "德国、泰国、格陵兰",
+      "clade": "爬行纲 · 龟鳖目（干群）",
+      "namedBy": "Baur (1887)",
+      "typeSpecies": "quenstedti",
+      "intro": "原颚龟生活于晚三叠世（约 2.1 亿年前），是地球上已知最早演化出完整坚硬背甲与腹甲的原始陆生/半水生龟类，总长约 1 米。虽然它的躯干已装入全封闭龟壳，但头部与颈部尚无法缩回壳内，只能靠颈部密布的尖刺和带刺尾锤来抵御掠食者。",
+      "sources": [
+        {
+          "label": "维基百科：原颚龟",
+          "url": "https://zh.wikipedia.org/wiki/%E5%8E%9F%E9%A2%9A%E9%BE%9F"
+        },
+        {
+          "label": "Wikipedia: Proganochelys",
+          "url": "https://en.wikipedia.org/wiki/Proganochelys"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "背甲宽大低拱，由融合的肋骨与骨板构成，边缘呈锯齿状；颌缘已退化无齿并演化出角质喙，但上腭仍残留细小腭齿；颈部与四肢无法缩入壳内，颈侧具成排骨质尖刺，长尾末端具棘状尾锤。",
+        "ecology": "栖息于晚三叠世欧洲与东南亚的河漫滩湖沼与林地，行动缓慢沉稳，依靠全封闭骨甲与带刺尾锤抵御波斯特鳄、劳氏鳄及早期肉食恐龙。",
+        "discovery": "1887 年由格奥尔格·鲍尔依据德国符腾堡州砂岩中的内模标本命名，此后在德国特罗辛根与板龙同层出土了多具保存完好的骨架。"
+      }
+    },
+    {
+      "id": "supersaurus-vivianae",
+      "nameZh": "超龙",
+      "nameSci": "Supersaurus vivianae",
+      "aliases": [
+        "超级龙",
+        "维氏超龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 153–145 Ma（莫里森组）",
+      "sizeText": "体长约 33–39 米，重约 35–40 吨",
+      "size": {
+        "lengthM": 35.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 38000
+      },
+      "diet": "植食",
+      "dietNote": "长颈横向扫掠采食低中层蕨类与针叶枝叶。",
+      "distribution": "美国（科罗拉多州、怀俄明州）",
+      "clade": "恐龙总目 · 蜥臀目 · 蜥脚下目 · 梁龙科",
+      "namedBy": "Jensen (1985)",
+      "typeSpecies": "vivianae",
+      "intro": "超龙是晚侏罗世北美莫里森组体型最修长的梁龙科巨龙，体长估计可达 33–39 米，被公认为有史以来最长的恐龙之一。它的肩胛骨单块即高达 2.4–2.7 米，颈部长度超过 15 米，宛如一座横跨侏罗纪河谷的宏伟悬索桥。",
+      "sources": [
+        {
+          "label": "维基百科：超龙",
+          "url": "https://zh.wikipedia.org/wiki/%E8%B6%85%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Supersaurus",
+          "url": "https://en.wikipedia.org/wiki/Supersaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "属典型的鞭尾梁龙类，颈椎极度拉长且内部充满气腔以减轻重量（单节颈椎长逾 1.3 米），尾部末端细长如鞭；相较于同期的腕龙，超龙体型更加修长低平，重心偏后。",
+        "ecology": "成群沿晚侏罗世北美莫里森组洪泛平原的河网迁徙，利用超长颈部在不频繁挪动庞大身躯的情况下大范围横扫采食针叶树与蕨类植物。",
+        "discovery": "1972 年由詹姆斯·詹森在科罗拉多州干梅萨采石场发掘，1985 年正式命名；2021 年后的最新标本重新评估进一步支持其体长可达约 39 米，稳居最长恐龙前列。"
+      }
+    },
+    {
+      "id": "brontosaurus-excelsus",
+      "nameZh": "雷龙",
+      "nameSci": "Brontosaurus excelsus",
+      "aliases": [
+        "雷霆龙",
+        "高贵雷龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 156–146 Ma（莫里森组）",
+      "sizeText": "体长约 21–23 米，重约 15–20 吨",
+      "size": {
+        "lengthM": 22.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 17000
+      },
+      "diet": "植食",
+      "dietNote": "以针叶树、银杏与苏铁枝叶为食。",
+      "distribution": "美国（怀俄明州、犹他州）",
+      "clade": "恐龙总目 · 蜥臀目 · 蜥脚下目 · 梁龙科",
+      "namedBy": "Marsh (1879)",
+      "typeSpecies": "excelsus",
+      "intro": "雷龙是流行文化中最家喻户晓的蜥脚类恐龙之一，体长约 22 米、体重约 15–20 吨。1903 年起它曾被学界并入迷惑龙属长达一个多世纪，但 2015 年一项涵盖 81 件梁龙科标本的大规模系统发育研究正式恢复了“雷龙属”的独立有效地位，令这一经典名字重返科学殿堂。",
+      "sources": [
+        {
+          "label": "PeerJ (2015): A specimen-level phylogenetic analysis of Diplodocidae",
+          "url": "https://peerj.com/articles/857/"
+        },
+        {
+          "label": "维基百科：雷龙",
+          "url": "https://zh.wikipedia.org/wiki/%E9%9B%B7%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Brontosaurus",
+          "url": "https://en.wikipedia.org/wiki/Brontosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "颈部比梁龙更粗壮厚实，颈椎肋骨呈粗大倒三角形，颈部腹侧可能用于同类间的撞击争斗；躯干浑圆，四肢如柱，前掌内侧各具一枚粗壮拇指爪，长尾细长具防御威慑功能。",
+        "ecology": "栖息于晚侏罗世北美莫里森组半干旱稀树针叶林与河谷湿地，与梁龙、腕龙共享生态位，但凭借更强壮的颈部占据略不同的取食高度。",
+        "discovery": "1879 年由马什在“化石战争”期间命名，属名意为“雷霆蜥蜴”；2015 年乔普、马特乌斯与本森发表的 300 页梁龙科修订专著证实其与迷惑龙存在稳定解剖差异，重新确立雷龙为有效属。"
+      }
+    },
+    {
+      "id": "haplocanthosaurus-priscus",
+      "nameZh": "简棘龙",
+      "nameSci": "Haplocanthosaurus priscus",
+      "aliases": [
+        "单棘龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 155–152 Ma（莫里森组）",
+      "sizeText": "体长约 14–15 米，重约 12–13 吨",
+      "size": {
+        "lengthM": 14.8,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 12800
+      },
+      "diet": "植食",
+      "dietNote": "以中低层蕨类、木贼与苏铁为食。",
+      "distribution": "美国（科罗拉多州、怀俄明州）",
+      "clade": "恐龙总目 · 蜥臀目 · 蜥脚下目 · 梁龙超科",
+      "namedBy": "Hatcher (1903)",
+      "typeSpecies": "priscus",
+      "intro": "简棘龙是晚侏罗世莫里森组下部地层中相对原始且罕见的中型蜥脚类恐龙，体长约 15 米。与梁龙、迷惑龙标志性的分叉神经棘不同，简棘龙的背椎神经棘呈单一不分叉形态，为研究梁龙超科早期演化提供了珍贵坐标。",
+      "sources": [
+        {
+          "label": "维基百科：简棘龙",
+          "url": "https://zh.wikipedia.org/wiki/%E7%AE%80%E6%A3%98%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Haplocanthosaurus",
+          "url": "https://en.wikipedia.org/wiki/Haplocanthosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体型较莫里森组其他巨型蜥脚类更为紧凑，背部最高点位于臀部，背椎神经棘单一高耸不分叉（“简棘”由此得名），颈部中等长度，至今尚未发现确凿的完整头骨。",
+        "ecology": "生活于莫里森组早期较为湿润的河岸林地，在异特龙与蛮龙出没的森林边缘以中低层植物为食。",
+        "discovery": "1903 年由哈彻依据科罗拉多州卡农城附近标本命名，其模式标本（CM 572）现藏于卡内基自然史博物馆（克利夫兰自然史博物馆展陈的著名骨架实为同属另一种——德氏简棘龙 H. delfsi 的模式标本）。"
+      }
+    },
+    {
+      "id": "coelurus-fragilis",
+      "nameZh": "虚骨龙",
+      "nameSci": "Coelurus fragilis",
+      "aliases": [
+        "空骨龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 155–150 Ma（莫里森组）",
+      "sizeText": "体长约 2.4 米，重约 13–20 千克",
+      "size": {
+        "lengthM": 2.4,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 15
+      },
+      "diet": "肉食",
+      "dietNote": "捕食小型蜥蜴、早期哺乳动物与大型昆虫。",
+      "distribution": "美国（怀俄明州）",
+      "clade": "恐龙总目 · 蜥臀目 · 兽脚亚目 · 虚骨龙类",
+      "namedBy": "Marsh (1879)",
+      "typeSpecies": "fragilis",
+      "intro": "虚骨龙是晚侏罗世北美莫里森组的小型轻盈肉食恐龙，体长约 2.4 米、体重仅约 15 千克。它不仅是整个庞大“虚骨龙类”（涵盖暴龙、伶盗龙与现代鸟类）的命名模式属，其极其轻薄中空的脊椎更展现了兽脚类轻量化演化的精妙。",
+      "sources": [
+        {
+          "label": "维基百科：虚骨龙",
+          "url": "https://zh.wikipedia.org/wiki/%E8%99%9A%E9%AA%A8%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Coelurus",
+          "url": "https://en.wikipedia.org/wiki/Coelurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "颈椎与背椎内部高度中空，骨壁极薄（“虚骨”即中空骨骼之意）；后肢修长轻盈，胫骨长于股骨，前肢细长且手掌具三指锐爪，整体身形如猎豹般修长敏捷。",
+        "ecology": "穿梭于晚侏罗世莫里森组的蕨类灌丛与林下地面，避开异特龙与角鼻龙等大型掠食者，专门追捕小型蜥蜴、喙头蜥与原始哺乳动物。",
+        "discovery": "1879 年由马什命名于怀俄明州科莫崖，因骨骼细碎曾长期与嗜鸟龙混淆，直至 2005 年才通过详尽复查厘清了两者的解剖差异。"
+      }
+    },
+    {
+      "id": "proceratosaurus-bradleyi",
+      "nameZh": "始暴龙",
+      "nameSci": "Proceratosaurus bradleyi",
+      "aliases": [
+        "原角鼻龙",
+        "布氏原角鼻龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 166 Ma",
+      "sizeText": "体长约 3 米，重约 28–40 千克",
+      "size": {
+        "lengthM": 3.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 35
+      },
+      "diet": "肉食",
+      "dietNote": "捕食小型爬行类、早期哺乳动物及小型恐龙。",
+      "distribution": "英国（英格兰）",
+      "clade": "恐龙总目 · 蜥臀目 · 兽脚亚目 · 暴龙超科",
+      "namedBy": "Woodward (1910) / Huene (1926)",
+      "typeSpecies": "bradleyi",
+      "intro": "始暴龙（又称原角鼻龙）出土于英格兰中侏罗世地层，距今约 1.66 亿年，体长仅约 3 米。尽管它最初因鼻端的小型骨冠被误认为是角鼻龙的祖先，但 2010 年的 CT 扫描与系统发育研究证实它是目前已知最古老的暴龙超科成员之一，揭示了霸王龙家族起源于娇小灵巧的中侏罗世猎手。",
+      "sources": [
+        {
+          "label": "维基百科：原角鼻龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%8E%9F%E8%A7%92%E9%BC%BB%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Proceratosaurus",
+          "url": "https://en.wikipedia.org/wiki/Proceratosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨狭长轻巧，吻部上方有一道中空的骨质鼻冠（可能具求偶展示功能），前颌齿呈典型暴龙超科的 D 形截面；体型娇小敏捷，推测体表已具原始丝状羽毛。",
+        "ecology": "生活于中侏罗世欧洲群岛温暖的滨海森林与浅海潟湖周边，作为中小型快速掠食者捕猎蜥蜴、小型鸟脚类与哺乳形类动物。",
+        "discovery": "1910 年由伍德沃德最初归入斑龙属，1926 年冯·休尼另立新属；2010 年劳胡特与米尔纳对伦敦自然史博物馆馆藏正模头骨进行高精度重新研究，确立了其在暴龙超科基部的关键地位。"
+      }
+    },
+    {
+      "id": "miragaia-longicollum",
+      "nameZh": "米拉加亚龙",
+      "nameSci": "Miragaia longicollum",
+      "aliases": [
+        "长颈米拉加亚龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 150 Ma",
+      "sizeText": "体长约 5.5–6.5 米，重约 1.5–2 吨",
+      "size": {
+        "lengthM": 6.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 1800
+      },
+      "diet": "植食",
+      "dietNote": "凭借剑龙类中最长的颈部采食中高处枝叶。",
+      "distribution": "葡萄牙",
+      "clade": "恐龙总目 · 鸟臀目 · 剑龙亚目 · 剑龙科",
+      "namedBy": "Mateus, Maidment & Christiansen (2009)",
+      "typeSpecies": "longicollum",
+      "intro": "米拉加亚龙出土于葡萄牙晚侏罗世地层，是剑龙家族中颈部最修长的奇特成员——它拥有多达 17 节颈椎，颈长甚至超过了许多中小型蜥脚类恐龙，打破了“剑龙都是短颈低头吃草”的刻板印象。",
+      "sources": [
+        {
+          "label": "维基百科：米拉加亚龙",
+          "url": "https://zh.wikipedia.org/wiki/%E7%B1%B3%E6%8B%89%E5%8A%A0%E4%BA%9A%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Miragaia",
+          "url": "https://en.wikipedia.org/wiki/Miragaia"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "颈椎数量高达 17 节（一般剑龙仅 12–13 节），颈部两侧排列成对三角形骨板，肩部与尾部具锐利骨刺；吻部前缘无齿具角质喙，后部具小型叶状颊齿。",
+        "ecology": "生活于晚侏罗世伊比利亚半岛温暖湿润的河谷林地，较长的颈部使其既可啃食地面蕨类，也能抬头采食其他剑龙难以够到的苏铁与针叶树冠下层。",
+        "discovery": "2009 年由葡萄牙古生物学家奥克塔维奥·马特乌斯等人正式命名，属名源自化石发现地葡萄牙米拉加亚村，种名意为“长颈”。"
+      }
+    },
+    {
+      "id": "anurognathus-ammoni",
+      "nameZh": "蛙嘴龙",
+      "nameSci": "Anurognathus ammoni",
+      "aliases": [
+        "蛙颌翼龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 150 Ma（索伦霍芬灰岩）",
+      "sizeText": "翼展约 50 厘米，体长约 9 厘米，重约 40 克",
+      "size": {
+        "lengthM": 0.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 0.04
+      },
+      "diet": "肉食",
+      "dietNote": "空中敏捷捕虫者，类似现代夜鹰或燕子。",
+      "distribution": "德国",
+      "clade": "爬行纲 · 翼龙目 · 蛙嘴龙科",
+      "namedBy": "Döderlein (1923)",
+      "typeSpecies": "ammoni",
+      "intro": "蛙嘴龙是晚侏罗世德国索伦霍芬潟湖上空最可爱的小型翼龙之一，翼展仅约 50 厘米、体重仅数十克。它拥有短圆宽阔如青蛙般的头颅、极大双眼和极短的尾巴，专精于在暮色林间高速转弯捕食飞虫。",
+      "sources": [
+        {
+          "label": "维基百科：蛙嘴龙",
+          "url": "https://zh.wikipedia.org/wiki/%E8%9B%99%E5%98%B4%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Anurognathus",
+          "url": "https://en.wikipedia.org/wiki/Anurognathus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨极短宽轻巧，眼眶巨大以适应弱光视觉，嘴内生有稀疏针状小齿；尾巴极度缩短以提高空中盘旋机动性；化石紫外线荧光摄影清晰显示其体表覆盖浓密毛发状纤维（毛状体）。",
+        "ecology": "类似现代夜鹰或蝙蝠，在晚侏罗世索伦霍芬珊瑚岛与针叶林上空黄昏出没，利用宽阔短吻与高机动双翼精准拦截蜻蜓等飞行昆虫。",
+        "discovery": "1923 年由德德莱因依据巴伐利亚索伦霍芬精细石印灰岩标本命名，属名意为“无尾的颌”，是中生代特化食虫翼龙的经典代表。"
+      }
+    },
+    {
+      "id": "stenopterygius-quadriscissus",
+      "nameZh": "狭翼鱼龙",
+      "nameSci": "Stenopterygius quadriscissus",
+      "aliases": [
+        "狭鳍鱼龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "早侏罗世，约 183–179 Ma（霍尔茨马登页岩）",
+      "sizeText": "体长约 2–3.5 米，重约 200–350 千克",
+      "size": {
+        "lengthM": 3.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 280
+      },
+      "diet": "肉食",
+      "dietNote": "以箭石、菊石与小型鱼类为食。",
+      "distribution": "德国、英国、法国、瑞士",
+      "clade": "爬行纲 · 鱼龙超目 · 鱼龙目",
+      "namedBy": "Quenstedt (1856) / Jaekel (1904)",
+      "typeSpecies": "quadriscissus",
+      "intro": "狭翼鱼龙是早侏罗世欧洲海洋中化石保存最精美、研究最透彻的鱼龙属，仅德国霍尔茨马登黑色页岩就出土了数以百计的完整骨架。多件母体化石腹中乃至产道处保存了清晰幼崽骨骼，为海生爬行动物“胎生且尾先产出”提供了举世闻名的直接证据。",
+      "sources": [
+        {
+          "label": "维基百科：狭翼鱼龙",
+          "url": "https://zh.wikipedia.org/wiki/%E7%8B%AD%E7%BF%BC%E9%B1%BC%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Stenopterygius",
+          "url": "https://en.wikipedia.org/wiki/Stenopterygius"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "外形高度趋同于现代海豚，具高耸软组织背鳍与强力新月形尾鳍（均由碳化皮肤印痕证实）；吻部细长，前鳍较鱼龙属更窄长；成年后牙齿常部分退化或变小。",
+        "ecology": "成群游弋于早侏罗世中欧浅海，能快速深潜捕食箭石与鱼群；母体直接在海中分娩幼崽，且幼崽尾部先出以避免窒息，出生后即可独立浮出水面呼吸。",
+        "discovery": "最早于 1856 年描述，1904 年由耶克尔确立独立属；2018 年《自然》论文还在其一件霍尔茨马登标本中检测到皮下脂肪层（鲸脂状保温层）与深色背部反荫蔽色素痕迹。"
+      }
+    },
+    {
+      "id": "cryptoclidus-eurymerus",
+      "nameZh": "隐锁龙",
+      "nameSci": "Cryptoclidus eurymerus",
+      "aliases": [
+        "浅隐龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "中侏罗世，约 166–160 Ma（牛津黏土）",
+      "sizeText": "体长约 4 米，重约 400–600 千克",
+      "size": {
+        "lengthM": 4.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 500
+      },
+      "diet": "肉食",
+      "dietNote": "以鱼类、鱿鱼与底栖甲壳类为食。",
+      "distribution": "英国、法国、俄罗斯",
+      "clade": "爬行纲 · 鳍龙超目 · 蛇颈龙目 · 隐锁龙科",
+      "namedBy": "Phillips (1871) / Seeley (1892)",
+      "typeSpecies": "eurymerus",
+      "intro": "隐锁龙是中侏罗世欧洲浅海最常见的中型长颈蛇颈龙之一，体长约 4 米。它拥有四片宽大如翼的强健鳍肢与约 2 米长的灵活长颈，上百颗纤细交错的针状牙齿构成精密滤捕网，堪称侏罗纪浅海的优雅捕鱼专家。",
+      "sources": [
+        {
+          "label": "维基百科：隐锁龙",
+          "url": "https://zh.wikipedia.org/wiki/%E9%9A%90%E9%94%81%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Cryptoclidus",
+          "url": "https://en.wikipedia.org/wiki/Cryptoclidus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "颈部约占体长一半，头骨小巧扁平，上下颌密布约 100 颗细长针状尖齿，闭合时相互交错锁紧猎物；锁骨几乎隐藏于肩胛骨下方（“隐锁”之名由此而来）；四片鳍肢修长有力，适于水下“四翼飞翔”。",
+        "ecology": "活跃于中侏罗世英国牛津海盆的浅海与近岸水域，既能潜入中层水域追捕小型鱼群与头足类，也可能将长颈贴近泥沙海底筛选小型甲壳动物，胃中常含胃石以辅助浮力或消化。",
+        "discovery": "1871 年首次描述于英格兰彼得伯勒牛津黏土层，1892 年由西利正式建立隐锁龙属，因保存了从幼年到成年的完整生长序列而成为蛇颈龙运动力学研究的核心模型。"
+      }
+    },
+    {
+      "id": "pliosaurus-funkei",
+      "nameZh": "上龙",
+      "nameSci": "Pliosaurus funkei",
+      "aliases": [
+        "冯氏上龙",
+        "捕食者X"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 152–145 Ma",
+      "sizeText": "体长约 10–12 米，重约 12–20 吨",
+      "size": {
+        "lengthM": 11.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 15000
+      },
+      "diet": "肉食",
+      "dietNote": "晚侏罗世海洋顶级掠食者，捕食其他蛇颈龙、鱼龙与大型鱼类。",
+      "distribution": "挪威（斯瓦尔巴群岛）、英国、俄罗斯",
+      "clade": "爬行纲 · 鳍龙超目 · 蛇颈龙目 · 上龙科",
+      "namedBy": "Knutsen, Druckenmiller & Hurum (2012)",
+      "typeSpecies": "brachydeirus",
+      "intro": "上龙属（尤以北极斯瓦尔巴群岛出土的冯氏上龙，即媒体曾称“捕食者 X”为代表）是晚侏罗世海洋最恐怖的巨型短颈上龙之一，体长约 10–12 米，仅头骨即长约 2 米，咬合力稳居地球海生爬行动物史最前列。",
+      "sources": [
+        {
+          "label": "维基百科：上龙",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Pliosaurus",
+          "url": "https://en.wikipedia.org/wiki/Pliosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨厚重巨大，下颌肌附着面宽阔，牙齿粗大呈独特三棱截面以撕裂大型猎物皮肉与骨骼；颈部短粗强健，四片巨型鳍肢长达 3 米，可提供惊人的瞬时冲刺爆发力。",
+        "ecology": "巡游于晚侏罗世高纬度冷凉海域，处于海洋食物链绝对顶端，能够伏击并撕碎大型鱼龙、长颈蛇颈龙与巨型头足类。",
+        "discovery": "上龙属最早由欧文于 1841 年确立；2006–2008 年挪威考察队在北极斯瓦尔巴群岛发掘出两具巨型标本，2012 年正式命名为冯氏上龙（P. funkei），并修正了早期媒体夸大的 15 米体长传言。"
+      }
+    },
+    {
+      "id": "metriorhynchus-superciliosus",
+      "nameZh": "地蜥鳄",
+      "nameSci": "Metriorhynchus superciliosus",
+      "aliases": [
+        "中喙鳄"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "中—晚侏罗世，约 166–154 Ma",
+      "sizeText": "体长约 3 米，重约 150–250 千克",
+      "size": {
+        "lengthM": 3.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 200
+      },
+      "diet": "肉食",
+      "dietNote": "完全远洋化海鳄，捕食箭石、菊石与鱼类。",
+      "distribution": "英国、法国、德国",
+      "clade": "爬行纲 · 主龙类 · 伪鳄类 · 海鳄亚目 · 地蜥鳄科",
+      "namedBy": "Blainville in Eudes-Deslongchamps (1852) / Meyer (1830)",
+      "typeSpecies": "brevirostris",
+      "intro": "地蜥鳄是中—晚侏罗世最成功的全海生鳄形类之一，体长约 3 米。与现代半水生鳄鱼完全不同，它褪去了厚重的背部骨甲以减轻体重，四肢演变为鳍状桨，尾端长出类似鱼龙的下歪尾鳍，还演化出了排盐腺，一生几乎无需登岸。",
+      "sources": [
+        {
+          "label": "维基百科：地蜥鳄",
+          "url": "https://zh.wikipedia.org/wiki/%E5%9C%B0%E8%9C%A5%E9%B3%84"
+        },
+        {
+          "label": "Wikipedia: Metriorhynchus",
+          "url": "https://en.wikipedia.org/wiki/Metriorhynchus"
+        }
+      ],
+      "typeSpeciesNote": "本种（superciliosus）经 Young et al. (2020) 划归独立新属 Thalattosuchus，学界对其是否并回 Metriorhynchus 仍有争议。",
+      "details": {
+        "anatomy": "吻部细长具锋利圆锥齿，眼眶上方具大型盐腺凹陷用于排出体内多余海盐；躯干光滑无骨质鳞甲，前肢显著缩小呈桨状，尾椎末端向下弯折支撑垂直尾鳍。",
+        "ecology": "生活在侏罗纪欧洲开阔浅海，凭借流线躯干与尾鳍在远洋追捕快速游动的箭石、鱼群和小型海生爬行类，甚至可能像现代海龟一样仅在繁殖期短暂停留浅滩或直接胎生。",
+        "discovery": "1830 年由迈耶命名，是地蜥鳄科的模式属，英国牛津黏土与法国卡洛夫阶地层中出土了大量保存精美的头骨与骨架。"
+      }
+    },
+    {
+      "id": "morganucodon-watsoni",
+      "nameZh": "摩根齿兽",
+      "nameSci": "Morganucodon watsoni",
+      "aliases": [
+        "摩尔根兽"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚三叠世—早侏罗世，约 205–195 Ma",
+      "sizeText": "体长约 10 厘米，重约 20–30 克",
+      "size": {
+        "lengthM": 0.1,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 0.025
+      },
+      "diet": "肉食",
+      "dietNote": "夜行性食虫动物，捕食甲虫与其他小型节肢动物。",
+      "distribution": "英国（威尔士）、中国（云南）、欧美多地",
+      "clade": "合弓纲 · 哺乳形类 · 摩根齿兽目",
+      "namedBy": "Kühne (1949)",
+      "typeSpecies": "watsoni",
+      "intro": "摩根齿兽生活于晚三叠世至早侏罗世，体长仅约 10 厘米，宛如一只敏捷的小鼩鼱。它是哺乳动物演化史上的绝对里程碑——既演化出了精准咬合的三尖臼齿与乳恒牙单次更替（哺乳动物标志），又在颌关节处奇迹般保留了“新旧双关节并存”的过渡解剖结构。",
+      "sources": [
+        {
+          "label": "维基百科：摩根齿兽",
+          "url": "https://zh.wikipedia.org/wiki/%E6%91%A9%E6%A0%B9%E9%BD%BF%E5%85%BD"
+        },
+        {
+          "label": "Wikipedia: Morganucodon",
+          "url": "https://en.wikipedia.org/wiki/Morganucodon"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨细长，具典型的门齿、犬齿、前臼齿与三尖臼齿分化，牙齿精准咬合可高效嚼碎昆虫硬壳；下颌同时具备爬行类式的关节骨—方骨关节与哺乳动物式的齿骨—鳞骨关节，中耳三块听小骨尚未完全脱离下颌。",
+        "ecology": "昼伏夜出，避开早侏罗世大型肉食恐龙，在森林枯叶与灌丛间凭借敏锐的嗅觉、听觉和恒温代谢捕食甲虫等高能量昆虫。",
+        "discovery": "1949 年由德国古生物学家屈内依据英国南威尔士格拉摩根裂隙堆积标本命名，后续在中国云南禄丰组亦发现了极近亲属（中国尖齿兽/云南摩根齿兽）。"
+      }
+    },
+    {
+      "id": "juramaia-sinensis",
+      "nameZh": "中华侏罗兽",
+      "nameSci": "Juramaia sinensis",
+      "aliases": [
+        "侏罗纪母亲"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 160 Ma（燕辽生物群）",
+      "sizeText": "体长约 7–10 厘米，重约 15–17 克",
+      "size": {
+        "lengthM": 0.09,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 0.016
+      },
+      "diet": "肉食",
+      "dietNote": "树栖食虫，捕食昆虫与小型节肢动物。",
+      "distribution": "中国（辽宁）",
+      "clade": "哺乳纲 · 兽亚纲 · 真兽下纲（基干）",
+      "namedBy": "Luo, Yuan, Meng & Ji (2011)",
+      "typeSpecies": "sinensis",
+      "intro": "中华侏罗兽出土于中国辽宁建昌晚侏罗世髫髻山组，距今约 1.6 亿年，体长不足 10 厘米。它被公认为目前已知最古老的真兽类（有胎盘哺乳动物干群）化石，将真兽类与后兽类（有袋类）的分化实证大幅提前了约 3500 万年，被称为“侏罗纪母亲”。",
+      "sources": [
+        {
+          "label": "Nature (2011): A Jurassic eutherian mammal and divergence of marsupials and placentals",
+          "url": "https://www.nature.com/articles/nature10291"
+        },
+        {
+          "label": "维基百科：中华侏罗兽",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E5%8D%8E%E4%BE%8F%E7%BD%97%E5%85%BD"
+        },
+        {
+          "label": "Wikipedia: Juramaia",
+          "url": "https://en.wikipedia.org/wiki/Juramaia"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨保存了真兽类典型的齿式（每侧上颌具 5 颗前臼齿与 3 颗臼齿），体表残留细密毛发印痕；最引人注目的是其前肢腕骨与指骨高度适应攀援抓握，说明最早的真兽类祖先是灵巧的树栖者。",
+        "ecology": "在晚侏罗世辽西银杏与针叶密林的树冠间敏捷攀爬，依靠树栖生态位避开地面掠食恐龙，以林冠昆虫与蜘蛛为食。",
+        "discovery": "2011 年由罗哲西、袁崇喜、孟庆金与季强在《自然》杂志正式发表，属名意为“侏罗纪的母亲”，正模标本藏于北京自然博物馆。"
+      }
+    },
+    {
+      "id": "tianyulong-confuciusi",
+      "nameZh": "天宇龙",
+      "nameSci": "Tianyulong confuciusi",
+      "aliases": [
+        "孔子天宇龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 160–158.5 Ma（髫髻山组 / 燕辽生物群；早期曾误归入早白垩世热河生物群）",
+      "sizeText": "体长约 70 厘米，重约 1–2 千克",
+      "size": {
+        "lengthM": 0.7,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 1.5
+      },
+      "diet": "杂食",
+      "dietNote": "以嫩叶、种子为主，可能兼食昆虫。",
+      "distribution": "中国（辽宁）",
+      "clade": "恐龙总目 · 鸟臀目 · 畸齿龙科",
+      "namedBy": "Zheng, You, Xu & Dong (2009)",
+      "typeSpecies": "confuciusi",
+      "intro": "天宇龙出土于中国辽宁建昌，体长约 70 厘米，属于鸟臀目下的畸齿龙科。它背部、颈部与尾部保存了长达 6 厘米的成簇丝状中空毛状结构，首次证明不仅是兽脚类恐龙，连亲缘关系极远的鸟臀目恐龙也身披原始“羽丝”，将羽毛状皮肤衍生物的起源推至恐龙家族共同祖先。",
+      "sources": [
+        {
+          "label": "Nature (2009): An Early Cretaceous heterodontosaurid dinosaur with filamentous integumentary structures",
+          "url": "https://www.nature.com/articles/nature07856"
+        },
+        {
+          "label": "维基百科：天宇龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A4%A9%E5%AE%87%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Tianyulong",
+          "url": "https://en.wikipedia.org/wiki/Tianyulong"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨小巧，下颌前部具一对突出的犬齿状尖牙，后部为适于咀嚼植物的凿状颊齿；沿颈背与尾背排列着致密且略显硬挺的管状丝状体（原始羽丝），并非用于飞行，而用于保温或视觉炫耀。",
+        "ecology": "敏捷穿梭于辽西火山湖岸的蕨类与灌丛下，双足高速奔跑躲避小型兽脚类掠食者，以嫩芽、种子和少量昆虫为食。",
+        "discovery": "2009 年由郑晓廷、尤海鲁、徐星与董枝明在《自然》杂志发表，属名致敬山东天宇自然博物馆，种名致敬孔子。"
+      }
+    },
+    {
+      "id": "xiaotingia-zhengi",
+      "nameZh": "晓廷龙",
+      "nameSci": "Xiaotingia zhengi",
+      "aliases": [
+        "郑氏晓廷龙"
+      ],
+      "era": "侏罗纪",
+      "eraDetail": "晚侏罗世，约 160 Ma（燕辽生物群）",
+      "sizeText": "体长约 60 厘米，重约 0.8 千克",
+      "size": {
+        "lengthM": 0.6,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 0.8
+      },
+      "diet": "肉食",
+      "dietNote": "捕食昆虫、小型蜥蜴与早期哺乳动物。",
+      "distribution": "中国（辽宁）",
+      "clade": "恐龙总目 · 蜥臀目 · 兽脚亚目 · 近鸟类",
+      "namedBy": "Xu, You, Du & Han (2011)",
+      "typeSpecies": "zhengi",
+      "intro": "晓廷龙出土于辽宁建昌晚侏罗世髫髻山组，距今约 1.6 亿年，体长约 60 厘米，与近鸟龙、始祖鸟同属鸟类起源核心圈的“近鸟类”。它的发现曾引发全球学界对始祖鸟是否仍为最早鸟类的轰动性重新检验，极大丰富了鸟类飞行起源前的羽翼演化谱系。",
+      "sources": [
+        {
+          "label": "Nature (2011): An Archaeopteryx-like theropod from China and the origin of Avialae",
+          "url": "https://www.nature.com/articles/nature10288"
+        },
+        {
+          "label": "维基百科：晓廷龙",
+          "url": "https://zh.wikipedia.org/wiki/%E6%99%93%E5%BB%B7%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Xiaotingia",
+          "url": "https://en.wikipedia.org/wiki/Xiaotingia"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "全身覆满复杂羽毛，不仅前肢具长飞羽，后肢跖部亦覆羽形成“四翼”雏形；头骨吻部较短且高，眼眶硕大，下颌牙齿细小密集，第二脚趾略微上扬呈早期镰刀爪雏形。",
+        "ecology": "活跃于晚侏罗世辽西针叶与银杏林冠，借助四肢长羽在树枝间滑翔跳跃，捕食林中昆虫与小型脊椎动物。",
+        "discovery": "2011 年由徐星团队在《自然》杂志正式发表，属名与种名均致敬山东天宇自然博物馆创始人郑晓廷。"
+      }
+    },
+    {
+      "id": "austroraptor-cabazai",
+      "nameZh": "南方盗龙",
+      "nameSci": "Austroraptor cabazai",
+      "aliases": [
+        "南盗龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 70 Ma",
+      "sizeText": "体长约 5–6 米，重约 300–400 千克",
+      "size": {
+        "lengthM": 5.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 350
+      },
+      "diet": "鱼食 / 肉食",
+      "dietNote": "狭长吻部与圆锥无锯齿尖牙显示其擅长捕鱼及小型猎物。",
+      "distribution": "阿根廷",
+      "clade": "恐龙总目 · 蜥臀目 · 兽脚亚目 · 驰龙科 · 半鸟亚科",
+      "namedBy": "Novas, Pol, Canale, Porfiri & Calvo (2009)",
+      "typeSpecies": "cabazai",
+      "intro": "南方盗龙是南半球已知体型最大的驰龙科恐龙之一，生活于晚白垩世末期的阿根廷巴塔哥尼亚，体长可达 5–6 米。与北美粗吻猛咬的犹他盗龙不同，它拥有极度修长如鳄鱼般的吻部和相对短小的前肢，是驰龙家族中特化的河岸捕鱼大师。",
+      "sources": [
+        {
+          "label": "维基百科：南方盗龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%8D%97%E6%96%B9%E7%9B%97%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Austroraptor",
+          "url": "https://en.wikipedia.org/wiki/Austroraptor"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨长达 80 厘米且极度低矮狭长，牙齿呈圆锥形且缺乏锯齿（类似棘龙与鳄鱼），适合牢牢咬住滑溜的鱼类；前肢在驰龙科中异常短小，后肢仍保留标志性的镰刀状第二趾爪。",
+        "ecology": "活跃于晚白垩世南美滨海湿地与河道岸边，涉水伏击大型淡水鱼类、两栖类及小型陆生猎物，与大型泰坦巨龙类共享泛滥平原。",
+        "discovery": "2009 年由阿根廷古生物学家费尔南多·诺瓦斯团队依据里奥内格罗省阿伦组地层标本正式命名，属名意为“南方盗贼”。"
+      }
+    },
+    {
+      "id": "abelisaurus-comahuensis",
+      "nameZh": "阿贝力龙",
+      "nameSci": "Abelisaurus comahuensis",
+      "aliases": [
+        "阿贝尔龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 83–78 Ma",
+      "sizeText": "体长约 7–9 米，重约 1.5–3 吨",
+      "size": {
+        "lengthM": 8.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 2200
+      },
+      "diet": "肉食",
+      "dietNote": "南半球冈瓦纳大陆大型掠食恐龙，捕食植食恐龙。",
+      "distribution": "阿根廷",
+      "clade": "恐龙总目 · 蜥臀目 · 兽脚亚目 · 阿贝力龙科",
+      "namedBy": "Bonaparte & Novas (1985)",
+      "typeSpecies": "comahuensis",
+      "intro": "阿贝力龙出土于阿根廷巴塔哥尼亚晚白垩世地层，体长约 7–9 米，是整个南半球明星肉食恐龙家族——阿贝力龙科（包括食肉牛龙、马君龙）的命名模式属。虽然目前仅发现一件长约 85 厘米的不完整头骨，但它已清晰奠定了该家族短吻、厚颅与强咬合的经典面貌。",
+      "sources": [
+        {
+          "label": "维基百科：阿贝力龙",
+          "url": "https://zh.wikipedia.org/wiki/%E9%98%BF%E8%B4%9D%E5%8A%9B%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Abelisaurus",
+          "url": "https://en.wikipedia.org/wiki/Abelisaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨高大厚重、吻部钝圆，表面布满粗糙的皱纹与血管沟（提示生前覆有坚韧角质皮肤），眶前窗宽大以减轻重量；参照近亲食肉牛龙，其前肢应高度退化，后肢强健善跑。",
+        "ecology": "作为晚白垩世南美洲内陆泛滥平原的顶级掠食者之一，主要捕食中小型泰坦巨龙类与鸟脚类恐龙。",
+        "discovery": "1985 年由波拿巴与诺瓦斯正式命名，属名致敬发现者、阿根廷西波列蒂市立博物馆馆长罗伯托·阿贝尔。"
+      }
+    },
+    {
+      "id": "mapusaurus-roseae",
+      "nameZh": "马普龙",
+      "nameSci": "Mapusaurus roseae",
+      "aliases": [
+        "大地龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 97–93 Ma",
+      "sizeText": "体长约 11.5–12.6 米，重约 5–6 吨",
+      "size": {
+        "lengthM": 12.2,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 5500
+      },
+      "diet": "肉食",
+      "dietNote": "顶级巨型肉食恐龙，化石骨层提示可能存在集群捕猎行为。",
+      "distribution": "阿根廷",
+      "clade": "恐龙总目 · 蜥臀目 · 兽脚亚目 · 鲨齿龙科",
+      "namedBy": "Coria & Currie (2006)",
+      "typeSpecies": "roseae",
+      "intro": "马普龙是与南方巨兽龙亲缘极近的晚白垩世南美巨型鲨齿龙类，体长可达 12 米以上、体重约 5–6 吨。它最震撼古生物学界之处在于一个单一化石骨层中集中出土了至少 7–9 只不同年龄段的个体，成为大型兽脚类可能集群协作或群聚分食巨型蜥脚类的罕见实证。",
+      "sources": [
+        {
+          "label": "维基百科：马普龙",
+          "url": "https://zh.wikipedia.org/wiki/%E9%A9%AC%E6%99%AE%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Mapusaurus",
+          "url": "https://en.wikipedia.org/wiki/Mapusaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨巨大轻量化，生满如鲨鱼般扁平双面带锯齿的切割长齿，专门用于向巨型猎物撕开致命深创；前肢三指带爪，后肢粗壮有力。",
+        "ecology": "生活于晚白垩世中期巴塔哥尼亚的半干旱河谷，与地球上最庞大的泰坦巨龙类（如阿根廷龙）同期共存，群居或临时聚合行为使其有能力猎杀或分食数十吨重的巨龙。",
+        "discovery": "1997–2001 年由阿根廷—加拿大联合考察队在乌因库尔组发掘，2006 年由科里亚与柯里正式命名，属名取自马普切语“大地”（Mapu）。"
+      }
+    },
+    {
+      "id": "patagotitan-mayorum",
+      "nameZh": "巴塔哥巨龙",
+      "nameSci": "Patagotitan mayorum",
+      "aliases": [
+        "巴塔哥尼亚泰坦龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世末期，约 101 Ma",
+      "sizeText": "体长约 31–37 米，重约 50–69 吨",
+      "size": {
+        "lengthM": 35.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 60000
+      },
+      "diet": "植食",
+      "dietNote": "陆地史上最庞大的植食巨兽之一，海量采食针叶与被子植物。",
+      "distribution": "阿根廷",
+      "clade": "恐龙总目 · 蜥臀目 · 蜥脚下目 · 泰坦巨龙类",
+      "namedBy": "Carballido, Pol, Otero, Cerda, Salgado, Garrido, Ramezani, Cúneo & Krause (2017)",
+      "typeSpecies": "mayorum",
+      "intro": "巴塔哥巨龙出土于阿根廷巴塔哥尼亚距今约 1.01 亿年的地层，体长约 31–37 米、体重约 50–69 吨，是目前保存骨架最完整、尺寸测量最可靠的地球陆地最大动物竞争者之一。同一化石点出土的至少 6 具年轻成体骨架，让人类首次得以完整还原超级泰坦巨龙的真实比例。",
+      "sources": [
+        {
+          "label": "Proc. R. Soc. B (2017): A new giant titanosaur sheds light on body mass evolution",
+          "url": "https://royalsocietypublishing.org/doi/10.1098/rspb.2017.1219"
+        },
+        {
+          "label": "维基百科：巴塔哥巨龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B7%B4%E5%A1%94%E5%93%A5%E5%B7%A8%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Patagotitan",
+          "url": "https://en.wikipedia.org/wiki/Patagotitan"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "股骨长达 2.38 米，背椎神经棘高耸宽厚，四肢如擎天石柱垂直支撑数十吨体重；颈部修长，尾椎虽粗壮但相对短于梁龙类，胸廓宽阔如船舱。",
+        "ecology": "成群沿早白垩世末期巴塔哥尼亚季节性泛滥平原迁徙觅食，化石点显示该群个体分批在干旱期聚集于河道水源附近不幸遇难，被洪水迅速掩埋。",
+        "discovery": "2012 年由当地农场工人偶然发现巨型股骨露头，2017 年正式命名，种名致敬慷慨协助发掘的梅奥（Mayo）家族；其等比例骨架模型已入驻纽约美国自然史博物馆与伦敦自然史博物馆。"
+      }
+    },
+    {
+      "id": "alamosaurus-sanjuanensis",
+      "nameZh": "阿拉摩龙",
+      "nameSci": "Alamosaurus sanjuanensis",
+      "aliases": [
+        "阿拉莫龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世末期，约 70–66 Ma",
+      "sizeText": "体长约 26–30 米，重约 30–40 吨",
+      "size": {
+        "lengthM": 28.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 35000
+      },
+      "diet": "植食",
+      "dietNote": "晚白垩世末期北美南部唯一已知的巨型蜥脚类恐龙。",
+      "distribution": "美国（新墨西哥州、得克萨斯州、犹他州）",
+      "clade": "恐龙总目 · 蜥臀目 · 蜥脚下目 · 泰坦巨龙类",
+      "namedBy": "Gilmore (1922)",
+      "typeSpecies": "sanjuanensis",
+      "intro": "阿拉摩龙是白垩纪末期（6600 万年前小行星撞击前夕）北美洲南部当之无愧的陆地霸主，体长可达 26–30 米、体重超过 30 吨。在蜥脚类于北美销声匿迹数千万年后，阿拉摩龙的祖先从南美或亚洲重新迁入北美西南，成为与暴龙、风神翼龙同台谢幕的最后巨龙。",
+      "sources": [
+        {
+          "label": "维基百科：阿拉摩龙",
+          "url": "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%8B%89%E6%91%A9%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Alamosaurus",
+          "url": "https://en.wikipedia.org/wiki/Alamosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "拥有巨大的颈椎与长达 1.8 米以上的股骨，背部皮肤嵌有椭圆形皮内骨板（骨皮）以增强防御；成体体型远超同期任何暴龙，是北美晚白垩世最大的恐龙。",
+        "ecology": "成群漫步于晚白垩世北美西南部半干旱内陆河谷与针叶林，成年个体几乎无天敌，唯独幼龙与亚成体面临暴龙的捕食威胁。",
+        "discovery": "1922 年由吉尔莫依据新墨西哥州奥霍阿拉摩组标本命名，属名源自该地层名（而非得克萨斯州的阿拉莫战役）；2011 年后新发现的巨型颈椎与股骨大幅刷新了学界对其体型的估算。"
+      }
+    },
+    {
+      "id": "nigersaurus-taqueti",
+      "nameZh": "尼日尔龙",
+      "nameSci": "Nigersaurus taqueti",
+      "aliases": [
+        "塔氏尼日尔龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 115–105 Ma",
+      "sizeText": "体长约 9 米，重约 4 吨",
+      "size": {
+        "lengthM": 9.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 4000
+      },
+      "diet": "植食",
+      "dietNote": "演化出独特的宽平“吸尘器式”吻部，贴近地面高效修剪低矮蕨类。",
+      "distribution": "尼日尔",
+      "clade": "恐龙总目 · 蜥臀目 · 蜥脚下目 · 雷巴齐斯龙科",
+      "namedBy": "Sereno, Beck, Dutheil, Larsson, Lyon, Moussa, Sadleir, Sidor, Varricchio, Wilson & Wilson (1999)",
+      "typeSpecies": "taqueti",
+      "intro": "尼日尔龙是早白垩世撒哈拉地区造型最奇特的蜥脚类恐龙，体长约 9 米，被古生物学家戏称为“中生代除草机”。它颠覆了蜥脚类高抬长颈啃树冠的传统形象，演化出横向宽扁的方铲形口吻和超过 500 颗高频替换的细密齿列，专职低头修剪地面草本与蕨类。",
+      "sources": [
+        {
+          "label": "维基百科：尼日尔龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B0%BC%E6%97%A5%E5%B0%94%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Nigersaurus",
+          "url": "https://en.wikipedia.org/wiki/Nigersaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨极度轻薄透空，吻部前缘横向宽阔呈方形，上下颌前缘排列着由 500 余颗细长铅笔状牙齿组成的“齿排”，每颗牙后方都备有多达 9 颗替换牙，约每 14 天即可更新一颗；内耳半规管结构证实其自然头部姿态是大幅向下低垂的。",
+        "ecology": "成群漫步于早白垩世北非埃尔哈兹组绿洲河网泛滥平原，低垂头颅如奶牛般高效啃食木贼与低矮蕨类，同期掠食者包括似鳄龙与帝鳄。",
+        "discovery": "化石最早由法国古生物学家塔凯于 1976 年发现，1999 年由保罗·塞雷诺团队正式命名，种名致敬塔凯；2007 年其完整头骨重建轰动学界。"
+      }
+    },
+    {
+      "id": "minmi-paravertebra",
+      "nameZh": "敏迷龙",
+      "nameSci": "Minmi paravertebra",
+      "aliases": [
+        "敏米龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 120–112 Ma",
+      "sizeText": "体长约 2–3 米，重约 200–300 千克",
+      "size": {
+        "lengthM": 2.8,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 250
+      },
+      "diet": "植食",
+      "dietNote": "推测以低矮蕨类、种子与早期被子植物为食（原归入本属的胃内容物标本已于 2015 年重新定名为近亲昆巴拉龙 Kunbarrasaurus）。",
+      "distribution": "澳大利亚（昆士兰州）",
+      "clade": "恐龙总目 · 鸟臀目 · 甲龙亚目",
+      "namedBy": "Molnar (1980)",
+      "typeSpecies": "paravertebra",
+      "intro": "敏迷龙是南半球已知最早被命名的甲龙类恐龙之一，生活于早白垩世澳大利亚昆士兰州，体长约 3 米。它不仅是澳大利亚最具代表性的装甲恐龙，还拥有一段极其独特的“脊椎旁骨”（paravertebrae）结构以增强背部柔韧度与奔跑稳定性。",
+      "sources": [
+        {
+          "label": "维基百科：敏迷龙",
+          "url": "https://zh.wikipedia.org/wiki/%E6%95%8F%E8%BF%B7%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Minmi",
+          "url": "https://en.wikipedia.org/wiki/Minmi"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体型小巧低矮，四肢比多数北美重型甲龙更为修长，显示较强的奔跑机动性；背部与腹部均覆有小型骨质鳞甲，沿背椎两侧生有成排水平细长骨棒（脊椎旁骨），可能起到锚定背部肌肉的作用。",
+        "ecology": "栖息于早白垩世高纬度凉爽湿润的澳大利亚泛滥平原森林，采食低矮蕨类、苏铁与早期被子植物果实，曾与大型澳盗龙等掠食者周旋。",
+        "discovery": "1980 年由拉尔夫·莫尔纳依据昆士兰州敏迷路口出土的标本命名，曾长期保持“最短恐龙属名”纪录之一（仅 5 个英文字母，后被奇翼龙 Yi 打破）。"
+      }
+    },
+    {
+      "id": "borealopelta-markmitchelli",
+      "nameZh": "北方盾龙",
+      "nameSci": "Borealopelta markmitchelli",
+      "aliases": [
+        "北盾龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 110 Ma",
+      "sizeText": "体长约 5.5 米，重约 1.3 吨",
+      "size": {
+        "lengthM": 5.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 1300
+      },
+      "diet": "植食",
+      "dietNote": "胃内容物化石直接证实其专食特定蕨类叶片与少量苏铁。",
+      "distribution": "加拿大（阿尔伯塔省）",
+      "clade": "恐龙总目 · 鸟臀目 · 甲龙亚目 · 结节龙科",
+      "namedBy": "Brown, Henderson, Vinther, Fletcher, Sistiaga, Herrera & Summons (2017)",
+      "typeSpecies": "markmitchelli",
+      "intro": "北方盾龙出土于加拿大阿尔伯塔省油砂矿海相地层，距今约 1.1 亿年，被誉为“全世界保存最完好的恐龙木乃伊”。它以近乎三维立体的状态完整保留了角质装甲、皮肤鳞片、色素分子乃至生前最后一顿蕨类胃内容物，为人类揭开了活体装甲恐龙的真实色彩与饮食细节。",
+      "sources": [
+        {
+          "label": "Current Biology (2017): An exceptionally preserved three-dimensional armored dinosaur",
+          "url": "https://www.cell.com/current-biology/fulltext/S0960-9822(17)30808-4"
+        },
+        {
+          "label": "维基百科：北方盾龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%8C%97%E6%96%B9%E7%9B%BE%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Borealopelta",
+          "url": "https://en.wikipedia.org/wiki/Borealopelta"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体长约 5.5 米、重约 1.3 吨，肩部生有一对长达 50 厘米的锋利角质包覆肩刺，背部密布排列有序的骨质甲片与角质鞘；黑色素分析显示其背部呈红褐色而腹部偏浅，具备典型的“反荫蔽”保护色。",
+        "ecology": "生活于早白垩世北美西部内陆海道西岸的针叶蕨林，尽管身披重甲仍演化出保护色，说明同期存在足以威胁重甲恐龙的巨型肉食恐龙（如高棘龙近亲）；正模个体死后被洪水冲入大海沉底快速矿化。",
+        "discovery": "2011 年由油砂矿重型机械操作员肖恩·芬克偶然发现，历经技术员马克·米切尔 7000 小时精细修复，2017 年在《当代生物学》发表，现为加拿大皇家泰瑞尔古生物博物馆镇馆之宝。"
+      }
+    },
+    {
+      "id": "centrosaurus-apertus",
+      "nameZh": "尖角龙",
+      "nameSci": "Centrosaurus apertus",
+      "aliases": [
+        "中心龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 76.5–75.5 Ma（恐龙公园组）",
+      "sizeText": "体长约 5.5–6 米，重约 2–2.5 吨",
+      "size": {
+        "lengthM": 5.8,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 2300
+      },
+      "diet": "植食",
+      "dietNote": "以低矮蕨类、苏铁与针叶植物为食。",
+      "distribution": "加拿大（阿尔伯塔省）",
+      "clade": "恐龙总目 · 鸟臀目 · 角龙下目 · 角龙科 · 尖角龙亚科",
+      "namedBy": "Lambe (1904)",
+      "typeSpecies": "apertus",
+      "intro": "尖角龙是晚白垩世加拿大阿尔伯塔省最具代表性的群居角龙，体长约 5.5–6 米，以其鼻端一根粗大前弯或直立的独角，以及颈盾顶缘一对向前勾弯的钩状骨棘闻名。阿尔伯塔省曾发掘出绵延数公里、埋藏数千只尖角龙的超级尸骨层，证明它们曾如非洲角马般结成浩荡兽群大迁徙。",
+      "sources": [
+        {
+          "label": "维基百科：尖角龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B0%96%E8%A7%92%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Centrosaurus",
+          "url": "https://en.wikipedia.org/wiki/Centrosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "鼻端具一根大型单一鼻角，眉角极度退化仅呈小瘤状；颈盾相对较短且具宽大顶骨窗以减重，顶缘中央伸出一对显著向前弯曲的钩状角饰；上下颌具高效剪切齿列与鹦鹉状角质喙。",
+        "ecology": "成百上千只集群沿晚白垩世北美西部内陆海道滨海平原迁徙，曾多次在飓风引发的沿海洪灾中整群溺亡，形成规模惊人的单一物种尸骨层，为古生物学家研究恐龙群体年龄结构与古病理学提供了宝库。",
+        "discovery": "1904 年由加拿大古生物学家劳伦斯·兰布命名，属名意为“尖锐的蜥蜴”（指颈盾边缘尖棘）；2020 年学者还在其一件腓骨化石中确诊了恐龙史上首例恶性骨肉瘤。"
+      }
+    },
+    {
+      "id": "chasmosaurus-belli",
+      "nameZh": "开角龙",
+      "nameSci": "Chasmosaurus belli",
+      "aliases": [
+        "裂角龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 76.5–75.5 Ma（恐龙公园组）",
+      "sizeText": "体长约 4.5–5 米，重约 1.5–2 吨",
+      "size": {
+        "lengthM": 4.8,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 1800
+      },
+      "diet": "植食",
+      "dietNote": "以低矮蕨类与被子植物灌丛为食。",
+      "distribution": "加拿大（阿尔伯塔省）",
+      "clade": "恐龙总目 · 鸟臀目 · 角龙下目 · 角龙科 · 开角龙亚科",
+      "namedBy": "Lambe (1902 / 1914)",
+      "typeSpecies": "belli",
+      "intro": "开角龙是三角龙所在“开角龙亚科”的命名模式属，体长约 4.8 米。它最醒目的特征是一面异常宽阔修长的方形颈盾，颈盾内部却开了两个巨大的镂空孔洞（“开角/开窗”由此得名），表明这面华丽盾牌的主要功能是物种识别与求偶展示，而非硬扛撕咬的防弹盾。",
+      "sources": [
+        {
+          "label": "维基百科：开角龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%BC%80%E8%A7%92%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Chasmosaurus",
+          "url": "https://en.wikipedia.org/wiki/Chasmosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "颈盾呈宽大长方形，后缘具成排三角形缘骨，内部两个巨大顶骨窗生前仅覆有皮肤与肌肉以大幅减重；鼻角短粗，两根眉角长度因个体与种间差异而变化。",
+        "ecology": "生活于晚白垩世加拿大阿尔伯塔省湿润的沿海泛滥平原森林，与尖角龙、盔龙、阿尔伯塔龙同域分布，曾发现完整的幼年个体骨架。",
+        "discovery": "1902 年由兰布最初命名，1914 年定名开角龙属；2010 年在阿尔伯塔省恐龙公园组还出土了一具近乎完整、仅约 1.5 米长的开角龙幼龙骨架（2013 年对外公布，2016 年正式发表），揭示了颈盾随成长急剧扩大的发育规律。"
+      }
+    },
+    {
+      "id": "stegoceras-validum",
+      "nameZh": "剑角龙",
+      "nameSci": "Stegoceras validum",
+      "aliases": [
+        "顶角龙",
+        "厚顶龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 77.5–74 Ma",
+      "sizeText": "体长约 2–2.5 米，重约 10–40 千克",
+      "size": {
+        "lengthM": 2.2,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 25
+      },
+      "diet": "杂食",
+      "dietNote": "以植物叶片、果实与种子为主，可能兼食昆虫。",
+      "distribution": "加拿大（阿尔伯塔省）、美国",
+      "clade": "恐龙总目 · 鸟臀目 · 肿头龙下目 · 肿头龙科",
+      "namedBy": "Lambe (1902)",
+      "typeSpecies": "validum",
+      "intro": "剑角龙是肿头龙家族中化石保存最完整、研究最透彻的小型代表，体长约 2.2 米。它头顶隆起厚实的穹顶骨盖，且拥有从幼年平头到成年高穹顶的完整生长序列，CT 扫描更证实其颅骨内部海绵骨结构具备出色的抗冲击吸能机制。",
+      "sources": [
+        {
+          "label": "维基百科：剑角龙",
+          "url": "https://zh.wikipedia.org/wiki/%E5%89%91%E8%A7%92%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Stegoceras",
+          "url": "https://en.wikipedia.org/wiki/Stegoceras"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头顶额骨与顶骨高度增厚隆起呈半圆形实心穹顶，周缘环绕小骨瘤；吻部尖细，前颌齿略似犬齿，颊齿呈叶状带锯齿；双足行走，尾部具骨化肌腱以保持高速奔跑时的平衡。",
+        "ecology": "活跃于晚白垩世北美西部森林下层与河岸灌丛，雄性成体可能通过低头顶撞或侧身撞击争夺配偶与领地，同时凭借灵敏双足逃避奔龙与暴龙幼体的追捕。",
+        "discovery": "1902 年由兰布依据阿尔伯塔省标本命名，是肿头龙类最早发现完整头骨与部分颅后骨骼的属；2011 年高精度 CT 扫描研究有力支持了其头部具备抗撞击的生物力学特化。"
+      }
+    },
+    {
+      "id": "leaellynasaura-amicagraphica",
+      "nameZh": "雷利诺龙",
+      "nameSci": "Leaellynasaura amicagraphica",
+      "aliases": [
+        "利林龙（澳）",
+        "雷利娜龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 118–110 Ma",
+      "sizeText": "体长约 0.9–2 米，重约 10–15 千克",
+      "size": {
+        "lengthM": 1.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 12
+      },
+      "diet": "植食",
+      "dietNote": "啃食极地冷凉森林中的蕨类、苔藓与针叶嫩芽。",
+      "distribution": "澳大利亚（维多利亚州）",
+      "clade": "恐龙总目 · 鸟臀目 · 鸟脚类（基干薄板类）",
+      "namedBy": "Rich & Rich (1989)",
+      "typeSpecies": "amicagraphica",
+      "intro": "雷利诺龙生活于早白垩世位于南极圈内的澳大利亚东南岸，是著名的“极地恐龙”代表。它体型娇小、眼眶异常硕大，并且拥有一条长度超过躯干三倍的超长尾巴，证明恐龙曾成功适应了漫长漆黑且寒冷的极夜冬季。",
+      "sources": [
+        {
+          "label": "维基百科：雷利诺龙",
+          "url": "https://zh.wikipedia.org/wiki/%E9%9B%B7%E5%88%A9%E8%AF%BA%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Leaellynasaura",
+          "url": "https://en.wikipedia.org/wiki/Leaellynasaura"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨小巧，眼眶与大脑视叶比例异常偏大，显著增强了极夜弱光环境下的视觉能力；尾巴极度修长（可多达 70 余节尾椎，占总身长近四分之三），推测用于奔跑平衡、同类信号或在寒冬蜷缩保温。",
+        "ecology": "成群生活于早白垩世南极圈内的温带极地针叶与银杏林，冬季气温可降至冰点以下并伴随数月极夜；骨组织学显示其可能全年保持活跃而非冬眠。",
+        "discovery": "1989 年由澳大利亚古生物学家汤姆·里奇与帕特里夏·维克斯-里奇在维多利亚州恐龙湾发掘并命名，属名温暖地取自两人女儿雷利诺（Leaellyn）的名字。"
+      }
+    },
+    {
+      "id": "muttaburrasaurus-langdoni",
+      "nameZh": "木他布拉龙",
+      "nameSci": "Muttaburrasaurus langdoni",
+      "aliases": [
+        "穆塔布拉龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "早白垩世，约 105–100 Ma",
+      "sizeText": "体长约 7–8 米，重约 2.5–3 吨",
+      "size": {
+        "lengthM": 7.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 2800
+      },
+      "diet": "植食",
+      "dietNote": "具强力剪切齿列，以苏铁、蕨类与针叶植物为食。",
+      "distribution": "澳大利亚（昆士兰州）",
+      "clade": "恐龙总目 · 鸟臀目 · 鸟脚下目 · 凹齿龙类",
+      "namedBy": "Bartholomai & Molnar (1981)",
+      "typeSpecies": "langdoni",
+      "intro": "木他布拉龙是澳大利亚迄今发现骨架最完整的大型鸟脚类恐龙，体长约 7–8 米、重近 3 吨。它吻部上方隆起一处独特的中空鼻腔膨大结构，生前可能覆有可充气的弹性肉囊，用于在早白垩世冈瓦纳大陆的森林中发出低沉洪亮的共鸣鸣叫。",
+      "sources": [
+        {
+          "label": "维基百科：木他布拉龙",
+          "url": "https://zh.wikipedia.org/wiki/%E6%9C%A8%E4%BB%96%E5%B8%83%E6%8B%89%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Muttaburrasaurus",
+          "url": "https://en.wikipedia.org/wiki/Muttaburrasaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨宽大低平，吻端上方具显著拱起的中空鼻骨膨大室；颊齿并非传统鸭嘴龙式的研磨齿排，而呈锋利剪刀状切割刃；四肢强健，平时多四足缓行，遇险时可双足直立疾跑。",
+        "ecology": "成群栖息于早白垩世澳大利亚内陆海（伊罗曼加海）沿岸的潮湿针叶与苏铁林地，依靠宽大共鸣鼻腔保持群体联络与警戒。",
+        "discovery": "1963 年由牧场主道格·兰登在昆士兰州木他布拉镇附近的汤姆森河畔发现，1981 年正式命名，正模标本现珍藏于昆士兰博物馆。"
+      }
+    },
+    {
+      "id": "ornithomimus-velox",
+      "nameZh": "似鸟龙",
+      "nameSci": "Ornithomimus velox",
+      "aliases": [
+        "敏捷似鸟龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 76–66 Ma",
+      "sizeText": "体长约 3.5–3.8 米，重约 150–170 千克",
+      "size": {
+        "lengthM": 3.8,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 160
+      },
+      "diet": "杂食",
+      "dietNote": "无齿角质喙，采食植物嫩芽、种子、果实及小型昆虫。",
+      "distribution": "美国、加拿大",
+      "clade": "恐龙总目 · 蜥臀目 · 兽脚亚目 · 似鸟龙科",
+      "namedBy": "Marsh (1890)",
+      "typeSpecies": "velox",
+      "intro": "似鸟龙是整个似鸟龙类（鸵鸟恐龙）的命名模式属，生活于晚白垩世北美，体长约 3.8 米，体态与现代鸵鸟惊人相似。2012 年加拿大阿尔伯塔省的精美化石首次证实，似鸟龙全身覆盖丝状绒羽，成年个体的前臂更长有类似鸟翼的成排羽轴，彻底刷新了其复原形象。",
+      "sources": [
+        {
+          "label": "Science (2012): Feathered non-avian dinosaurs from North America provide insight into wing origins",
+          "url": "https://www.science.org/doi/10.1126/science.1225376"
+        },
+        {
+          "label": "维基百科：似鸟龙",
+          "url": "https://zh.wikipedia.org/wiki/%E4%BC%BC%E9%B8%9F%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Ornithomimus",
+          "url": "https://en.wikipedia.org/wiki/Ornithomimus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨小巧轻盈，双眼大，上下颌完全无齿而包覆角质喙；颈部修长灵活，前肢细长具三指直爪；后肢极度修长且脚骨纤细，奔跑时速据估算可达 50–60 公里以上。",
+        "ecology": "集群活动于晚白垩世北美河谷冲积平原、蕨类灌丛开阔地与森林边缘，凭借极高的奔跑速度摆脱暴龙与阿尔伯塔龙的追猎；成年个体前臂羽翼推测用于求偶炫耀与孵卵护巢。",
+        "discovery": "1890 年由马什依据科罗拉多州丹佛组标本命名，属名意为“模仿鸟类者”；2012 年泽列尼茨基等人在《科学》发表了该属近亲埃德蒙顿似鸟龙（O. edmontonicus）的羽毛与羽翼实证，成为恐龙覆羽研究的里程碑。"
+      }
+    },
+    {
+      "id": "troodon-formosus",
+      "nameZh": "伤齿龙",
+      "nameSci": "Troodon formosus",
+      "aliases": [
+        "锯齿龙",
+        "狭爪龙（近亲修订）"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 77–74 Ma",
+      "sizeText": "体长约 2–2.4 米，重约 40–50 千克",
+      "size": {
+        "lengthM": 2.2,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 45
+      },
+      "diet": "杂食",
+      "dietNote": "大锯齿牙齿提示其兼食小型脊椎动物、昆虫与植物种子。",
+      "distribution": "美国（蒙大拿州）、加拿大",
+      "clade": "恐龙总目 · 蜥臀目 · 兽脚亚目 · 伤齿龙科",
+      "namedBy": "Leidy (1856)",
+      "typeSpecies": "formosus",
+      "intro": "伤齿龙（广义伤齿龙类，北美经典标本近年多细分归入狭爪龙 *Stenonychosaurus*）是古生物学史上最著名的“高智商”小型兽脚类恐龙，体长约 2.2 米。它拥有非鸟恐龙中名列前茅的脑容量与体重比，以及朝向前方、具备立体视觉的硕大双眼。",
+      "sources": [
+        {
+          "label": "维基百科：伤齿龙",
+          "url": "https://zh.wikipedia.org/wiki/%E4%BC%A4%E9%BD%BF%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Troodon",
+          "url": "https://en.wikipedia.org/wiki/Troodon"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "眼眶硕大且略朝前倾，赋予出色的双目立体视觉与弱光夜视能力；脑颅相对宽大；牙齿边缘具粗大锯齿（“伤齿”之名由此而来）；后肢细长善跑，第二趾具可收起的小型镰刀爪。",
+        "ecology": "活跃于晚白垩世北美凉爽温带至高纬度森林，黄昏或夜间出没捕食小型哺乳动物、蜥蜴与幼年恐龙，也会像鸟类一样坐于巢穴上孵蛋育雏。",
+        "discovery": "1856 年由约瑟夫·莱迪依据蒙大拿州朱迪思河组的一枚单颗牙齿命名，是北美最早被命名的恐龙之一；2017 年后的分类学修订指出北美多数完整骨架应归入狭爪龙，但“伤齿龙”仍作为伤齿龙科的模式属与标志名称广泛沿用。"
+      }
+    },
+    {
+      "id": "dromaeosaurus-albertensis",
+      "nameZh": "驰龙",
+      "nameSci": "Dromaeosaurus albertensis",
+      "aliases": [
+        "阿尔伯塔驰龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 76.5–74.8 Ma（恐龙公园组）",
+      "sizeText": "体长约 2 米，重约 15–18 千克",
+      "size": {
+        "lengthM": 2.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 16
+      },
+      "diet": "肉食",
+      "dietNote": "咬合力在小型驰龙类中尤为强劲，捕食小型植食恐龙与蜥蜴。",
+      "distribution": "加拿大（阿尔伯塔省）、美国",
+      "clade": "恐龙总目 · 蜥臀目 · 兽脚亚目 · 驰龙科",
+      "namedBy": "Matthew & Brown (1922)",
+      "typeSpecies": "albertensis",
+      "intro": "驰龙是整个驰龙科（包括伶盗龙、恐爪龙、犹他盗龙）的命名模式属，生活于晚白垩世的加拿大阿尔伯塔省，体长约 2 米。相较于吻部纤细的伶盗龙，驰龙的头骨更短宽厚重、咬合力强出数倍，是小型猛禽恐龙中以强悍撕咬见长的硬派猎手。",
+      "sources": [
+        {
+          "label": "维基百科：驰龙",
+          "url": "https://zh.wikipedia.org/wiki/%E9%A9%B0%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Dromaeosaurus",
+          "url": "https://en.wikipedia.org/wiki/Dromaeosaurus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨相对厚实，吻部钝圆，上颌齿粗大弯曲；后肢第二脚趾具大型镰刀状杀伤爪，长尾由骨化肌腱加固以在高速转弯扑击时充当动态平衡杆，全身覆羽。",
+        "ecology": "活跃于晚白垩世阿尔伯塔省茂密的河岸针叶与阔叶混交林，凭借强劲下颌与镰刀爪猎杀小型鸟脚类、幼年角龙以及哺乳动物，并可能兼食大型掠食者遗留的腐肉。",
+        "discovery": "1914 年由巴纳姆·布朗在红鹿河沿岸发掘，1922 年与马修联合正式命名，属名意为“奔跑的蜥蜴”。"
+      }
+    },
+    {
+      "id": "citipati-osmolskae",
+      "nameZh": "葬火龙",
+      "nameSci": "Citipati osmolskae",
+      "aliases": [
+        "西提帕蒂龙",
+        "奥氏葬火龙"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 75–71 Ma（德加多克塔组）",
+      "sizeText": "体长约 2.5–3 米，重约 75–85 千克",
+      "size": {
+        "lengthM": 2.9,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 80
+      },
+      "diet": "杂食",
+      "dietNote": "无齿角质喙，兼食植物、种子、蜥蜴与小型脊椎动物。",
+      "distribution": "蒙古",
+      "clade": "恐龙总目 · 蜥臀目 · 兽脚亚目 · 偷蛋龙科",
+      "namedBy": "Clark, Norell & Barsbold (2001)",
+      "typeSpecies": "osmolskae",
+      "intro": "葬火龙是蒙古戈壁晚白垩世最著名的偷蛋龙科恐龙，体长近 3 米，体型酷似现代大型食火鸡。令人动容的是，多具著名的“伏巢护蛋”化石（如“大妈妈”标本）均属于葬火龙——它们张开覆羽双臂将整圈恐龙蛋紧紧护在身下，直至沙尘暴将其掩埋，彻底为偷蛋龙家族洗刷了“偷蛋贼”的冤屈。",
+      "sources": [
+        {
+          "label": "维基百科：葬火龙",
+          "url": "https://zh.wikipedia.org/wiki/%E8%91%AC%E7%81%AB%E9%BE%99"
+        },
+        {
+          "label": "Wikipedia: Citipati",
+          "url": "https://en.wikipedia.org/wiki/Citipati"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨极短，顶部耸立着类似现代食火鸡的高大中空骨质头冠，上下颌无齿而覆有强健鹦鹉状角质喙；前肢长而具三指锐爪，尾端生有尾综骨支撑扇形尾羽，整体高度鸟类化。",
+        "ecology": "栖息于晚白垩世蒙古戈壁半干旱沙丘与绿洲河谷，像现代鸵鸟和鹤鸵一样由成体蹲伏于环形蛋巢上用羽翼遮风挡沙并孵化幼崽。",
+        "discovery": "1990 年代由美国自然史博物馆与蒙古科学院联合考察队在乌哈托喀（Ukhaa Tolgod）发掘出多具极其完整的骨架与护巢标本，2001 年正式命名，属名源自藏传佛教护法“尸陀林主”（Citipati）。"
+      }
+    },
+    {
+      "id": "ichthyornis-dispar",
+      "nameZh": "鱼鸟",
+      "nameSci": "Ichthyornis dispar",
+      "aliases": [
+        "异鱼鸟"
+      ],
+      "era": "白垩纪",
+      "eraDetail": "晚白垩世，约 95–83 Ma",
+      "sizeText": "体长约 24 厘米，翼展约 43 厘米，重约 150–200 克",
+      "size": {
+        "lengthM": 0.24,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 0.18
+      },
+      "diet": "鱼食 / 肉食",
+      "dietNote": "在北美西部内陆海道上空盘旋俯冲捕鱼。",
+      "distribution": "美国（堪萨斯州等）、加拿大",
+      "clade": "恐龙总目 · 兽脚亚目 · 鸟纲 · 扇尾类（近现代鸟类）",
+      "namedBy": "Marsh (1872)",
+      "typeSpecies": "dispar",
+      "intro": "鱼鸟是晚白垩世北美西部内陆海道上空翱翔的经典海鸟，翼展约 43 厘米，外形与生态习性极似现代海鸥或燕鸥。它拥有高度现代化的胸骨龙骨突与强劲飞行肌，却在尖细的鸟喙中保留了一排锋利小牙，曾被达尔文盛赞为进化论最有力的化石证据之一。",
+      "sources": [
+        {
+          "label": "Nature (2018): Complete Ichthyornis skull illuminates mosaic assembly of the avian head",
+          "url": "https://www.nature.com/articles/s41586-018-0053-y"
+        },
+        {
+          "label": "维基百科：鱼鸟",
+          "url": "https://zh.wikipedia.org/wiki/%E9%B1%BC%E9%B8%9F"
+        },
+        {
+          "label": "Wikipedia: Ichthyornis",
+          "url": "https://en.wikipedia.org/wiki/Ichthyornis"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "胸骨具高耸龙骨突，具备完全现代化的强劲振翅飞行能力；2018 年高精度三维头骨重建显示，其吻端最前方已演化出原始角质喙用于精准叼鱼，而颌部中后段仍生有锋利弯齿，完美定格了“恐龙齿颌向现代鸟喙过渡”的瞬间。",
+        "ecology": "成群栖息于晚白垩世北美内陆海的海岸与海岛，如同现代海鸥般贴海飞行捕食小型鱼类，与黄昏鸟、无齿翼龙、沧龙共享同一片古海。",
+        "discovery": "1870 年发现于美国堪萨斯州尼奥布拉拉白垩层，1872 年由马什命名；达尔文在 1880 年致马什的信中称鱼鸟与黄昏鸟的发现“是对过去二十年来进化论最有力的支持”。"
+      }
+    },
+    {
+      "id": "purgatorius-unio",
+      "nameZh": "普尔加托里猴",
+      "nameSci": "Purgatorius unio",
+      "aliases": [
+        "普尔加托里兽",
+        "炼狱猴"
+      ],
+      "era": "古近纪",
+      "eraDetail": "古新世早期，约 65.9–63 Ma",
+      "sizeText": "体长约 15 厘米（不含尾），重约 35–40 克",
+      "size": {
+        "lengthM": 0.15,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 0.037
+      },
+      "diet": "杂食",
+      "dietNote": "以树冠果实、嫩芽与昆虫为食。",
+      "distribution": "美国（蒙大拿州）",
+      "clade": "哺乳纲 · 灵长形类 · 更猴目（最早灵长类干群）",
+      "namedBy": "Van Valen & Sloan (1965)",
+      "typeSpecies": "unio",
+      "intro": "普尔加托里猴出现于恐龙灭绝后短短十余万年的古新世最早期（约 6590 万年前），体型仅如松鼠或老鼠般大小。它是目前已知最古老的灵长形类（干群灵长类）代表，其灵活的踝骨结构表明早在地球刚从白垩纪大灭绝复苏时，人类所在的灵长谱系便已率先登上重生的森林树冠。",
+      "sources": [
+        {
+          "label": "维基百科：普尔加托里猴",
+          "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E5%B0%94%E5%8A%A0%E6%89%98%E9%87%8C%E7%8C%B4"
+        },
+        {
+          "label": "Wikipedia: Purgatorius",
+          "url": "https://en.wikipedia.org/wiki/Purgatorius"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体长约 15 厘米，臼齿低冠圆钝，非常适于咀嚼果实与昆虫；2015 年确认的踝骨化石显示其足部具备大幅内翻外转的灵活抓握能力，是专职树栖攀爬的铁证。",
+        "ecology": "生活在古新世早期北美蒙大拿州迅速繁茂的亚热带被子植物雨林树冠层，在大型爬行类退场后的新生代黎明抢占树栖杂食生态位。",
+        "discovery": "1965 年依据美国蒙大拿州炼狱山（Purgatory Hill）出土的微小牙齿命名，属名直译即“炼狱兽/普尔加托里猴”，是灵长类起源研究的原点化石。"
+      }
+    },
+    {
+      "id": "moeritherium-lyonsi",
+      "nameZh": "始祖象",
+      "nameSci": "Moeritherium lyonsi",
+      "aliases": [
+        "莫湖兽"
+      ],
+      "era": "古近纪",
+      "eraDetail": "晚始新世，约 37–35 Ma（法尤姆洼地）",
+      "sizeText": "体长约 2.4–3 米，肩高约 0.7–1 米，重约 220–350 千克",
+      "size": {
+        "lengthM": 2.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 280
+      },
+      "diet": "植食",
+      "dietNote": "半水生植食动物，啃食沼泽水草与河岸嫩叶。",
+      "distribution": "埃及、利比亚、阿尔及利亚",
+      "clade": "哺乳纲 · 长鼻目 · 始祖象科",
+      "namedBy": "Andrews (1901)",
+      "typeSpecies": "lyonsi",
+      "intro": "始祖象生活于约 3700 万年前的北非埃及法尤姆河口沼泽，肩高不足 1 米、外形酷似矮胖的侏儒河马或貘。尽管它尚未演化出长鼻，仅拥有略微灵活的上唇与微微外露的门齿，但它保留了早期长鼻目的关键头骨特征，清晰勾勒出大象家族从半水生小兽起步的演化起点。",
+      "sources": [
+        {
+          "label": "维基百科：始祖象",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A7%8B%E7%A5%96%E8%B1%A1"
+        },
+        {
+          "label": "Wikipedia: Moeritherium",
+          "url": "https://en.wikipedia.org/wiki/Moeritherium"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯干修长低矮，四肢较短；头骨狭长，眼耳位置偏高利于水中潜伏换气；第二对上下门齿略微加长呈短獠牙雏形，尚无长象鼻，推测具类似貘类的宽厚肉质上唇。",
+        "ecology": "栖息于晚始新世北非温暖湿润的红树林河口与淡水湖沼，同位素分析证实它大部分时间泡在浅水中以水生植物与沼泽草本为食。",
+        "discovery": "1901 年由英国古生物学家安德鲁斯在埃及法尤姆盆地（古代莫里斯湖遗址，属名“莫里斯湖兽”由此而来）发掘命名。"
+      }
+    },
+    {
+      "id": "phiomia-serridens",
+      "nameZh": "菲欧米象",
+      "nameSci": "Phiomia serridens",
+      "aliases": [
+        "法尤姆象",
+        "渐新象（近亲）"
+      ],
+      "era": "古近纪",
+      "eraDetail": "晚始新世—早渐新世，约 37–30 Ma",
+      "sizeText": "体长约 2.5–3 米，肩高约 1.3–1.5 米，重约 600–800 千克",
+      "size": {
+        "lengthM": 2.8,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 700
+      },
+      "diet": "植食",
+      "dietNote": "以河岸灌木、树叶与草本植物为食。",
+      "distribution": "埃及、利比亚、阿曼",
+      "clade": "哺乳纲 · 长鼻目 · 菲欧米象科",
+      "namedBy": "Andrews & Beadnell (1902)",
+      "typeSpecies": "serridens",
+      "intro": "菲欧米象生活于早渐新世北非，肩高约 1.4 米，是比始祖象更进步、体型更大的早期长鼻类。它上下颌均已长出明显外伸的四根短象牙，其中下颌极度前伸呈铲状，并已初步演化出较短的肌肉质象鼻，成为此后嵌齿象、铲齿象乃至真象的重要过渡环节。",
+      "sources": [
+        {
+          "label": "维基百科：菲欧米象",
+          "url": "https://zh.wikipedia.org/wiki/%E8%8F%B2%E6%AC%A7%E7%B1%B3%E8%B1%A1"
+        },
+        {
+          "label": "Wikipedia: Phiomia",
+          "url": "https://en.wikipedia.org/wiki/Phiomia"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨较高且鼻孔向后退缩（显示已具备短小灵活的象鼻）；上颌具一对向下微弯的短象牙，下颌联合部显著拉长并生有一对扁平铲状下门齿，用于铲掘植物根茎或剥取树皮。",
+        "ecology": "成群活动于渐新世早期北非热带疏林与河岸湿地，利用短鼻与铲状下颌协同采食多样化陆生植物，适应了由半水生向全陆生巨兽的生态转型。",
+        "discovery": "1902 年由安德鲁斯与比德内尔命名于埃及法尤姆洼地，属名源自法尤姆的古希腊地名“Phiomia”。"
+      }
+    },
+    {
+      "id": "dorudon-atrox",
+      "nameZh": "矛齿鲸",
+      "nameSci": "Dorudon atrox",
+      "aliases": [
+        "剑齿鲸",
+        "凶猛矛齿鲸"
+      ],
+      "era": "古近纪",
+      "eraDetail": "晚始新世，约 40–33 Ma",
+      "sizeText": "体长约 4.5–5 米，重约 1–2 吨",
+      "size": {
+        "lengthM": 5.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 1500
+      },
+      "diet": "肉食",
+      "dietNote": "完全海生古鲸，捕食鱼类与软体动物。",
+      "distribution": "埃及、巴基斯坦、美国、新西兰",
+      "clade": "哺乳纲 · 鲸偶蹄目 · 古鲸亚目 · 龙王鲸科",
+      "namedBy": "Andrews (1906)",
+      "typeSpecies": "serratus",
+      "intro": "矛齿鲸是晚始新世全球暖海中最具代表性的中型全海生古鲸，体长约 5 米，与巨型龙王鲸同期共生于埃及“鲸鱼谷”。与细长如海蛇的龙王鲸相比，矛齿鲸体态更为紧凑接近现代鲸豚，学界普遍认为现代须鲸与齿鲸的共同祖先正是出自矛齿鲸这类古鲸之中。",
+      "sources": [
+        {
+          "label": "维基百科：矛齿鲸",
+          "url": "https://zh.wikipedia.org/wiki/%E7%9F%9B%E9%BD%BF%E9%B2%B8"
+        },
+        {
+          "label": "Wikipedia: Dorudon",
+          "url": "https://en.wikipedia.org/wiki/Dorudon"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体形流线紧凑，尾端具水平尾叶，前肢演化为宽大胸鳍；骨盆与后肢已完全脱离脊柱，仅在体表后方残留长约 10 厘米的微型后肢，完全丧失陆地行走能力；颊齿呈三角形带锯齿（“矛齿”由此得名）。",
+        "ecology": "集群游弋于晚始新世特提斯洋温暖浅海，以鱼群和头足类为食；化石证据表明巨型龙王鲸曾频繁捕食矛齿鲸的幼崽，头骨上留有清晰的龙王鲸咬痕。",
+        "discovery": "1906 年由安德鲁斯命名于埃及法尤姆鲸鱼谷（Wadi Al-Hitan，现为联合国教科文组织世界自然遗产），已发掘出包括幼体在内的多具近乎完整骨架。"
+      }
+    },
+    {
+      "id": "coryphodon-eocaenus",
+      "nameZh": "冠齿兽",
+      "nameSci": "Coryphodon eocaenus",
+      "aliases": [
+        "始新冠齿兽"
+      ],
+      "era": "古近纪",
+      "eraDetail": "晚古新世—中始新世，约 57–46 Ma",
+      "sizeText": "体长约 2.2–2.5 米，肩高约 1 米，重约 300–500 千克",
+      "size": {
+        "lengthM": 2.4,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 400
+      },
+      "diet": "植食",
+      "dietNote": "半水生大型植食哺乳动物，取食沼泽水草与林下嫩枝。",
+      "distribution": "英国、法国、美国、中国、蒙古",
+      "clade": "哺乳纲 · 全齿目 · 冠齿兽科",
+      "namedBy": "Owen (1845)",
+      "typeSpecies": "eocaenus",
+      "intro": "冠齿兽是古新世末期至早始新世横跨北美、欧洲与东亚（含中国）最繁盛的半水生大型植食哺乳动物，外形酷似一只长着獠牙的壮硕河马。它却以“全哺乳动物界脑体比最低”闻名——半吨重的身躯只配着一颗仅重约 90 克的核桃般大脑。",
+      "sources": [
+        {
+          "label": "维基百科：冠齿兽",
+          "url": "https://zh.wikipedia.org/wiki/%E5%86%A0%E9%BD%BF%E5%85%BD"
+        },
+        {
+          "label": "Wikipedia: Coryphodon",
+          "url": "https://en.wikipedia.org/wiki/Coryphodon"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体格敦实，四肢短粗呈半跖行，五趾具小蹄；上颌具一对粗壮锋利的犬齿（雄性显著大于雌性，呈现明显性二态），臼齿具横脊适合压碎多汁植物；脑腔极度狭小。",
+        "ecology": "生活于早始新世全球极热期（PETM）遍布北半球乃至北极圈的温暖沼泽与湿润森林，成群在浅水潭中泡澡啃食水草，凭借庞大体型与獠牙抵御早期肉齿目掠食者。",
+        "discovery": "1845 年由理查德·欧文依据英格兰伦敦黏土层标本命名，属名意为“尖峰之齿”，此后在北美怀俄明、加拿大北极埃尔斯米尔岛及中国多地均广泛出土。"
+      }
+    },
+    {
+      "id": "nimravus-brachyops",
+      "nameZh": "猎猫",
+      "nameSci": "Nimravus brachyops",
+      "aliases": [
+        "古猎猫",
+        "短面猎猫"
+      ],
+      "era": "古近纪",
+      "eraDetail": "早渐新世—早中新世，约 33.9–20.4 Ma",
+      "sizeText": "体长约 1.2–1.5 米，肩高约 60–70 厘米，重约 25–40 千克",
+      "size": {
+        "lengthM": 1.35,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 35
+      },
+      "diet": "肉食",
+      "dietNote": "伏击与追猎兼备的猫形食肉动物，捕食古马、鹿类与小型犀牛。",
+      "distribution": "美国、法国、蒙古",
+      "clade": "哺乳纲 · 食肉目 · 猫型亚目 · 猎猫科",
+      "namedBy": "Cope (1878 / 1879)",
+      "typeSpecies": "brachyops",
+      "intro": "猎猫是渐新世北美与欧亚大陆最具代表性的“伪剑齿猫”之一，体型与现代美洲豹或狞猫相仿。虽然它外形高度类似现代猫科动物，但实际上属于已完全灭绝的独立支系——猎猫科，完美演绎了食肉目中惊人的趋同演化。",
+      "sources": [
+        {
+          "label": "维基百科：猎猫",
+          "url": "https://zh.wikipedia.org/wiki/%E7%8C%8E%E7%8C%AB"
+        },
+        {
+          "label": "Wikipedia: Nimravus",
+          "url": "https://en.wikipedia.org/wiki/Nimravus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "躯干修长精悍，四肢较长显示出色的短程追逐能力，爪子仅能部分伸缩；上颌犬齿显著加长侧扁呈短剑状，咬合力强劲，听泡构造与真猫科存在明显解剖差异。",
+        "ecology": "活跃于渐新世北美与欧洲的稀树草原与林缘，常与同期其他猎猫（如始剑齿虎）发生激烈领地冲突——曾发现一块猎猫头骨上留有被另一只剑齿猎猫刺穿却最终愈合的惊人伤痕。",
+        "discovery": "1878 年由科普依据美国俄勒冈州约翰戴地层标本命名，属名“Nimravus”意为“祖先猎人”，是整个猎猫科的命名模式属。"
+      }
+    },
+    {
+      "id": "gomphotherium-angustidens",
+      "nameZh": "嵌齿象",
+      "nameSci": "Gomphotherium angustidens",
+      "aliases": [
+        "狭齿嵌齿象",
+        "四牙象"
+      ],
+      "era": "新近纪",
+      "eraDetail": "早—晚中新世，约 16–10 Ma",
+      "sizeText": "体长约 4–5 米，肩高约 2.5–3 米，重约 4–5 吨",
+      "size": {
+        "lengthM": 4.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 4500
+      },
+      "diet": "植食",
+      "dietNote": "兼食林木枝叶与草本植物，适应森林至疏林草原环境。",
+      "distribution": "法国、德国、美国、中国、肯尼亚",
+      "clade": "哺乳纲 · 长鼻目 · 嵌齿象科",
+      "namedBy": "Cuvier (1817) / Burmeister (1837)",
+      "typeSpecies": "angustidens",
+      "intro": "嵌齿象是中新世横跨欧亚、非洲与北美洲最成功的“四牙大象”，肩高约 2.5–3 米。它除了上颌一对微向下弯的象牙外，极度前伸的下颌末端还并排长着一对扁平下门齿，构成独特的四牙铲掘构造，是长鼻目向全球大扩散的超级先锋。",
+      "sources": [
+        {
+          "label": "维基百科：嵌齿象",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B5%8C%E9%BD%BF%E8%B1%A1"
+        },
+        {
+          "label": "Wikipedia: Gomphotherium",
+          "url": "https://en.wikipedia.org/wiki/Gomphotherium"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨低长，具四根象牙（上颌一对、下颌一对扁平铲齿）；臼齿呈圆锥乳突状（丘型齿），特别适合压碎树枝、嫩叶与坚果，象鼻长度略短于现代象。",
+        "ecology": "成群漫步于中新世温暖湿润的河岸林地与疏林沼泽，利用下颌铲齿挖掘块茎、剥离树皮，并用灵活象鼻卷取高处树叶。",
+        "discovery": "1817 年由古生物学奠基人居维叶首次描述，1837 年定名嵌齿象属；中国甘肃临夏盆地、云南等地亦出土过大量保存极佳的嵌齿象骨架。"
+      }
+    },
+    {
+      "id": "hipparion-prostylum",
+      "nameZh": "三趾马",
+      "nameSci": "Hipparion prostylum",
+      "aliases": [
+        "古三趾马"
+      ],
+      "era": "新近纪",
+      "eraDetail": "中中新世—更新世，约 11–2 Ma",
+      "sizeText": "体长约 1.8–2 米，肩高约 1.3–1.4 米，重约 150–250 千克",
+      "size": {
+        "lengthM": 1.9,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 200
+      },
+      "diet": "植食",
+      "dietNote": "高冠齿适应中新世晚期广泛扩张的禾本科草原，成群奔跑食草。",
+      "distribution": "欧洲、中国（保德/临夏）、非洲、北美",
+      "clade": "哺乳纲 · 奇蹄目 · 马科 · 三趾马族",
+      "namedBy": "de Christol (1832)",
+      "typeSpecies": "prostylum",
+      "intro": "三趾马是晚中新世席卷旧大陆草原的传奇奔跑者，肩高约 1.4 米，外观已与现代马十分接近。它每只脚仍保留三根脚趾，其中中央第三趾粗壮承重，两侧第二、四趾虽悬空却在急转弯与泥泞地面提供额外稳定支撑，在中国北方“三趾马红土”中留下了浩如烟海的化石群。",
+      "sources": [
+        {
+          "label": "维基百科：三趾马",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E8%B6%BE%E9%A9%AC"
+        },
+        {
+          "label": "Wikipedia: Hipparion",
+          "url": "https://en.wikipedia.org/wiki/Hipparion"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体型轻盈善跑，脸颊具深陷的眶前窝；颊齿高冠且釉质褶皱极其复杂，能高效研磨富含硅质的粗糙草原牧草；四肢细长，每足具三趾。",
+        "ecology": "成百上千匹结成大群驰骋于晚中新世欧亚与非洲广袤的稀树草原，是巨鬣狗、剑齿虎等顶级掠食者的主要猎物，也是“三趾马动物群”的核心标志物种。",
+        "discovery": "1832 年命名于法国；20 世纪初起，中国山西保德、甘肃临夏盆地发掘出闻名世界的晚中新世“三趾马动物群”红土化石层，成为旧大陆新近纪生物地层学的金标准。"
+      }
+    },
+    {
+      "id": "dinocrocuta-gigantea",
+      "nameZh": "巨鬣狗",
+      "nameSci": "Dinocrocuta gigantea",
+      "aliases": [
+        "恐鬣狗",
+        "巨型中鬣狗"
+      ],
+      "era": "新近纪",
+      "eraDetail": "晚中新世，约 10–7 Ma",
+      "sizeText": "体长约 1.9–2.1 米，肩高约 1.1–1.2 米，重约 200–380 千克",
+      "size": {
+        "lengthM": 2.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 280
+      },
+      "diet": "肉食",
+      "dietNote": "顶级碎骨掠食者，能猎杀大唇犀与三趾马并咬碎粗大骨骼。",
+      "distribution": "中国（甘肃、山西）、蒙古、欧亚多地",
+      "clade": "哺乳纲 · 食肉目 · 猫型亚目 · 中鬣狗科",
+      "namedBy": "Schlosser (1903)",
+      "typeSpecies": "gigantea",
+      "intro": "巨鬣狗是晚中新世欧亚大陆最具震撼力的顶级碎骨掠食者，体重可达 200–380 千克（堪比大型老虎或棕熊），化石尤以中国甘肃临夏盆地保存最为完整。尽管它外形酷似巨型斑鬣狗，但实际上属于与真鬣狗科平行演化的中鬣狗科，是晚中新世三趾马草原上连犀牛都要退避三舍的霸主。",
+      "sources": [
+        {
+          "label": "维基百科：巨鬣狗",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B7%A8%E9%AC%A3%E7%8B%97"
+        },
+        {
+          "label": "Wikipedia: Dinocrocuta",
+          "url": "https://en.wikipedia.org/wiki/Dinocrocuta"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨长达 40–43 厘米，矢状嵴极度高耸以附着恐怖的咬肌，前臼齿异常粗大圆锥状，专司咬碎大型猎物长骨吸食骨髓；前肢强健、肩高大于臀高，兼具强力扑杀与长途追踪耐力。",
+        "ecology": "活跃于晚中新世中国西北至欧亚大陆的稀树草原，临夏盆地出土的一具大唇犀头骨上曾发现被巨鬣狗咬碎后又奇迹愈合的齿痕，直接证明其具备主动捕猎大型犀牛的凶猛实力。",
+        "discovery": "1903 年由德国古生物学家施洛塞尔依据中国产出的化石标本命名，后经中科院古脊椎所邓涛等团队对临夏盆地完整头骨的深入研究，成为中国古哺乳动物学的一张响亮名片。"
+      }
+    },
+    {
+      "id": "stegodon-orientalis",
+      "nameZh": "东方剑齿象",
+      "nameSci": "Stegodon orientalis",
+      "aliases": [
+        "剑齿象",
+        "亚洲剑齿象"
+      ],
+      "era": "第四纪",
+      "eraDetail": "上新世—更新世，约 5–0.012 Ma（东方剑齿象主要繁盛于中—晚更新世）",
+      "sizeText": "体长约 5–6 米，肩高约 3–3.8 米，重约 6–10 吨",
+      "size": {
+        "lengthM": 5.5,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 8000
+      },
+      "diet": "植食",
+      "dietNote": "以亚热带森林竹叶、树枝与灌木为食。",
+      "distribution": "中国（四川、重庆、云南、华南）、东南亚",
+      "clade": "哺乳纲 · 长鼻目 · 剑齿象科",
+      "namedBy": "Owen (1870)",
+      "typeSpecies": "insignis",
+      "intro": "剑齿象（以中国华南经典种东方剑齿象为代表）是上新世至更新世横跨亚洲与非洲的大型长鼻类巨兽，部分巨型种肩高近 4 米，象牙长达 3 米且紧密并排前伸。在中国西南著名的“大熊猫—剑齿象动物群”中，它曾与大熊猫、步氏巨猿共享郁郁葱葱的亚热带竹林与山地雨林。",
+      "sources": [
+        {
+          "label": "维基百科：剑齿象",
+          "url": "https://zh.wikipedia.org/wiki/%E5%89%91%E9%BD%BF%E8%B1%A1"
+        },
+        {
+          "label": "Wikipedia: Stegodon",
+          "url": "https://en.wikipedia.org/wiki/Stegodon"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "一对巨大象牙基部靠得极近，以致象鼻只能搭在象牙上方或侧面；臼齿由多道高耸整齐的屋脊状齿脊组成（形如剑刃，“剑齿象”由此得名），既能切割木本枝叶也能咀嚼较粗草料。",
+        "ecology": "成群漫步于东亚与东南亚温暖湿润的亚热带山地森林与河谷，与大熊猫同域共生；在东南亚部分海岛（如弗洛勒斯岛）还曾演化出肩高仅 1 米出头的侏儒剑齿象。",
+        "discovery": "1870 年由理查德·欧文依据中国重庆万县出土的标本命名东方剑齿象，是中国更新世南方洞穴与裂隙堆积中最具标志性的大型哺乳动物化石。"
+      }
+    },
+    {
+      "id": "australopithecus-afarensis",
+      "nameZh": "阿法南方古猿",
+      "nameSci": "Australopithecus afarensis",
+      "aliases": [
+        "南方古猿",
+        "露西（Lucy）"
+      ],
+      "era": "新近纪",
+      "eraDetail": "上新世，约 3.9–2.9 Ma",
+      "sizeText": "身高约 1.05–1.5 米，重约 29–45 千克",
+      "size": {
+        "lengthM": 1.3,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 38
+      },
+      "diet": "杂食",
+      "dietNote": "以植物果实、块茎、种子为主，兼食昆虫与少量小型动物。",
+      "distribution": "埃塞俄比亚、坦桑尼亚、肯尼亚",
+      "clade": "哺乳纲 · 灵长目 · 人科 · 南方古猿属",
+      "namedBy": "Johanson, White & Coppens (1978)",
+      "typeSpecies": "africanus",
+      "intro": "阿法南方古猿生活于距今约 390–290 万年前的东非上新世草原与疏林，其中最具传奇色彩的标本便是 1974 年出土于埃塞俄比亚的“露西”（Lucy）。坦桑尼亚莱托利火山灰中保存的清晰双足脚印与露西的骨盆骨架共同证实：人类祖先早在脑容量大幅扩张之前，便已稳健地迈开了直立行走的步伐。",
+      "sources": [
+        {
+          "label": "维基百科：阿法南方古猿",
+          "url": "https://zh.wikipedia.org/wiki/%E9%98%BF%E6%B3%95%E5%8D%97%E6%96%B9%E5%8F%A4%E7%8C%BF"
+        },
+        {
+          "label": "Wikipedia: Australopithecus afarensis",
+          "url": "https://en.wikipedia.org/wiki/Australopithecus%20afarensis"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "身高约 1.05–1.5 米，脑容量约 380–500 毫升（接近黑猩猩）；骨盆短宽、股骨向膝部内倾且大脚趾与其他四趾并行，完全适应习惯性双足直立行走；同时保留了较长上肢与微弯指骨，仍善攀爬树木避险。",
+        "ecology": "以小型群体活动于东非裂谷带疏林草原与湖岸林地，白天在地面直立觅食果实、草籽与地下块茎，夜间可能攀上高树筑巢以躲避剑齿猫与大型鬣狗。",
+        "discovery": "1974 年由唐纳德·约翰逊团队在埃塞俄比亚阿法尔洼地哈达尔地区发现完成度约 40% 的雌性骨架（昵称“露西”），1978 年正式确立种名，成为人类起源史上最家喻户晓的化石丰碑。"
+      }
+    },
+    {
+      "id": "panthera-spelaea",
+      "nameZh": "洞狮",
+      "nameSci": "Panthera spelaea",
+      "aliases": [
+        "欧亚洞狮",
+        "冰河狮"
+      ],
+      "era": "第四纪",
+      "eraDetail": "中—晚更新世，约 0.6–0.014 Ma",
+      "sizeText": "体长约 2–2.2 米（不含尾），肩高约 1.1–1.2 米，重约 200–350 千克",
+      "size": {
+        "lengthM": 2.2,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 260
+      },
+      "diet": "肉食",
+      "dietNote": "冰期欧亚苔原顶级掠食者，捕食驯鹿、野马、洞熊幼崽与野牛。",
+      "distribution": "欧洲、俄罗斯（西伯利亚）、阿拉斯加",
+      "clade": "哺乳纲 · 食肉目 · 猫科 · 豹属",
+      "namedBy": "Goldfuss (1810)",
+      "typeSpecies": "leo",
+      "intro": "洞狮（欧亚洞狮）是更新世冰期纵横欧洲、西伯利亚乃至阿拉斯加的巨型猛兽，体型比现代非洲狮大出约 10%–15%。法国肖维岩洞的旧石器时代壁画与西伯利亚永久冻土中冰封的幼崽木乃伊清晰告诉我们：雄性洞狮几乎没有浓密鬃毛，身披厚实浅黄灰冬毛以抵御猛犸草原的严寒。",
+      "sources": [
+        {
+          "label": "维基百科：洞狮",
+          "url": "https://zh.wikipedia.org/wiki/%E6%B4%9E%E7%8B%AE"
+        },
+        {
+          "label": "Wikipedia: Panthera spelaea",
+          "url": "https://en.wikipedia.org/wiki/Panthera%20spelaea"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "骨骼强壮，体型硕大；据旧石器洞穴壁画与冻土幼狮实证，洞狮毛色偏灰黄且缺乏现代雄狮般的厚重颈鬃，仅颈部略具短毛，尾端带黑色毛簇，耳廓圆小以减少热量散失。",
+        "ecology": "成小群或独行巡猎于广袤的猛犸草原，以驯鹿、野马和草原野牛为主食，并常冒险进入洞熊冬眠洞穴捕猎或争抢庇护所，因而大量化石留存于欧洲石灰岩洞穴中。",
+        "discovery": "1810 年由德国学者戈德富斯命名于巴伐利亚洞穴；2015–2018 年雅库特冻土先后出土了保存毛发与胡须的冰封洞狮幼崽（如“斯巴达”），令现代人类得以直视三万年前冰期雄狮的真实容颜。"
+      }
+    },
+    {
+      "id": "ursus-spelaeus",
+      "nameZh": "洞熊",
+      "nameSci": "Ursus spelaeus",
+      "aliases": [
+        "欧洲洞熊"
+      ],
+      "era": "第四纪",
+      "eraDetail": "晚更新世，约 0.13–0.024 Ma",
+      "sizeText": "体长约 2.5–3 米，肩高约 1.3–1.5 米，重约 400–800 千克",
+      "size": {
+        "lengthM": 2.8,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 550
+      },
+      "diet": "植食",
+      "dietNote": "骨胶原氮同位素分析证实其为高度偏植食的大型熊类。",
+      "distribution": "欧洲、高加索、乌拉尔山脉",
+      "clade": "哺乳纲 · 食肉目 · 熊科 · 熊属",
+      "namedBy": "Rosenmüller (1794)",
+      "typeSpecies": "arctos",
+      "intro": "洞熊是晚更新世欧洲喀斯特山地最庞大壮硕的熊类，成年雄性站立身高可达 3 米、体重逾 500 千克。尽管它身材如重型坦克般令人生畏，但骨骼稳定同位素研究却揭露了惊人反差——洞熊几乎是纯粹的素食者，每年冬季深入欧洲岩洞冬眠，留下了数以十万计的骨骼遗存。",
+      "sources": [
+        {
+          "label": "维基百科：洞熊",
+          "url": "https://zh.wikipedia.org/wiki/%E6%B4%9E%E7%86%8A"
+        },
+        {
+          "label": "Wikipedia: Ursus spelaeus",
+          "url": "https://en.wikipedia.org/wiki/Ursus%20spelaeus"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "头骨额部异常高耸陡峭（呈明显台阶状额头），缺乏前臼齿而臼齿宽大平坦，高度特化用于研磨植物纤维；四肢骨骼粗短厚重，爪子强壮。",
+        "ecology": "栖息于欧洲山地森林与草甸，春夏季海量采食草本、浆果与嫩叶积蓄脂肪，冬季进入恒温石灰岩洞穴漫长冬眠；约 2.4 万年前在末次盛冰期严寒导致的植物锐减与人类洞穴竞争双重打击下走向灭绝。",
+        "discovery": "1794 年由罗森米勒依据德国洞穴标本正式命名，中世纪欧洲人曾误将其巨大头骨当作“真龙遗骸”；奥地利龙洞（Drachenhöhle）等遗址出土了超过数万具个体骨骼。"
+      }
+    },
+    {
+      "id": "panthera-atrox",
+      "nameZh": "美洲拟狮",
+      "nameSci": "Panthera atrox",
+      "aliases": [
+        "美洲洞狮",
+        "残暴狮"
+      ],
+      "era": "第四纪",
+      "eraDetail": "晚更新世，约 0.34–0.011 Ma",
+      "sizeText": "体长约 2.3–2.5 米（不含尾），肩高约 1.25 米，重约 300–430 千克",
+      "size": {
+        "lengthM": 2.4,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 360
+      },
+      "diet": "肉食",
+      "dietNote": "北美冰期顶级大型猫科掠食者，捕食野牛、野马、骆驼与幼年猛犸。",
+      "distribution": "美国（加州拉布雷亚沥青坑等）、加拿大、墨西哥",
+      "clade": "哺乳纲 · 食肉目 · 猫科 · 豹属",
+      "namedBy": "Leidy (1853)",
+      "typeSpecies": "leo",
+      "intro": "美洲拟狮（美洲洞狮）是地球有史以来体型最庞大的猫科动物之一，体重可达 350–430 千克，比现代非洲狮重出约 25%–30%。它活跃于晚更新世北美洲开阔草原，凭借比刃齿虎更修长的四肢与更大的大脑，在拉布雷亚沥青坑等冰期生态系统中扮演着高速奔袭的绝对霸主。",
+      "sources": [
+        {
+          "label": "维基百科：美洲拟狮",
+          "url": "https://zh.wikipedia.org/wiki/%E7%BE%8E%E6%B4%B2%E6%8B%9F%E7%8B%AE"
+        },
+        {
+          "label": "Wikipedia: American lion",
+          "url": "https://en.wikipedia.org/wiki/American%20lion"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "四肢明显比现代狮与刃齿虎更修长，赋予极强的开阔地冲刺速度；脑容量在大型豹属中比例偏大，提示其具备高度发达的协作狩猎与环境判断力。",
+        "ecology": "活跃于晚更新世北美疏林草原与河谷，避开刃齿虎常出没的密林与沥青陷阱（因此拉布雷亚沥青坑中其化石数量远少于刃齿虎，也侧面印证了其谨慎机敏），约 1.1 万年前随北美巨兽群一同灭绝。",
+        "discovery": "1853 年由约瑟夫·莱迪依据密西西比州标本命名，种名意为“残酷的/可怖的”；现代古 DNA 研究证实它是欧亚洞狮经白令陆桥进入北美后独立演化的姊妹种。"
+      }
+    },
+    {
+      "id": "thylacinus-cynocephalus",
+      "nameZh": "袋狼",
+      "nameSci": "Thylacinus cynocephalus",
+      "aliases": [
+        "塔斯马尼亚虎",
+        "塔斯马尼亚狼"
+      ],
+      "era": "第四纪",
+      "eraDetail": "更新世—全新世（1936 年灭绝）",
+      "sizeText": "体长约 1–1.3 米（不含尾），肩高约 60 厘米，重约 20–30 千克",
+      "size": {
+        "lengthM": 1.2,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 25
+      },
+      "diet": "肉食",
+      "dietNote": "夜行或晨昏活动的顶级有袋掠食者，捕食袋鼠、小袋鼠与鸟类。",
+      "distribution": "澳大利亚（塔斯马尼亚岛、大陆）、新几内亚",
+      "clade": "哺乳纲 · 后兽下纲（有袋类） · 袋鼬目 · 袋狼科",
+      "namedBy": "Harris (1808)",
+      "typeSpecies": "cynocephalus",
+      "intro": "袋狼（塔斯马尼亚虎）是近代已知体型最大的肉食性有袋动物，体态与头骨高度趋同于犬科灰狼，背部却披着如老虎般醒目的深色横纹。随着欧洲殖民者在塔斯马尼亚岛的大规模悬赏捕杀，最后一只已知个体“本杰明”于 1936 年在霍巴特动物园孤寂离世，成为人类世物种灭绝最令人痛心的警示象征。",
+      "sources": [
+        {
+          "label": "维基百科：袋狼",
+          "url": "https://zh.wikipedia.org/wiki/%E8%A2%8B%E7%8B%BC"
+        },
+        {
+          "label": "Wikipedia: Thylacine",
+          "url": "https://en.wikipedia.org/wiki/Thylacine"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "外形酷似短毛猎犬，背部至尾根具 13–21 条深褐色横纹；下颌张角惊人，可达约 80 度；雌性腹部具向后开口的育儿袋，尾部基部粗硬，行进时步态略显僵硬。",
+        "ecology": "曾广泛分布于澳大利亚大陆与新几内亚，约 2000–3000 年前因澳洲野犬竞争在大陆绝迹，仅退守塔斯马尼亚岛林地与草甸，以耐心尾随与伏击方式捕食沙袋鼠和小型有袋类。",
+        "discovery": "1808 年由哈里斯正式命名，存世有珍贵的黑白电影影像、标本与完整基因组测序数据，近年更成为合成生物学去灭绝讨论的焦点物种。"
+      }
+    },
+    {
+      "id": "raphus-cucullatus",
+      "nameZh": "渡渡鸟",
+      "nameSci": "Raphus cucullatus",
+      "aliases": [
+        "愚鸠",
+        "毛里求斯渡渡鸟"
+      ],
+      "era": "第四纪",
+      "eraDetail": "全新世（约 1662–1690 年间灭绝）",
+      "sizeText": "高约 1 米，重约 10–18 千克",
+      "size": {
+        "lengthM": 1.0,
+        "source": "维基百科与同行评议古生物文献",
+        "massKg": 14
+      },
+      "diet": "植食",
+      "dietNote": "以毛里求斯森林落地果实、坚果、种子及少量软体动物为食。",
+      "distribution": "毛里求斯",
+      "clade": "鸟纲 · 鸽形目 · 鸠鸽科",
+      "namedBy": "Linnaeus (1758)",
+      "typeSpecies": "cucullatus",
+      "intro": "渡渡鸟是印度洋毛里求斯岛特有的一种大型不会飞的鸽形目巨鸟，身高约 1 米、体重约 10–18 千克。因长期生活在无陆地哺乳类天敌的孤岛上，它彻底失去了飞行能力与对人类的警惕；自 1598 年被荷兰水手首次记录后，在短短不足百年内因人类捕猎与外来猪、鼠破坏巢穴而彻底灭绝，成为全球最著名的灭绝物种代名词。",
+      "sources": [
+        {
+          "label": "维基百科：渡渡鸟",
+          "url": "https://zh.wikipedia.org/wiki/%E6%B8%A1%E6%B8%A1%E9%B8%9F"
+        },
+        {
+          "label": "Wikipedia: Dodo",
+          "url": "https://en.wikipedia.org/wiki/Dodo"
+        }
+      ],
+      "typeSpeciesNote": "",
+      "details": {
+        "anatomy": "体态敦实但并不像早期油画那样极度臃肿（现代骨骼复原显示其站姿挺拔敏捷）；双翼极度退化，尾端具一簇卷曲浅色尾羽；喙部粗大长达 23 厘米且末端带锐利弯钩，适合啄开坚硬果壳与自卫。",
+        "ecology": "栖息于毛里求斯岛沿海较干旱的森林地带，以大颅榄树等原生树木的果实和种子为主食，并吞食砂石入砂囊辅助研磨；每次仅在地面简陋巢穴产一枚蛋，极易受入侵猪、猴与黑鼠毁灭。",
+        "discovery": "1598 年首次由荷兰探险队记录，1758 年林奈在《自然系统》中正式定名；牛津大学自然史博物馆珍藏着全球唯一保存有软组织的渡渡鸟头部与足部标本。"
+      }
     }
   ]
 }

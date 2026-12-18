@@ -209,7 +209,7 @@ export function SpeciesPosterButton({ id }: { id: string }) {
 
         ctx.fillStyle = muted;
         ctx.font = '500 20px "Noto Sans SC", sans-serif';
-        ctx.fillText("古生物百科 · 256 种跨时代自然史图鉴", 60, H - 56);
+        ctx.fillText("古生物百科 · 347 种跨时代自然史图鉴", 60, H - 56);
         const domain = "dinosaur-encyclopedia.pages.dev";
         const dw = ctx.measureText(domain).width;
         ctx.fillText(domain, W - 60 - dw, H - 56);

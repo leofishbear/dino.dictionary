@@ -3,7 +3,7 @@ import { EvolutionTreeView } from "@/components/EvolutionTreeView";
 
 export const metadata: Metadata = {
   title: "生命演化树",
-  description: "按演化谱系逐层展开浏览 347 种跨时代古生物的亲缘关系与进化脉络。",
+  description: "按演化谱系逐层展开浏览 573 种跨时代古生物的亲缘关系与进化脉络。",
 };
 
 export default function TreePage() {

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { orderedSpecies } from "@/lib/catalog";
+import { displayNameById, useLang } from "@/lib/i18n";
 
 type Neighbor = {
   id: string;
@@ -18,6 +19,7 @@ export function SpeciesMobilePager({
   prev: Neighbor | null;
   next: Neighbor | null;
 }) {
+  const { lang, isEn } = useLang();
   const router = useRouter();
 
   function goRandom() {
@@ -30,31 +32,39 @@ export function SpeciesMobilePager({
     router.push(`/species/${picked.id}`);
   }
 
+  const prevLabel = prev ? displayNameById(prev.id, prev.nameZh, lang) : "";
+  const nextLabel = next ? displayNameById(next.id, next.nameZh, lang) : "";
+
   return (
-    <nav className="species-mobile-pager" aria-label="快速翻阅词条">
+    <nav className="species-mobile-pager" aria-label={isEn ? "Quick browse" : "快速翻阅词条"}>
       {prev ? (
-        <Link className="smp-btn smp-prev" href={`/species/${prev.id}`} title={prev.nameZh}>
+        <Link className="smp-btn smp-prev" href={`/species/${prev.id}`} title={prevLabel}>
           <span aria-hidden="true">←</span>
-          <span className="smp-label">{prev.nameZh}</span>
+          <span className="smp-label">{prevLabel}</span>
         </Link>
       ) : (
         <span className="smp-btn smp-disabled" aria-disabled="true">
-          ← 首条
+          {isEn ? "← First" : "← 首条"}
         </span>
       )}
 
-      <button type="button" className="smp-btn smp-random" onClick={goRandom} aria-label="随机翻阅下一个古生物">
-        随机翻阅
+      <button
+        type="button"
+        className="smp-btn smp-random"
+        onClick={goRandom}
+        aria-label={isEn ? "Open a random species" : "随机翻阅下一个古生物"}
+      >
+        {isEn ? "Random" : "随机翻阅"}
       </button>
 
       {next ? (
-        <Link className="smp-btn smp-next" href={`/species/${next.id}`} title={next.nameZh}>
-          <span className="smp-label">{next.nameZh}</span>
+        <Link className="smp-btn smp-next" href={`/species/${next.id}`} title={nextLabel}>
+          <span className="smp-label">{nextLabel}</span>
           <span aria-hidden="true">→</span>
         </Link>
       ) : (
         <span className="smp-btn smp-disabled" aria-disabled="true">
-          末条 →
+          {isEn ? "Last →" : "末条 →"}
         </span>
       )}
     </nav>

@@ -3,6 +3,15 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { orderedSpecies, speciesGroup, type Species } from "@/lib/catalog";
+import {
+  displayDiet,
+  displayDistribution,
+  displayEra,
+  displayName,
+  displaySizeText,
+  useLang,
+} from "@/lib/i18n";
+import { hasGeneratedPlate } from "@/lib/platedIds";
 
 type Question = {
   target: Species;
@@ -13,10 +22,13 @@ type QuizMedia = "scene" | "plate" | "skeleton";
 const BEST_STREAK_KEY = "paleo-quiz-best-streak";
 
 function makeQuestion(excludeId?: string): Question {
-  const pool = excludeId ? orderedSpecies.filter((s) => s.id !== excludeId) : orderedSpecies;
+  const platedPool = orderedSpecies.filter((s) => hasGeneratedPlate(s.id));
+  const pool = excludeId ? platedPool.filter((s) => s.id !== excludeId) : platedPool;
   const target = pool[Math.floor(Math.random() * pool.length)];
   const sameGroup = orderedSpecies.filter(
-    (s) => s.id !== target.id && speciesGroup(s.clade, s.nameZh) === speciesGroup(target.clade, target.nameZh),
+    (s) =>
+      s.id !== target.id &&
+      speciesGroup(s.clade, s.nameZh) === speciesGroup(target.clade, target.nameZh),
   );
   const distractors: Species[] = [];
   const candidates = [...sameGroup, ...orderedSpecies.filter((s) => s.id !== target.id)];
@@ -34,6 +46,7 @@ function makeQuestion(excludeId?: string): Question {
 }
 
 export function QuizView() {
+  const { lang, isEn } = useLang();
   const [q, setQ] = useState<Question | null>(null);
   const [media, setMedia] = useState<QuizMedia>("scene");
   const [pickedId, setPickedId] = useState<string | null>(null);
@@ -107,27 +120,35 @@ export function QuizView() {
   if (!q) return null;
 
   const isCorrect = pickedId === q.target.id;
+  const targetName = displayName(q.target, lang);
+  const targetSize = displaySizeText(q.target, lang);
 
   return (
     <article>
-      <p className="kicker">图鉴 · 测验</p>
-      <h1>看图猜古生物</h1>
+      <p className="kicker">{isEn ? "ATLAS · QUIZ" : "图鉴 · 测验"}</p>
+      <h1>{isEn ? "Guess the Prehistoric Species" : "看图猜古生物"}</h1>
       <p className="deck">
-        从 {orderedSpecies.length} 种古生物图版中随机抽题，可自由切换「猜生态图」「猜侧视图」或「猜骨骼图」，支持键盘 1–4 键作答与回车切题。
+        {isEn
+          ? `Identify species drawn randomly from all ${orderedSpecies.length} entries. Switch between Life Scene, Lateral Plate, or Skeleton mode. Keys 1–4 answer; Enter advances.`
+          : `从 ${orderedSpecies.length} 种古生物图版中随机抽题，可自由切换「猜生态图」「猜侧视图」或「猜骨骼图」，支持键盘 1–4 键作答与回车切题。`}
       </p>
 
       <div className="quiz-stats">
-        <span>答对：{score} / {total}</span>
-        <span>连胜：{streak}</span>
-        {bestStreak > 0 ? <span>最高连胜：{bestStreak}</span> : null}
-        <div className="view-switch" role="group" aria-label="切换题目图版模式">
+        <span>
+          {isEn ? `Score: ${score} / ${total}` : `答对：${score} / ${total}`}
+        </span>
+        <span>{isEn ? `Streak: ${streak}` : `连胜：${streak}`}</span>
+        {bestStreak > 0 ? (
+          <span>{isEn ? `Best: ${bestStreak}` : `最高连胜：${bestStreak}`}</span>
+        ) : null}
+        <div className="view-switch" role="group" aria-label={isEn ? "Quiz plate mode" : "切换题目图版模式"}>
           <button
             type="button"
             className="view-btn"
             aria-pressed={media === "scene"}
             onClick={() => setMedia("scene")}
           >
-            猜生态图
+            {isEn ? "Scene" : "猜生态图"}
           </button>
           <button
             type="button"
@@ -135,7 +156,7 @@ export function QuizView() {
             aria-pressed={media === "plate"}
             onClick={() => setMedia("plate")}
           >
-            猜侧视图
+            {isEn ? "Plate" : "猜侧视图"}
           </button>
           <button
             type="button"
@@ -143,21 +164,36 @@ export function QuizView() {
             aria-pressed={media === "skeleton"}
             onClick={() => setMedia("skeleton")}
           >
-            猜骨骼图
+            {isEn ? "Skeleton" : "猜骨骼图"}
           </button>
         </div>
-        <button type="button" className="quick-btn" onClick={() => setShowHint(true)} disabled={showHint || answered}>
-          {showHint ? `${q.target.era} · ${q.target.diet} · ${q.target.distribution}` : "显示时代与分布提示"}
+        <button
+          type="button"
+          className="quick-btn"
+          onClick={() => setShowHint(true)}
+          disabled={showHint || answered}
+        >
+          {showHint
+            ? `${displayEra(q.target.era, lang)} · ${displayDiet(q.target.diet, lang)} · ${displayDistribution(q.target, lang)}`
+            : isEn
+              ? "Show Period & Region Hint"
+              : "显示时代与分布提示"}
         </button>
       </div>
 
       <div className="quiz-stage">
         <div className="quiz-plate">
           <img
-            src={media === "scene" ? `/scenes/${q.target.id}.jpg` : media === "skeleton" ? `/skeletons/${q.target.id}.jpg` : `/plates/${q.target.id}.jpg`}
+            src={
+              media === "scene"
+                ? `/scenes/${q.target.id}.jpg`
+                : media === "skeleton"
+                  ? `/skeletons/${q.target.id}.jpg`
+                  : `/plates/${q.target.id}.jpg`
+            }
             width={1280}
             height={720}
-            alt="待辨认的古生物图版"
+            alt={isEn ? "Prehistoric species to identify" : "待辨认的古生物图版"}
           />
         </div>
 
@@ -178,7 +214,7 @@ export function QuizView() {
               >
                 <span className="quiz-opt-zh">
                   <span className="quiz-opt-key">{idx + 1}</span>
-                  {opt.nameZh}
+                  {displayName(opt, lang)}
                 </span>
                 <span className="quiz-opt-sci" lang="la">
                   {opt.nameSci}
@@ -191,17 +227,30 @@ export function QuizView() {
         {answered ? (
           <div className="quiz-feedback">
             <p>
-              <strong>{isCorrect ? "答对了！" : `正确答案是：${q.target.nameZh}`}</strong>
+              <strong>
+                {isCorrect
+                  ? isEn
+                    ? "Correct!"
+                    : "答对了！"
+                  : isEn
+                    ? `Correct answer: ${targetName}`
+                    : `正确答案是：${q.target.nameZh}`}
+              </strong>
               {" — "}
-              {q.target.era} · {q.target.diet} · {q.target.distribution}
-              {q.target.sizeText ? ` · ${q.target.sizeText}` : ""}
+              {displayEra(q.target.era, lang)} · {displayDiet(q.target.diet, lang)} ·{" "}
+              {displayDistribution(q.target, lang)}
+              {targetSize ? ` · ${targetSize}` : ""}
             </p>
             <div className="quiz-feedback-actions">
               <Link className="btn-secondary" href={`/species/${q.target.id}`}>
-                查看词条详情
+                {isEn ? "View Species Entry" : "查看词条详情"}
               </Link>
-              <button type="button" className="btn-primary" onClick={() => nextQuestion(q.target.id)}>
-                下一题（Enter）→
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => nextQuestion(q.target.id)}
+              >
+                {isEn ? "Next Question (Enter) →" : "下一题（Enter）→"}
               </button>
             </div>
           </div>

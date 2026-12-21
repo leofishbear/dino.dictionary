@@ -21,19 +21,39 @@ import {
   type Species,
 } from "@/lib/catalog";
 import {
+  displayDiet,
+  displayDistribution,
+  displayEra,
+  displayGroup,
+  displayIntro,
+  displayName,
+  displayRegion,
+  filterSpeciesBilingual,
+  useLang,
+  type Lang,
+} from "@/lib/i18n";
+import {
   blankFilters,
-  filterSpecies,
   filtersActive,
   hrefFor,
   type Filters,
 } from "@/lib/search";
 import { useCollectionState } from "@/lib/userState";
+import { SpecimenPlaceholder } from "@/components/SpecimenPlaceholder";
 
 type ViewMode = "list" | "gallery";
-type SortMode = "era" | "size" | "name";
 type CardMedia = "scene" | "plate" | "skeleton";
+type SortMode = "era" | "size" | "name";
 
-const QUICK_QUERIES = ["霸王龙", "奇虾", "风神翼龙", "沧龙", "巨齿鲨", "猛犸象"] as const;
+const QUICK_QUERIES_ZH = ["霸王龙", "奇虾", "风神翼龙", "沧龙", "巨齿鲨", "猛犸象"] as const;
+const QUICK_QUERIES_EN = [
+  "Tyrannosaurus",
+  "Anomalocaris",
+  "Quetzalcoatlus",
+  "Mosasaurus",
+  "Megalodon",
+  "Mammoth",
+] as const;
 const TOP_REGION_COUNT = 6;
 
 function plateSrc(id: string): string {
@@ -92,35 +112,54 @@ function SpeciesRow({
   isFav,
   isRead,
   cardMedia,
+  lang,
 }: {
   item: Species;
   plated: boolean;
   isFav: boolean;
   isRead: boolean;
   cardMedia: CardMedia;
+  lang: Lang;
 }) {
+  const isEn = lang === "en";
   const no = displayNoById.get(item.id) ?? item.catalogNo;
+  const title = displayName(item, lang);
   return (
     <li>
       <Link className="row" href={`/species/${item.id}`}>
         <span className="no">{no}</span>
         <span className="row-copy">
           <span className="zh">
-            {item.nameZh}
-            {isFav ? <span className="mark-fav" title="已收藏"> ★</span> : null}
-            {isRead && !isFav ? <span className="mark-read" title="已阅"> ·</span> : null}
+            {title}
+            {isFav ? (
+              <span className="mark-fav" title={isEn ? "Saved" : "已收藏"}>
+                {" "}★
+              </span>
+            ) : null}
+            {isRead && !isFav ? (
+              <span className="mark-read" title={isEn ? "Viewed" : "已阅"}>
+                {" "}·
+              </span>
+            ) : null}
           </span>
           <span className="sci" lang="la">
             {item.nameSci}
           </span>
           <span className="meta">
-            {item.era} · {item.diet} · {item.distribution}
+            {displayEra(item.era, lang)} · {displayDiet(item.diet, lang)} ·{" "}
+            {displayDistribution(item, lang)}
           </span>
         </span>
         {plated ? (
           <span className="thumbslot" aria-hidden="true">
             <img
-              src={cardMedia === "scene" ? sceneThumbSrc(item.id) : cardMedia === "skeleton" ? skeletonThumbSrc(item.id) : thumbSrc(item.id)}
+              src={
+                cardMedia === "scene"
+                  ? sceneThumbSrc(item.id)
+                  : cardMedia === "skeleton"
+                    ? skeletonThumbSrc(item.id)
+                    : thumbSrc(item.id)
+              }
               alt=""
               loading="lazy"
               decoding="async"
@@ -134,7 +173,9 @@ function SpeciesRow({
             />
           </span>
         ) : (
-          <span className="thumbslot thumbslot-empty" aria-hidden="true" />
+          <span className="thumbslot thumbslot-empty" aria-hidden="true">
+            <SpecimenPlaceholder variant="compact" nameZh={title} catalogNo={no} />
+          </span>
         )}
       </Link>
     </li>
@@ -146,21 +187,31 @@ function SpeciesCard({
   plated,
   isFav,
   cardMedia,
+  lang,
 }: {
   item: Species;
   plated: boolean;
   isFav: boolean;
   cardMedia: CardMedia;
+  lang: Lang;
 }) {
+  const isEn = lang === "en";
   const no = displayNoById.get(item.id) ?? item.catalogNo;
   const len = parseLengthMeters(item.sizeText);
+  const title = displayName(item, lang);
   return (
     <li>
       <Link className="plate-card" data-era={item.era} href={`/species/${item.id}`}>
         <div className="plate-card-media" aria-hidden="true">
           {plated ? (
             <img
-              src={cardMedia === "scene" ? sceneThumbSrc(item.id) : cardMedia === "skeleton" ? skeletonThumbSrc(item.id) : thumbSrc(item.id)}
+              src={
+                cardMedia === "scene"
+                  ? sceneThumbSrc(item.id)
+                  : cardMedia === "skeleton"
+                    ? skeletonThumbSrc(item.id)
+                    : thumbSrc(item.id)
+              }
               alt=""
               loading="lazy"
               decoding="async"
@@ -173,19 +224,34 @@ function SpeciesCard({
               }}
             />
           ) : (
-            <div className="plate-card-empty">配图待补</div>
+            <SpecimenPlaceholder
+              variant="card"
+              nameZh={title}
+              nameSci={item.nameSci}
+              era={item.era}
+              catalogNo={no}
+            />
           )}
           <span className="plate-card-no">{no}</span>
-          {isFav ? <span className="plate-card-fav" aria-label="已收藏">★</span> : null}
-          {len !== null ? <span className="plate-card-len">约 {formatLengthLabel(len)}</span> : null}
+          {isFav ? (
+            <span className="plate-card-fav" aria-label={isEn ? "Saved" : "已收藏"}>
+              ★
+            </span>
+          ) : null}
+          {len !== null ? (
+            <span className="plate-card-len">
+              {isEn ? `~${formatLengthLabel(len)}` : `约 ${formatLengthLabel(len)}`}
+            </span>
+          ) : null}
         </div>
         <div className="plate-card-body">
-          <span className="zh">{item.nameZh}</span>
+          <span className="zh">{title}</span>
           <span className="sci" lang="la">
             {item.nameSci}
           </span>
           <span className="meta">
-            {item.era} · {item.diet} · {item.distribution}
+            {displayEra(item.era, lang)} · {displayDiet(item.diet, lang)} ·{" "}
+            {displayDistribution(item, lang)}
           </span>
         </div>
       </Link>
@@ -206,6 +272,7 @@ function dailyBaseIndex(total: number): number {
 }
 
 export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
+  const { lang, isEn } = useLang();
   const router = useRouter();
   const plated = useMemo(() => new Set(platedIds), [platedIds]);
   const { readIds, favIds } = useCollectionState();
@@ -228,7 +295,9 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
     const savedView = window.localStorage.getItem("dino-view");
     if (savedView === "list" || savedView === "gallery") setViewMode(savedView);
     const savedMedia = window.localStorage.getItem("dino-card-media");
-    if (savedMedia === "scene" || savedMedia === "plate" || savedMedia === "skeleton") setCardMedia(savedMedia);
+    if (savedMedia === "scene" || savedMedia === "plate" || savedMedia === "skeleton") {
+      setCardMedia(savedMedia);
+    }
     const onScroll = () => setShowBackTop(window.scrollY > 520);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -270,7 +339,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
   );
 
   const results = useMemo(() => {
-    let filtered = filterSpecies(orderedSpecies, filters, catalog.search.match);
+    let filtered = filterSpeciesBilingual(orderedSpecies, filters, catalog.search.match);
     if (onlyFavs) {
       filtered = filtered.filter((item) => favIds.has(item.id));
     }
@@ -278,14 +347,16 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
       return [...filtered].sort((a, b) => {
         const la = parseLengthMeters(a.sizeText) ?? -1;
         const lb = parseLengthMeters(b.sizeText) ?? -1;
-        return lb - la || a.nameZh.localeCompare(b.nameZh, "zh-CN");
+        return lb - la || displayName(a, lang).localeCompare(displayName(b, lang), isEn ? "en" : "zh-CN");
       });
     }
     if (sortMode === "name") {
-      return [...filtered].sort((a, b) => a.nameZh.localeCompare(b.nameZh, "zh-CN"));
+      return [...filtered].sort((a, b) =>
+        displayName(a, lang).localeCompare(displayName(b, lang), isEn ? "en" : "zh-CN"),
+      );
     }
     return filtered;
-  }, [filters, sortMode, onlyFavs, favIds]);
+  }, [filters, sortMode, onlyFavs, favIds, lang, isEn]);
 
   const eraCounts = useMemo(
     () => new Map(eras.map((era) => [era, species.filter((item) => item.era === era).length])),
@@ -347,57 +418,84 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
     if (pick) router.push(`/species/${pick.id}`);
   };
 
+  const quickQueries = isEn ? QUICK_QUERIES_EN : QUICK_QUERIES_ZH;
+
   return (
     <article>
       <div className="hero-top">
-        <p className="kicker">图鉴 · 目录 {catalog.version}</p>
-        <div className="collection-pill" aria-label="图鉴阅读进度">
-          <span>已阅 {readIds.size}/{species.length}</span>
+        <p className="kicker">
+          {isEn ? `ATLAS · CATALOG ${catalog.version}` : `图鉴 · 目录 ${catalog.version}`}
+        </p>
+        <div
+          className="collection-pill"
+          aria-label={isEn ? "Reading progress" : "图鉴阅读进度"}
+        >
+          <span>
+            {isEn ? `Read ${readIds.size}/${species.length}` : `已阅 ${readIds.size}/${species.length}`}
+          </span>
           <button
             type="button"
             className="fav-filter-btn"
             aria-pressed={onlyFavs}
             onClick={() => setOnlyFavs((v) => !v)}
           >
-            ★ 收藏 {favIds.size}
+            {isEn ? `★ Saved ${favIds.size}` : `★ 收藏 ${favIds.size}`}
           </button>
         </div>
       </div>
 
-      <h1>古生物百科</h1>
-      <p className="deck">{homeDeck()}</p>
+      <h1>{isEn ? "Prehistoric Life Encyclopedia" : "古生物百科"}</h1>
+      <p className="deck">
+        {isEn
+          ? `Spanning the Ediacaran to the Quaternary, cataloging ${species.length} prehistoric species with ecological scenes, lateral plates, and skeletal reconstructions. Search by English name, scientific name, Chinese name, or period.`
+          : homeDeck()}
+      </p>
 
       {!filtersActive(filters) && !onlyFavs && dailySpecies ? (
-        <section className="daily-card" aria-label="今日古生物推荐">
+        <section
+          className="daily-card"
+          aria-label={isEn ? "Featured species of the day" : "今日古生物推荐"}
+        >
           <Link className="daily-card-thumb" href={`/species/${dailySpecies.id}`}>
-            <img
-              src={
-                cardMedia === "scene"
-                  ? sceneThumbSrc(dailySpecies.id)
-                  : cardMedia === "skeleton"
-                    ? skeletonThumbSrc(dailySpecies.id)
-                    : thumbSrc(dailySpecies.id)
-              }
-              alt={dailySpecies.nameZh}
-            />
+            {plated.has(dailySpecies.id) ? (
+              <img
+                src={
+                  cardMedia === "scene"
+                    ? sceneThumbSrc(dailySpecies.id)
+                    : cardMedia === "skeleton"
+                      ? skeletonThumbSrc(dailySpecies.id)
+                      : thumbSrc(dailySpecies.id)
+                }
+                alt={displayName(dailySpecies, lang)}
+              />
+            ) : (
+              <SpecimenPlaceholder
+                variant="card"
+                nameZh={displayName(dailySpecies, lang)}
+                nameSci={dailySpecies.nameSci}
+                era={dailySpecies.era}
+              />
+            )}
           </Link>
           <div className="daily-card-body">
             <div className="daily-card-head">
-              <span className="daily-badge">今日古生物</span>
-              <span className="daily-era">{dailySpecies.era}</span>
+              <span className="daily-badge">
+                {isEn ? "Featured Specimen" : "今日古生物"}
+              </span>
+              <span className="daily-era">{displayEra(dailySpecies.era, lang)}</span>
               <button
                 type="button"
                 className="daily-shuffle"
                 onClick={() => setDailyOffset((n) => n + 1)}
               >
-                换一只 ↻
+                {isEn ? "Shuffle ↻" : "换一只 ↻"}
               </button>
             </div>
             <Link className="daily-title-link" href={`/species/${dailySpecies.id}`}>
-              <strong>{dailySpecies.nameZh}</strong>
+              <strong>{displayName(dailySpecies, lang)}</strong>
               <em lang="la">{dailySpecies.nameSci}</em>
             </Link>
-            <p className="daily-intro">{dailySpecies.intro}</p>
+            <p className="daily-intro">{displayIntro(dailySpecies, lang)}</p>
           </div>
         </section>
       ) : null}
@@ -419,24 +517,28 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
         ) : null}
         {filters.group ? <input type="hidden" name="group" value={filters.group} /> : null}
         <div className="search-field">
-          <label htmlFor="q">搜索</label>
+          <label htmlFor="q">{isEn ? "SEARCH" : "搜索"}</label>
           <input
             id="q"
             name="q"
             type="search"
             value={filters.query}
             onChange={(event) => updateFilters({ query: event.target.value }, "replace")}
-            placeholder="中文名、学名或别名"
+            placeholder={
+              isEn
+                ? "English name, scientific name, Chinese name, or period..."
+                : "中文名、英文名、学名或别名"
+            }
             autoComplete="off"
             enterKeyHint="search"
           />
         </div>
-        <button type="submit">检索</button>
+        <button type="submit">{isEn ? "Search" : "检索"}</button>
       </form>
 
-      <div className="quick-queries" aria-label="快捷示例检索">
-        <span className="quick-label">试搜</span>
-        {QUICK_QUERIES.map((term) => (
+      <div className="quick-queries" aria-label={isEn ? "Quick search examples" : "快捷示例检索"}>
+        <span className="quick-label">{isEn ? "Try" : "试搜"}</span>
+        {quickQueries.map((term) => (
           <button
             key={term}
             type="button"
@@ -457,39 +559,51 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
           onClick={() => setMobileFiltersOpen((v) => !v)}
         >
           <span>
-            筛选
+            {isEn ? "Filters" : "筛选"}
             {(() => {
-              const active = [filters.era, filters.group, filters.diet, filters.distribution].filter(Boolean);
+              const active = [
+                filters.era ? displayEra(filters.era, lang) : "",
+                filters.group ? displayGroup(filters.group, lang) : "",
+                filters.diet ? displayDiet(filters.diet, lang) : "",
+                filters.distribution ? displayRegion(filters.distribution, lang) : "",
+              ].filter(Boolean);
+              if (isEn) {
+                return active.length > 0
+                  ? ` · ${active.length} active (${active.join(" / ")})`
+                  : " (Period · Group · Diet · Region)";
+              }
               return active.length > 0
                 ? ` · 已选 ${active.length} 项（${active.join(" / ")}）`
                 : "（时代 · 类群 · 食性 · 分布）";
             })()}
           </span>
           <span className="facets-toggle-arrow" aria-hidden="true">
-            {mobileFiltersOpen ? "收起 ▴" : "展开 ▾"}
+            {mobileFiltersOpen ? (isEn ? "Hide ▴" : "收起 ▴") : isEn ? "Show ▾" : "展开 ▾"}
           </span>
         </button>
-        {(filters.era || filters.group || filters.diet || filters.distribution) ? (
+        {filters.era || filters.group || filters.diet || filters.distribution ? (
           <button
             type="button"
             className="facets-quick-clear"
-            onClick={() => updateFilters({ era: "", group: "", diet: "", distribution: "" }, "push")}
+            onClick={() =>
+              updateFilters({ era: "", group: "", diet: "", distribution: "" }, "push")
+            }
           >
-            清空
+            {isEn ? "Clear" : "清空"}
           </button>
         ) : null}
       </div>
 
       <div className={`facets ${mobileFiltersOpen ? "is-open" : ""}`}>
         <div className="facet facet-era">
-          <div className="facet-name">时代</div>
-          <div className="facet-options" role="group" aria-label="按时代筛选">
+          <div className="facet-name">{isEn ? "PERIOD" : "时代"}</div>
+          <div className="facet-options" role="group" aria-label={isEn ? "Filter by period" : "按时代筛选"}>
             <Chip
               href={hrefFor(filters, { era: "" })}
               current={!filters.era}
               onSelect={() => updateFilters({ era: "" })}
             >
-              全部
+              {isEn ? "All" : "全部"}
             </Chip>
             {eras.map((era) => (
               <Chip
@@ -499,7 +613,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                 era={era}
                 onSelect={() => updateFilters({ era: filters.era === era ? "" : era })}
               >
-                {era}
+                {displayEra(era, lang)}
                 <span className="count">{eraCounts.get(era)}</span>
               </Chip>
             ))}
@@ -507,14 +621,14 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
         </div>
 
         <div className="facet">
-          <div className="facet-name">类群</div>
-          <div className="facet-options" role="group" aria-label="按类群筛选">
+          <div className="facet-name">{isEn ? "GROUP" : "类群"}</div>
+          <div className="facet-options" role="group" aria-label={isEn ? "Filter by group" : "按类群筛选"}>
             <Chip
               href={hrefFor(filters, { group: "" })}
               current={!filters.group}
               onSelect={() => updateFilters({ group: "" })}
             >
-              全部
+              {isEn ? "All" : "全部"}
             </Chip>
             {groupFacets.map(({ name, count }) => (
               <Chip
@@ -523,7 +637,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                 current={filters.group === name}
                 onSelect={() => updateFilters({ group: filters.group === name ? "" : name })}
               >
-                {name}
+                {displayGroup(name, lang)}
                 <span className="count">{count}</span>
               </Chip>
             ))}
@@ -531,14 +645,14 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
         </div>
 
         <div className="facet">
-          <div className="facet-name">食性</div>
-          <div className="facet-options" role="group" aria-label="按食性筛选">
+          <div className="facet-name">{isEn ? "DIET" : "食性"}</div>
+          <div className="facet-options" role="group" aria-label={isEn ? "Filter by diet" : "按食性筛选"}>
             <Chip
               href={hrefFor(filters, { diet: "" })}
               current={!filters.diet}
               onSelect={() => updateFilters({ diet: "" })}
             >
-              全部
+              {isEn ? "All" : "全部"}
             </Chip>
             {diets.map((diet) => (
               <Chip
@@ -547,7 +661,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                 current={filters.diet === diet}
                 onSelect={() => updateFilters({ diet: filters.diet === diet ? "" : diet })}
               >
-                {diet}
+                {displayDiet(diet, lang)}
                 <span className="count">{dietCounts.get(diet)}</span>
               </Chip>
             ))}
@@ -555,14 +669,14 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
         </div>
 
         <div className="facet">
-          <div className="facet-name">分布</div>
-          <div className="facet-options" role="group" aria-label="按分布筛选">
+          <div className="facet-name">{isEn ? "REGION" : "分布"}</div>
+          <div className="facet-options" role="group" aria-label={isEn ? "Filter by region" : "按分布筛选"}>
             <Chip
               href={hrefFor(filters, { distribution: "" })}
               current={!filters.distribution}
               onSelect={() => updateFilters({ distribution: "" })}
             >
-              全部
+              {isEn ? "All" : "全部"}
             </Chip>
             {visibleRegions.map(({ name, count }) => (
               <Chip
@@ -577,7 +691,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                   })
                 }
               >
-                {name}
+                {displayRegion(name, lang)}
                 <span className="count">{count}</span>
               </Chip>
             ))}
@@ -587,7 +701,13 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                 className="chip chip-more"
                 onClick={() => setShowAllRegions((prev) => !prev)}
               >
-                {showAllRegions ? "收起地区" : `更多地区 +${extraRegions.length}`}
+                {showAllRegions
+                  ? isEn
+                    ? "Fewer Regions"
+                    : "收起地区"
+                  : isEn
+                    ? `More +${extraRegions.length}`
+                    : `更多地区 +${extraRegions.length}`}
               </button>
             ) : null}
             {filters.distribution && !knownRegionNames.has(filters.distribution) ? (
@@ -596,7 +716,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                 current
                 onSelect={() => updateFilters({ distribution: "" })}
               >
-                {filters.distribution}
+                {displayRegion(filters.distribution, lang)}
               </Chip>
             ) : null}
           </div>
@@ -605,8 +725,18 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
 
       <div className="result-bar">
         <h2 className="result-head">
-          {onlyFavs ? "我的收藏" : filters.query ? `「${filters.query}」` : "目录"}
-          <span>{results.length} 条</span>
+          {onlyFavs
+            ? isEn
+              ? "Saved"
+              : "我的收藏"
+            : filters.query
+              ? isEn
+                ? `"${filters.query}"`
+                : `「${filters.query}」`
+              : isEn
+                ? "Catalog"
+                : "目录"}
+          <span>{isEn ? `${results.length} species` : `${results.length} 条`}</span>
         </h2>
 
         <div className="result-actions">
@@ -621,36 +751,36 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                 updateFilters(blankFilters(), "push");
               }}
             >
-              清空筛选
+              {isEn ? "Reset Filters" : "清空筛选"}
             </a>
           ) : null}
 
           <label className="sort-wrap">
-            <span className="sr-only">排序方式</span>
+            <span className="sr-only">{isEn ? "Sort by" : "排序方式"}</span>
             <select
               className="sort-select"
               value={sortMode}
               onChange={(event) => setSortMode(event.target.value as SortMode)}
-              aria-label="排序方式"
+              aria-label={isEn ? "Sort by" : "排序方式"}
             >
-              <option value="era">按时代分组</option>
-              <option value="size">按体长降序</option>
-              <option value="name">按中文名称</option>
+              <option value="era">{isEn ? "By Period" : "按时代分组"}</option>
+              <option value="size">{isEn ? "By Size (Largest)" : "按体长降序"}</option>
+              <option value="name">{isEn ? "By Name (A–Z)" : "按中文名称"}</option>
             </select>
           </label>
 
           <button type="button" className="action-btn" onClick={openRandomSpecies}>
-            随机翻一条
+            {isEn ? "Random" : "随机翻一条"}
           </button>
 
-          <div className="view-switch" role="group" aria-label="切换卡片图版">
+          <div className="view-switch" role="group" aria-label={isEn ? "Card artwork mode" : "切换卡片图版"}>
             <button
               type="button"
               className="view-btn"
               aria-pressed={cardMedia === "scene"}
               onClick={() => changeCardMedia("scene")}
             >
-              生态图
+              {isEn ? "Scene" : "生态图"}
             </button>
             <button
               type="button"
@@ -658,7 +788,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
               aria-pressed={cardMedia === "plate"}
               onClick={() => changeCardMedia("plate")}
             >
-              侧视图
+              {isEn ? "Plate" : "侧视图"}
             </button>
             <button
               type="button"
@@ -666,18 +796,18 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
               aria-pressed={cardMedia === "skeleton"}
               onClick={() => changeCardMedia("skeleton")}
             >
-              骨骼图
+              {isEn ? "Skeleton" : "骨骼图"}
             </button>
           </div>
 
-          <div className="view-switch" role="group" aria-label="切换浏览视图">
+          <div className="view-switch" role="group" aria-label={isEn ? "Layout mode" : "切换浏览视图"}>
             <button
               type="button"
               className="view-btn"
               aria-pressed={viewMode === "gallery"}
               onClick={() => changeViewMode("gallery")}
             >
-              图鉴
+              {isEn ? "Grid" : "图鉴"}
             </button>
             <button
               type="button"
@@ -685,7 +815,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
               aria-pressed={viewMode === "list"}
               onClick={() => changeViewMode("list")}
             >
-              清单
+              {isEn ? "List" : "清单"}
             </button>
           </div>
         </div>
@@ -693,15 +823,26 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
 
       {results.length === 0 ? (
         <p className="empty">
-          {onlyFavs ? "还没有收藏任何物种，点进条目页即可点击「☆ 收藏」。" : "没有符合的条目。换一个词，或清空筛选再看。"}
+          {onlyFavs
+            ? isEn
+              ? "No saved species yet. Open any entry and click '☆ Save' to bookmark it."
+              : "还没有收藏任何物种，点进条目页即可点击「☆ 收藏」。"
+            : isEn
+              ? "No matching species found. Try a different keyword or reset the filters."
+              : "没有符合的条目。换一个词，或清空筛选再看。"}
         </p>
       ) : sortMode === "era" ? (
         <div className="era-catalog">
           {grouped.map(({ era, items }) => (
-            <section key={era} className="era-block" data-era={era} aria-labelledby={`era-${era}`}>
+            <section
+              key={era}
+              className="era-block"
+              data-era={era}
+              aria-labelledby={`era-${era}`}
+            >
               <h3 className="era-heading" id={`era-${era}`}>
                 <span className="era-mark" aria-hidden="true" />
-                {era}
+                {displayEra(era, lang)}
                 <span className="era-count">{items.length}</span>
               </h3>
               {viewMode === "list" ? (
@@ -714,6 +855,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                       isFav={favIds.has(item.id)}
                       isRead={readIds.has(item.id)}
                       cardMedia={cardMedia}
+                      lang={lang}
                     />
                   ))}
                 </ul>
@@ -726,6 +868,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                       plated={plated.has(item.id)}
                       isFav={favIds.has(item.id)}
                       cardMedia={cardMedia}
+                      lang={lang}
                     />
                   ))}
                 </ul>
@@ -745,6 +888,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                   isFav={favIds.has(item.id)}
                   isRead={readIds.has(item.id)}
                   cardMedia={cardMedia}
+                  lang={lang}
                 />
               ))}
             </ul>
@@ -757,6 +901,7 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
                   plated={plated.has(item.id)}
                   isFav={favIds.has(item.id)}
                   cardMedia={cardMedia}
+                  lang={lang}
                 />
               ))}
             </ul>
@@ -771,14 +916,16 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
             className="load-more-btn"
             onClick={() => setVisibleCount((prev) => Math.min(results.length, prev + BATCH_SIZE))}
           >
-            加载更多（已显示 {visibleCount} / {results.length}）
+            {isEn
+              ? `Load More (${visibleCount} / ${results.length})`
+              : `加载更多（已显示 ${visibleCount} / ${results.length}）`}
           </button>
           <button
             type="button"
             className="load-more-all"
             onClick={() => setVisibleCount(results.length)}
           >
-            显示全部
+            {isEn ? "Show All" : "显示全部"}
           </button>
         </div>
       ) : null}
@@ -787,10 +934,10 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
         <button
           type="button"
           className="back-top"
-          aria-label="返回顶部"
+          aria-label={isEn ? "Back to top" : "返回顶部"}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          ↑ 顶部
+          {isEn ? "↑ Top" : "↑ 顶部"}
         </button>
       ) : null}
     </article>

@@ -3,17 +3,23 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { eras, orderedSpecies, sceneThumbSrc, skeletonThumbSrc } from "@/lib/catalog";
+import { displayEra, displayName, useLang } from "@/lib/i18n";
 import { useCollectionState } from "@/lib/userState";
+import { hasGeneratedPlate } from "@/lib/platedIds";
+import { SpecimenPlaceholder } from "@/components/SpecimenPlaceholder";
 
 type Badge = {
   id: string;
   icon: string;
-  title: string;
-  desc: string;
+  titleZh: string;
+  titleEn: string;
+  descZh: string;
+  descEn: string;
   unlocked: boolean;
 };
 
 export function MuseumView() {
+  const { lang, isEn } = useLang();
   const { readIds, favIds } = useCollectionState();
   const [excavatedIds, setExcavatedIds] = useState<Set<string>>(new Set());
   const [tab, setTab] = useState<"favs" | "excavated">("favs");
@@ -31,7 +37,12 @@ export function MuseumView() {
     return eras.map((era) => {
       const all = orderedSpecies.filter((s) => s.era === era);
       const read = all.filter((s) => readIds.has(s.id)).length;
-      return { era, total: all.length, read, pct: all.length ? Math.round((read / all.length) * 100) : 0 };
+      return {
+        era,
+        total: all.length,
+        read,
+        pct: all.length ? Math.round((read / all.length) * 100) : 0,
+      };
     });
   }, [readIds]);
 
@@ -39,27 +50,86 @@ export function MuseumView() {
     const readArr = orderedSpecies.filter((s) => readIds.has(s.id));
     const erasVisited = new Set(readArr.map((s) => s.era)).size;
     const cambrianCount = readArr.filter((s) => s.era === "寒武纪" || s.era === "埃迪卡拉纪").length;
-    const dinoCount = readArr.filter((s) =>
-      ["三叠纪", "侏罗纪", "白垩纪"].includes(s.era),
-    ).length;
+    const dinoCount = readArr.filter((s) => ["三叠纪", "侏罗纪", "白垩纪"].includes(s.era)).length;
     const iceCount = readArr.filter((s) => s.era === "第四纪" || s.era === "新近纪").length;
 
     return [
-      { id: "first", icon: "🪶", title: "初次踏足", desc: "查阅第 1 种古生物词条", unlocked: readIds.size >= 1 },
-      { id: "dig1", icon: "⛏", title: "野外发掘员", desc: "在发掘现场亲手出土 1 件化石", unlocked: excavatedIds.size >= 1 },
-      { id: "dig5", icon: "🦴", title: "古生物田野专家", desc: "累计亲手发掘 5 件骨骼标本", unlocked: excavatedIds.size >= 5 },
-      { id: "fav5", icon: "★", title: "私人收藏家", desc: "收藏至少 5 种心爱古生物", unlocked: favIds.size >= 5 },
-      { id: "cambrian", icon: "🦐", title: "寒武纪先驱", desc: "探索 3 种以上前寒武或寒武纪生命", unlocked: cambrianCount >= 3 },
-      { id: "dino", icon: "🦖", title: "中生代学者", desc: "探索 15 种以上中生代古生物", unlocked: dinoCount >= 15 },
-      { id: "ice", icon: "🦣", title: "冰河时代旅人", desc: "探索 5 种以上新近纪或第四纪古兽", unlocked: iceCount >= 5 },
-      { id: "all-eras", icon: "🌍", title: "全纪元行者", desc: "足迹覆盖至少 8 个不同地质纪", unlocked: erasVisited >= 8 },
+      {
+        id: "first",
+        icon: "🪶",
+        titleZh: "初次踏足",
+        titleEn: "First Footstep",
+        descZh: "查阅第 1 种古生物词条",
+        descEn: "Read your first species entry",
+        unlocked: readIds.size >= 1,
+      },
+      {
+        id: "dig1",
+        icon: "⛏",
+        titleZh: "野外发掘员",
+        titleEn: "Field Excavator",
+        descZh: "在发掘现场亲手出土 1 件化石",
+        descEn: "Uncover 1 fossil at the dig site",
+        unlocked: excavatedIds.size >= 1,
+      },
+      {
+        id: "dig5",
+        icon: "🦴",
+        titleZh: "古生物田野专家",
+        titleEn: "Paleo Field Expert",
+        descZh: "累计亲手发掘 5 件骨骼标本",
+        descEn: "Excavate 5 skeletal specimens",
+        unlocked: excavatedIds.size >= 5,
+      },
+      {
+        id: "fav5",
+        icon: "★",
+        titleZh: "私人收藏家",
+        titleEn: "Private Collector",
+        descZh: "收藏至少 5 种心爱古生物",
+        descEn: "Bookmark at least 5 species",
+        unlocked: favIds.size >= 5,
+      },
+      {
+        id: "cambrian",
+        icon: "🦐",
+        titleZh: "寒武纪先驱",
+        titleEn: "Cambrian Pioneer",
+        descZh: "探索 3 种以上前寒武或寒武纪生命",
+        descEn: "Explore 3+ Ediacaran or Cambrian lifeforms",
+        unlocked: cambrianCount >= 3,
+      },
+      {
+        id: "dino",
+        icon: "🦖",
+        titleZh: "中生代学者",
+        titleEn: "Mesozoic Scholar",
+        descZh: "探索 15 种以上中生代古生物",
+        descEn: "Explore 15+ Mesozoic species",
+        unlocked: dinoCount >= 15,
+      },
+      {
+        id: "ice",
+        icon: "🦣",
+        titleZh: "冰河时代旅人",
+        titleEn: "Ice Age Traveler",
+        descZh: "探索 5 种以上新近纪或第四纪古兽",
+        descEn: "Explore 5+ Neogene or Quaternary beasts",
+        unlocked: iceCount >= 5,
+      },
+      {
+        id: "all-eras",
+        icon: "🌍",
+        titleZh: "全纪元行者",
+        titleEn: "Deep-Time Voyager",
+        descZh: "足迹覆盖至少 8 个不同地质纪",
+        descEn: "Visit at least 8 different geological periods",
+        unlocked: erasVisited >= 8,
+      },
     ];
   }, [readIds, favIds, excavatedIds]);
 
-  const favList = useMemo(
-    () => orderedSpecies.filter((s) => favIds.has(s.id)),
-    [favIds],
-  );
+  const favList = useMemo(() => orderedSpecies.filter((s) => favIds.has(s.id)), [favIds]);
   const excavatedList = useMemo(
     () => orderedSpecies.filter((s) => excavatedIds.has(s.id)),
     [excavatedIds],
@@ -69,31 +139,35 @@ export function MuseumView() {
 
   return (
     <article className="museum-page">
-      <p className="kicker">个人馆藏 · 探索进度与博物徽章</p>
-      <h1>我的私人自然史博物馆</h1>
+      <p className="kicker">
+        {isEn ? "PERSONAL COLLECTION · PROGRESS & BADGES" : "个人馆藏 · 探索进度与博物徽章"}
+      </p>
+      <h1>{isEn ? "My Private Natural History Museum" : "我的私人自然史博物馆"}</h1>
       <p className="deck">
-        所有已阅足迹、馆藏精选与亲手发掘的骨骼标本均保存在当前设备本地，随时见证你的 5.7 亿年博物志收集进度。
+        {isEn
+          ? "Your viewed species, bookmarked favorites, and excavated fossils are saved locally on this device, tracking your journey across 570 million years of life."
+          : "所有已阅足迹、馆藏精选与亲手发掘的骨骼标本均保存在当前设备本地，随时见证你的 5.7 亿年博物志收集进度。"}
       </p>
 
       <div className="museum-kpi-grid">
         <div className="museum-kpi">
-          <small>已阅词条</small>
+          <small>{isEn ? "Entries Viewed" : "已阅词条"}</small>
           <strong>
             {readIds.size} <span>/ {orderedSpecies.length}</span>
           </strong>
         </div>
         <div className="museum-kpi">
-          <small>亲手出土化石</small>
+          <small>{isEn ? "Fossils Excavated" : "亲手出土化石"}</small>
           <strong>
             {excavatedIds.size} <span>/ {orderedSpecies.length}</span>
           </strong>
         </div>
         <div className="museum-kpi">
-          <small>馆藏收藏</small>
+          <small>{isEn ? "Saved Favorites" : "馆藏收藏"}</small>
           <strong>{favIds.size}</strong>
         </div>
         <div className="museum-kpi">
-          <small>已解锁徽章</small>
+          <small>{isEn ? "Badges Unlocked" : "已解锁徽章"}</small>
           <strong>
             {unlockedCount} <span>/ {badges.length}</span>
           </strong>
@@ -101,7 +175,7 @@ export function MuseumView() {
       </div>
 
       <section className="museum-section">
-        <h2>博物成就徽章</h2>
+        <h2>{isEn ? "Achievement Badges" : "博物成就徽章"}</h2>
         <div className="badge-grid">
           {badges.map((b) => (
             <div key={b.id} className={`badge-card ${b.unlocked ? "is-unlocked" : "is-locked"}`}>
@@ -109,8 +183,8 @@ export function MuseumView() {
                 {b.icon}
               </span>
               <div>
-                <strong>{b.title}</strong>
-                <p>{b.desc}</p>
+                <strong>{isEn ? b.titleEn : b.titleZh}</strong>
+                <p>{isEn ? b.descEn : b.descZh}</p>
               </div>
             </div>
           ))}
@@ -118,7 +192,7 @@ export function MuseumView() {
       </section>
 
       <section className="museum-section">
-        <h2>13 纪探索完成度</h2>
+        <h2>{isEn ? "Progress Across 13 Periods" : "13 纪探索完成度"}</h2>
         <div className="museum-era-grid">
           {eraStats.map((row) => (
             <Link
@@ -127,7 +201,7 @@ export function MuseumView() {
               className="museum-era-row"
               data-era={row.era}
             >
-              <span className="museum-era-name">{row.era}</span>
+              <span className="museum-era-name">{displayEra(row.era, lang)}</span>
               <span className="museum-era-track">
                 <i style={{ width: `${row.pct}%` }} />
               </span>
@@ -141,7 +215,7 @@ export function MuseumView() {
 
       <section className="museum-section">
         <div className="museum-cabinet-head">
-          <h2>个人展柜</h2>
+          <h2>{isEn ? "Specimen Cabinet" : "个人展柜"}</h2>
           <div className="media-toggle" role="tablist">
             <button
               type="button"
@@ -149,7 +223,7 @@ export function MuseumView() {
               className={`media-toggle-btn ${tab === "favs" ? "is-active" : ""}`}
               onClick={() => setTab("favs")}
             >
-              收藏展柜 ({favList.length})
+              {isEn ? `Saved (${favList.length})` : `收藏展柜 (${favList.length})`}
             </button>
             <button
               type="button"
@@ -157,7 +231,7 @@ export function MuseumView() {
               className={`media-toggle-btn ${tab === "excavated" ? "is-active" : ""}`}
               onClick={() => setTab("excavated")}
             >
-              出土标本 ({excavatedList.length})
+              {isEn ? `Excavated (${excavatedList.length})` : `出土标本 (${excavatedList.length})`}
             </button>
           </div>
         </div>
@@ -167,14 +241,22 @@ export function MuseumView() {
             {shownList.map((item) => (
               <li key={item.id}>
                 <Link className="tree-leaf" href={`/species/${item.id}`}>
-                  <img
-                    src={tab === "excavated" ? skeletonThumbSrc(item.id) : sceneThumbSrc(item.id)}
-                    alt={item.nameZh}
-                    loading="lazy"
-                  />
+                  {hasGeneratedPlate(item.id) ? (
+                    <img
+                      src={tab === "excavated" ? skeletonThumbSrc(item.id) : sceneThumbSrc(item.id)}
+                      alt={displayName(item, lang)}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <SpecimenPlaceholder
+                      variant="compact"
+                      nameZh={displayName(item, lang)}
+                      className="tree-leaf-placeholder"
+                    />
+                  )}
                   <span className="tree-leaf-copy">
-                    <strong>{item.nameZh}</strong>
-                    <small>{item.era}</small>
+                    <strong>{displayName(item, lang)}</strong>
+                    <small>{displayEra(item.era, lang)}</small>
                   </span>
                 </Link>
               </li>
@@ -184,11 +266,21 @@ export function MuseumView() {
           <div className="museum-empty">
             <p>
               {tab === "excavated"
-                ? "还没有亲手发掘出土的化石标本。"
-                : "还没有收藏任何古生物词条。"}
+                ? isEn
+                  ? "No fossils excavated yet."
+                  : "还没有亲手发掘出土的化石标本。"
+                : isEn
+                  ? "No bookmarked species yet."
+                  : "还没有收藏任何古生物词条。"}
             </p>
             <Link href={tab === "excavated" ? "/dig" : "/"} className="survive-primary-btn">
-              {tab === "excavated" ? "去地层发掘现场挖第一块化石 →" : "去目录图鉴逛逛 →"}
+              {tab === "excavated"
+                ? isEn
+                  ? "Visit the Fossil Dig Site →"
+                  : "去地层发掘现场挖第一块化石 →"
+                : isEn
+                  ? "Browse the Catalog →"
+                  : "去目录图鉴逛逛 →"}
             </Link>
           </div>
         )}

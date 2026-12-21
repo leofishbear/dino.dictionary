@@ -10,8 +10,8 @@ function fail(message) {
   process.exit(1);
 }
 
-if (catalog.version !== "v5.0.0") fail(`version ${catalog.version}`);
-if (catalog.entries.length !== 347) fail(`expected 347 species, got ${catalog.entries.length}`);
+if (catalog.version !== "v6.0.0") fail(`version ${catalog.version}`);
+if (catalog.entries.length !== 573) fail(`expected 573 species, got ${catalog.entries.length}`);
 if (!catalog.page.useDistributionNotHabitat) fail("distribution flag missing");
 if (JSON.stringify(catalog.page.infoBar) !== JSON.stringify(["nameSci", "era", "size", "diet", "distribution"])) {
   fail(`infoBar ${catalog.page.infoBar.join(",")}`);
@@ -23,7 +23,7 @@ if (JSON.stringify(catalog.search.match) !== JSON.stringify(["nameZh", "nameSci"
 const ids = catalog.entries.map((item) => item.id);
 if (new Set(ids).size !== ids.length) fail("duplicate id");
 
-if (ids.length !== 347) fail(`expected 347 species, got ${ids.length}`);
+if (ids.length !== 573) fail(`expected 573 species, got ${ids.length}`);
 
 const byId = Object.fromEntries(catalog.entries.map((item) => [item.id, item]));
 
@@ -74,10 +74,9 @@ for (const item of catalog.entries) {
 
 const plateDir = path.join(root, "public/plates");
 const plateFiles = fs.readdirSync(plateDir).filter((name) => name.endsWith(".jpg")).sort();
-const platedIds = plateFiles.map((name) => name.slice(0, -".jpg".length));
-const missingPlates = ids.filter((id) => !platedIds.includes(id));
-if (missingPlates.length) {
-  console.log(`entries without plates: ${missingPlates.join(",")}`);
+const platedIds = plateFiles.map((name) => name.replace(/\.jpg$/, ""));
+if (platedIds.length < 256) {
+  fail(`expected at least 256 plated species, got ${platedIds.length}`);
 }
 for (const id of platedIds) {
   if (!ids.includes(id)) fail(`plate without entry ${id}`);

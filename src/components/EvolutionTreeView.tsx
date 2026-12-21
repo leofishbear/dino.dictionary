@@ -4,6 +4,14 @@ import Link from "next/link";
 import { useMemo, useState, type CSSProperties } from "react";
 import { sceneThumbSrc, skeletonThumbSrc, thumbSrc, type Species } from "@/lib/catalog";
 import {
+  displayDiet,
+  displayEra,
+  displayName,
+  useLang,
+} from "@/lib/i18n";
+import { hasGeneratedPlate } from "@/lib/platedIds";
+import { SpecimenPlaceholder } from "@/components/SpecimenPlaceholder";
+import {
   EVOLUTION_TREE,
   collectBranchIds,
   collectBranchSpecies,
@@ -24,7 +32,6 @@ function imgFor(id: string, mode: MediaMode): string {
 function representativeSpecies(branch: TreeBranch): Species | null {
   const all = collectBranchSpecies(branch);
   if (!all.length) return null;
-  // Pick a recognizable representative near the middle or start
   return all[0];
 }
 
@@ -43,6 +50,7 @@ function filterTree(branches: TreeBranch[], q: string): TreeBranch[] {
           (s) =>
             selfMatch ||
             s.nameZh.toLowerCase().includes(kw) ||
+            displayName(s, "en").toLowerCase().includes(kw) ||
             s.nameSci.toLowerCase().includes(kw) ||
             s.clade.toLowerCase().includes(kw) ||
             s.aliases.some((a) => a.toLowerCase().includes(kw)),
@@ -65,6 +73,7 @@ function filterTree(branches: TreeBranch[], q: string): TreeBranch[] {
 }
 
 export function EvolutionTreeView() {
+  const { lang, isEn } = useLang();
   const allIds = useMemo(() => collectBranchIds(EVOLUTION_TREE), []);
   const [viewMode, setViewMode] = useState<ViewMode>("cladogram");
   const [selectedId, setSelectedId] = useState<string>("theropoda");
@@ -106,6 +115,7 @@ export function EvolutionTreeView() {
     const isSelected = selectedBranch?.id === branch.id;
     const rep = representativeSpecies(branch);
     const hasKids = Boolean(branch.children && branch.children.length > 0);
+    const branchTitle = isEn ? branch.latin : branch.name;
 
     return (
       <li key={branch.id} className={`clado-item depth-${Math.min(depth, 2)}`}>
@@ -117,7 +127,7 @@ export function EvolutionTreeView() {
             onClick={() => setSelectedId(branch.id)}
             aria-pressed={isSelected}
           >
-            {rep ? (
+            {rep && hasGeneratedPlate(rep.id) ? (
               <img
                 src={imgFor(rep.id, media)}
                 alt=""
@@ -125,15 +135,25 @@ export function EvolutionTreeView() {
                 loading="lazy"
                 decoding="async"
               />
+            ) : rep ? (
+              <SpecimenPlaceholder
+                variant="compact"
+                nameZh={displayName(rep, lang)}
+                className="clado-thumb"
+              />
             ) : null}
             <span className="clado-copy">
-              <strong className="clado-name">{branch.name}</strong>
-              <span className="clado-sub">
-                <em lang="la">{branch.latin}</em>
-              </span>
+              <strong className="clado-name">{branchTitle}</strong>
+              {!isEn ? (
+                <span className="clado-sub">
+                  <em lang="la">{branch.latin}</em>
+                </span>
+              ) : null}
               <span className="clado-meta">
                 <span>{branch.eraSpan}</span>
-                <span className="clado-count">{count} 种</span>
+                <span className="clado-count">
+                  {isEn ? `${count} sp.` : `${count} 种`}
+                </span>
               </span>
             </span>
           </button>
@@ -151,6 +171,8 @@ export function EvolutionTreeView() {
   function renderListBranch(branch: TreeBranch, depth: number) {
     const count = countBranchSpecies(branch);
     const isOpen = trimmedQuery.length > 0 || openIds.has(branch.id);
+    const branchTitle = isEn ? branch.latin : branch.name;
+
     return (
       <div
         key={branch.id}
@@ -167,36 +189,47 @@ export function EvolutionTreeView() {
             {isOpen ? "▾" : "▸"}
           </span>
           <span className="tree-node-titles">
-            <strong className="tree-node-name">{branch.name}</strong>
-            <em className="tree-node-latin">{branch.latin}</em>
+            <strong className="tree-node-name">{branchTitle}</strong>
+            {!isEn ? <em className="tree-node-latin">{branch.latin}</em> : null}
           </span>
           <span className="tree-node-meta">
             <span className="tree-era-span">{branch.eraSpan}</span>
-            <span className="tree-count">{count} 种</span>
+            <span className="tree-count">{isEn ? `${count} species` : `${count} 种`}</span>
           </span>
         </button>
 
         {isOpen ? (
           <div className="tree-node-body">
-            <p className="tree-node-note">{branch.note}</p>
+            {!isEn ? <p className="tree-node-note">{branch.note}</p> : null}
             {branch.species && branch.species.length > 0 ? (
               <ul className="tree-leaf-grid">
-                {branch.species.map((item) => (
-                  <li key={item.id}>
-                    <Link className="tree-leaf" href={`/species/${item.id}`}>
-                      <img
-                        src={imgFor(item.id, media)}
-                        alt={item.nameZh}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span className="tree-leaf-copy">
-                        <strong>{item.nameZh}</strong>
-                        <small>{item.era}</small>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                {branch.species.map((item) => {
+                  const name = displayName(item, lang);
+                  return (
+                    <li key={item.id}>
+                      <Link className="tree-leaf" href={`/species/${item.id}`}>
+                        {hasGeneratedPlate(item.id) ? (
+                          <img
+                            src={imgFor(item.id, media)}
+                            alt={name}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : (
+                          <SpecimenPlaceholder
+                            variant="compact"
+                            nameZh={name}
+                            className="tree-leaf-placeholder"
+                          />
+                        )}
+                        <span className="tree-leaf-copy">
+                          <strong>{name}</strong>
+                          <small>{displayEra(item.era, lang)}</small>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             ) : null}
             {branch.children && branch.children.length > 0 ? (
@@ -212,10 +245,12 @@ export function EvolutionTreeView() {
 
   return (
     <article className="tree-page">
-      <p className="kicker">图鉴 · 生命之树</p>
-      <h1>古生物演化谱系树</h1>
+      <p className="kicker">{isEn ? "ATLAS · TREE OF LIFE" : "图鉴 · 生命之树"}</p>
+      <h1>{isEn ? "Evolutionary Tree of Life" : "古生物演化谱系树"}</h1>
       <p className="deck">
-        沿着 5.7 亿年演化主干，直观查看全站 {totalCount} 种古生物的系统发育关系——点击演化树上任意节点，即可在下方展柜查看该支系的全部物种。
+        {isEn
+          ? `Trace phylogenetic relationships across 570 million years covering ${totalCount} prehistoric species—click any clade node to inspect its members below.`
+          : `沿着 5.7 亿年演化主干，直观查看全站 ${totalCount} 种古生物的系统发育关系——点击演化树上任意节点，即可在下方展柜查看该支系的全部物种。`}
       </p>
 
       <div className="tree-toolbar">
@@ -224,24 +259,28 @@ export function EvolutionTreeView() {
           className="tree-search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="在演化树中搜索物种、拉丁名或类群…"
-          aria-label="搜索演化树"
+          placeholder={
+            isEn
+              ? "Search species, scientific name, or clade..."
+              : "在演化树中搜索物种、拉丁名或类群…"
+          }
+          aria-label={isEn ? "Search tree of life" : "搜索演化树"}
         />
         <div className="tree-toolbar-actions">
-          <div className="media-toggle" role="group" aria-label="演化树显示方式">
+          <div className="media-toggle" role="group" aria-label={isEn ? "Display mode" : "演化树显示方式"}>
             <button
               type="button"
               className={`media-toggle-btn ${viewMode === "cladogram" ? "is-active" : ""}`}
               onClick={() => setViewMode("cladogram")}
             >
-              谱系树图
+              {isEn ? "Cladogram" : "谱系树图"}
             </button>
             <button
               type="button"
               className={`media-toggle-btn ${viewMode === "list" ? "is-active" : ""}`}
               onClick={() => setViewMode("list")}
             >
-              目录列表
+              {isEn ? "Outline" : "目录列表"}
             </button>
           </div>
 
@@ -252,24 +291,24 @@ export function EvolutionTreeView() {
                 className="chip"
                 onClick={() => setOpenIds(new Set(allIds))}
               >
-                全部展开
+                {isEn ? "Expand All" : "全部展开"}
               </button>
               <button
                 type="button"
                 className="chip"
                 onClick={() => setOpenIds(new Set())}
               >
-                全部收起
+                {isEn ? "Collapse All" : "全部收起"}
               </button>
             </>
           ) : null}
 
-          <div className="media-toggle" role="group" aria-label="图版视角">
+          <div className="media-toggle" role="group" aria-label={isEn ? "Artwork view" : "图版视角"}>
             {(
               [
-                ["scene", "生态图"],
-                ["plate", "侧视图"],
-                ["skeleton", "骨骼图"],
+                ["scene", isEn ? "Scene" : "生态图"],
+                ["plate", isEn ? "Plate" : "侧视图"],
+                ["skeleton", isEn ? "Skeleton" : "骨骼图"],
               ] as const
             ).map(([m, label]) => (
               <button
@@ -286,15 +325,21 @@ export function EvolutionTreeView() {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="empty-state">未在演化树中找到匹配「{query}」的分支或物种。</p>
+        <p className="empty-state">
+          {isEn
+            ? `No clade or species matched "${query}".`
+            : `未在演化树中找到匹配「${query}」的分支或物种。`}
+        </p>
       ) : viewMode === "cladogram" ? (
         <>
-          <div className="clado-scroll" aria-label="系统发育树状图">
+          <div className="clado-scroll" aria-label={isEn ? "Phylogenetic cladogram" : "系统发育树状图"}>
             <div className="clado-canvas">
               <div className="clado-origin">
                 <span className="clado-origin-age">574 Ma</span>
-                <strong>多细胞生命起源</strong>
-                <small>Metazoa · {totalCount} 种</small>
+                <strong>{isEn ? "Origin of Metazoa" : "多细胞生命起源"}</strong>
+                <small>
+                  Metazoa · {isEn ? `${totalCount} species` : `${totalCount} 种`}
+                </small>
               </div>
               <ul className="clado-root-list">
                 {filtered.map((branch) => renderCladogramNode(branch, 0))}
@@ -311,45 +356,58 @@ export function EvolutionTreeView() {
               <div className="clado-drawer-head">
                 <div>
                   <p className="kicker">
-                    当前选中支系 · {selectedBranch.eraSpan} · 共 {selectedSpecies.length} 种
+                    {isEn
+                      ? `SELECTED CLADE · ${selectedBranch.eraSpan} · ${selectedSpecies.length} species`
+                      : `当前选中支系 · ${selectedBranch.eraSpan} · 共 ${selectedSpecies.length} 种`}
                   </p>
                   <h2>
-                    {selectedBranch.name}{" "}
-                    <em className="clado-drawer-latin" lang="la">
-                      {selectedBranch.latin}
-                    </em>
+                    {isEn ? selectedBranch.latin : selectedBranch.name}{" "}
+                    {!isEn ? (
+                      <em className="clado-drawer-latin" lang="la">
+                        {selectedBranch.latin}
+                      </em>
+                    ) : null}
                   </h2>
-                  <p className="clado-drawer-note">{selectedBranch.note}</p>
+                  {!isEn ? <p className="clado-drawer-note">{selectedBranch.note}</p> : null}
                 </div>
               </div>
 
               <ul className="tree-leaf-grid">
-                {selectedSpecies.map((item) => (
-                  <li key={item.id}>
-                    <Link className="tree-leaf" href={`/species/${item.id}`}>
-                      <img
-                        src={imgFor(item.id, media)}
-                        alt={item.nameZh}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <span className="tree-leaf-copy">
-                        <strong>{item.nameZh}</strong>
-                        <small>
-                          {item.era} · {item.diet}
-                        </small>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                {selectedSpecies.map((item) => {
+                  const name = displayName(item, lang);
+                  return (
+                    <li key={item.id}>
+                      <Link className="tree-leaf" href={`/species/${item.id}`}>
+                        {hasGeneratedPlate(item.id) ? (
+                          <img
+                            src={imgFor(item.id, media)}
+                            alt={name}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : (
+                          <SpecimenPlaceholder
+                            variant="compact"
+                            nameZh={name}
+                            className="tree-leaf-placeholder"
+                          />
+                        )}
+                        <span className="tree-leaf-copy">
+                          <strong>{name}</strong>
+                          <small>
+                            {displayEra(item.era, lang)} · {displayDiet(item.diet, lang)}
+                          </small>
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           ) : null}
         </>
       ) : (
-        <div className="tree-root">
-          {filtered.map((branch) => renderListBranch(branch, 0))}
-        </div>
+        <div className="tree-root">{filtered.map((branch) => renderListBranch(branch, 0))}</div>
       )}
     </article>
   );

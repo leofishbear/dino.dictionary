@@ -2,17 +2,25 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getSpecies, type Species } from "@/lib/catalog";
+import {
+  displayDetails,
+  displayDiet,
+  displayDistribution,
+  displayEra,
+  displayEraDetail,
+  displayIntro,
+  displayName,
+  displaySizeText,
+  useLang,
+} from "@/lib/i18n";
 import { normalizeForSpeech } from "@/lib/rubyName";
 
 type AmbientKind = "ocean" | "forest" | "ice";
 
-function inferAmbient(item: Species): { kind: AmbientKind; label: string } {
+function inferAmbient(item: Species): { kind: AmbientKind; labelZh: string; labelEn: string } {
   const c = `${item.clade} ${item.nameZh} ${item.era}`;
-  if (
-    item.era === "第四纪" &&
-    !["鲸", "海牛", "鲨"].some((k) => c.includes(k))
-  ) {
-    return { kind: "ice", label: "冰原寒风" };
+  if (item.era === "第四纪" && !["鲸", "海牛", "鲨"].some((k) => c.includes(k))) {
+    return { kind: "ice", labelZh: "冰原寒风", labelEn: "Ice Wind" };
   }
   if (
     ["埃迪卡拉纪", "寒武纪", "奥陶纪", "志留纪"].includes(item.era) ||
@@ -20,12 +28,13 @@ function inferAmbient(item: Species): { kind: AmbientKind; label: string } {
       (k) => c.includes(k),
     )
   ) {
-    return { kind: "ocean", label: "古海潮声" };
+    return { kind: "ocean", labelZh: "古海潮声", labelEn: "Ancient Sea" };
   }
-  return { kind: "forest", label: "远古林风" };
+  return { kind: "forest", labelZh: "远古林风", labelEn: "Primeval Wind" };
 }
 
 export function SpeciesAudioGuide({ id }: { id: string }) {
+  const { lang, isEn } = useLang();
   const item = getSpecies(id);
   const [speaking, setSpeaking] = useState(false);
   const [ambientOn, setAmbientOn] = useState(false);
@@ -45,10 +54,11 @@ export function SpeciesAudioGuide({ id }: { id: string }) {
         audioCtxRef.current = null;
       }
     };
-  }, [id]);
+  }, [id, lang]);
 
   if (!item) return null;
   const ambient = inferAmbient(item);
+  const ambientLabel = isEn ? ambient.labelEn : ambient.labelZh;
 
   function toggleSpeech() {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -59,23 +69,48 @@ export function SpeciesAudioGuide({ id }: { id: string }) {
       return;
     }
     synth.cancel();
-    const parts = [
-      `${item!.nameZh}。`,
-      `生存于${item!.era}${item!.eraDetail ? `，${item!.eraDetail}` : ""}。`,
-      item!.sizeText ? `体型${item!.sizeText}。` : "",
-      `食性为${item!.diet}，化石分布于${item!.distribution}。`,
-      item!.intro,
-      item!.details.ecology ? `生态习性：${item!.details.ecology}` : "",
-    ].filter(Boolean);
 
-    const utter = new SpeechSynthesisUtterance(normalizeForSpeech(parts.join(" ")));
-    utter.lang = "zh-CN";
-    utter.rate = 0.96;
+    let text: string;
+    if (isEn) {
+      const name = displayName(item!, "en");
+      const era = displayEra(item!.era, "en");
+      const eraDetail = displayEraDetail(item!, "en");
+      const size = displaySizeText(item!, "en");
+      const diet = displayDiet(item!.diet, "en");
+      const dist = displayDistribution(item!, "en");
+      const intro = displayIntro(item!, "en");
+      const details = displayDetails(item!, "en");
+      const parts = [
+        `${name}.`,
+        `Lived during the ${era}${eraDetail ? `, ${eraDetail}` : ""}.`,
+        size ? `Size: ${size}.` : "",
+        `Diet: ${diet}. Fossils found in ${dist}.`,
+        intro,
+        details.ecology ? `Ecology: ${details.ecology}` : "",
+      ].filter(Boolean);
+      text = parts.join(" ");
+    } else {
+      const parts = [
+        `${item!.nameZh}。`,
+        `生存于${item!.era}${item!.eraDetail ? `，${item!.eraDetail}` : ""}。`,
+        item!.sizeText ? `体型${item!.sizeText}。` : "",
+        `食性为${item!.diet}，化石分布于${item!.distribution}。`,
+        item!.intro,
+        item!.details.ecology ? `生态习性：${item!.details.ecology}` : "",
+      ].filter(Boolean);
+      text = normalizeForSpeech(parts.join(" "));
+    }
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = isEn ? "en-US" : "zh-CN";
+    utter.rate = isEn ? 0.98 : 0.96;
     const voices = synth.getVoices();
-    const zhVoice =
-      voices.find((v) => v.lang.toLowerCase().startsWith("zh-cn")) ??
-      voices.find((v) => v.lang.toLowerCase().startsWith("zh"));
-    if (zhVoice) utter.voice = zhVoice;
+    const targetVoice = isEn
+      ? voices.find((v) => v.lang.toLowerCase().startsWith("en-us")) ??
+        voices.find((v) => v.lang.toLowerCase().startsWith("en"))
+      : voices.find((v) => v.lang.toLowerCase().startsWith("zh-cn")) ??
+        voices.find((v) => v.lang.toLowerCase().startsWith("zh"));
+    if (targetVoice) utter.voice = targetVoice;
     utter.onend = () => setSpeaking(false);
     utter.onerror = () => setSpeaking(false);
     setSpeaking(true);
@@ -93,7 +128,8 @@ export function SpeciesAudioGuide({ id }: { id: string }) {
     }
     try {
       const AudioCtx =
-        window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       const ctx = new AudioCtx();
       const bufferSize = ctx.sampleRate * 3;
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
@@ -155,7 +191,13 @@ export function SpeciesAudioGuide({ id }: { id: string }) {
           aria-pressed={speaking}
           onClick={toggleSpeech}
         >
-          {speaking ? "⏹ 停止导览" : "🔊 语音导览"}
+          {speaking
+            ? isEn
+              ? "⏹ Stop Audio"
+              : "⏹ 停止导览"
+            : isEn
+              ? "🔊 Audio Guide"
+              : "🔊 语音导览"}
         </button>
       ) : null}
       <button
@@ -163,9 +205,13 @@ export function SpeciesAudioGuide({ id }: { id: string }) {
         className={`action-btn audio-btn ${ambientOn ? "is-playing" : ""}`}
         aria-pressed={ambientOn}
         onClick={toggleAmbient}
-        title={`开启${ambient.label}环境白噪音`}
+        title={isEn ? `Toggle ${ambientLabel} ambient sound` : `开启${ambient.labelZh}环境白噪音`}
       >
-        {ambientOn ? `🔇 关闭${ambient.label}` : `🎧 ${ambient.label}`}
+        {ambientOn
+          ? isEn
+            ? `🔇 Mute ${ambientLabel}`
+            : `🔇 关闭${ambient.labelZh}`
+          : `🎧 ${ambientLabel}`}
       </button>
     </>
   );

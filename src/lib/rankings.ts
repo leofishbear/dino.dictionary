@@ -186,7 +186,7 @@ export const RANKING_BOARDS: RankingBoard[] = [
     group: "size",
     title: "体长总榜 · 史上最长古生物",
     shortTitle: "体长总榜",
-    subtitle: "按已核体长（或翼展）由长至短排布全站 347 种古生物，蜥脚类巨龙与深海巨兽同台列阵。",
+    subtitle: "按已核体长（或翼展）由长至短排布全站 573 种古生物，蜥脚类巨龙与深海巨兽同台列阵。",
     metricName: "估算体长",
     comparable: true,
     items: byLengthDesc(species),

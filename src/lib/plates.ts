@@ -1,3 +1,17 @@
+import { hasGeneratedPlate } from "./platedIds";
+
+export function hasPlate(id: string): boolean {
+  return hasGeneratedPlate(id);
+}
+
+export function hasScene(id: string): boolean {
+  return hasGeneratedPlate(id);
+}
+
+export function hasSkeleton(id: string): boolean {
+  return hasGeneratedPlate(id);
+}
+
 /** Public URL for a species plate. Drop `{id}.jpg` in `public/plates` to fill it. */
 export function plateSrc(id: string): string {
   return `/plates/${id}.jpg`;

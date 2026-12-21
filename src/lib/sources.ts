@@ -154,8 +154,8 @@ export const CORE_INSTITUTIONS: CoreInstitution[] = [
   },
   {
     name: "维基百科（中文 / English Wikipedia）",
-    subtitle: "全站 347 种物种中英文词条一一对应核验",
+    subtitle: "全站 573 种物种中英文词条一一对应核验",
     url: "https://zh.wikipedia.org/wiki/Portal:%E5%8F%A4%E7%94%9F%E7%89%A9",
-    desc: "本站 347 条词条均附有对应的中文与英文维基百科直达链接，便于查阅原始参考文献与分类变动。",
+    desc: "本站 573 条词条均附有对应的中文与英文维基百科直达链接，便于查阅原始参考文献与分类变动。",
   },
 ];

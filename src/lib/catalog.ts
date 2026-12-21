@@ -76,8 +76,8 @@ export const INFO_BAR_LABELS: Record<string, string> = {
 };
 
 function assertEntries(file: EntryFile) {
-  if (file.version !== "v5.0.0") {
-    throw new Error(`Expected entries v5.0.0, received ${file.version}`);
+  if (file.version !== "v6.0.0") {
+    throw new Error(`Expected entries v6.0.0, received ${file.version}`);
   }
   if (!file.page.useDistributionNotHabitat) {
     throw new Error("Entries require the distribution field");
@@ -92,8 +92,8 @@ function assertEntries(file: EntryFile) {
       throw new Error(`Search match must include ${key}`);
     }
   }
-  if (!Array.isArray(file.entries) || file.entries.length !== 347) {
-    throw new Error(`Entries v5.0.0 must list exactly 347 species, got ${file.entries?.length}`);
+  if (!Array.isArray(file.entries) || file.entries.length !== 573) {
+    throw new Error(`Entries v6.0.0 must list exactly 573 species, got ${file.entries?.length}`);
   }
   const ids = new Set<string>();
   for (const entry of file.entries) {

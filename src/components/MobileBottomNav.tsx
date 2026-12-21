@@ -3,17 +3,55 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useLang } from "@/lib/i18n";
 
 const EXPLORE_LINKS = [
-  { href: "/dig", label: "地层发掘现场", desc: "拿毛刷刮岩层挖骨骼化石" },
-  { href: "/survive", label: "穿越史前生存", desc: "五大纪元 · 5 轮生死抉择" },
-  { href: "/museum", label: "私人博物馆", desc: "13 纪进度、展柜与徽章" },
-  { href: "/tree", label: "生命演化树", desc: "347 种亲缘谱系逐层展开" },
-  { href: "/compare", label: "体型参照对比", desc: "公交车 / 篮球场同框尺子" },
-  { href: "/quiz", label: "看图猜古生物", desc: "三视角图版全题库挑战" },
+  {
+    href: "/dig",
+    labelZh: "地层发掘现场",
+    labelEn: "Fossil Dig Site",
+    descZh: "拿毛刷刮岩层挖骨骼化石",
+    descEn: "Brush rock layers to uncover fossils",
+  },
+  {
+    href: "/survive",
+    labelZh: "穿越史前生存",
+    labelEn: "Prehistoric Survival",
+    descZh: "五大纪元 · 5 轮生死抉择",
+    descEn: "5 eras · 5 survival choices",
+  },
+  {
+    href: "/museum",
+    labelZh: "私人博物馆",
+    labelEn: "My Museum",
+    descZh: "13 纪进度、展柜与徽章",
+    descEn: "13-period progress, gallery & badges",
+  },
+  {
+    href: "/tree",
+    labelZh: "生命演化树",
+    labelEn: "Tree of Life",
+    descZh: "573 种亲缘谱系逐层展开",
+    descEn: "Browse all 573 evolutionary lineages",
+  },
+  {
+    href: "/compare",
+    labelZh: "体型参照对比",
+    labelEn: "Size Comparison",
+    descZh: "公交车 / 篮球场同框尺子",
+    descEn: "Compare species side-by-side to scale",
+  },
+  {
+    href: "/quiz",
+    labelZh: "看图猜古生物",
+    labelEn: "Species Quiz",
+    descZh: "三视角图版全题库挑战",
+    descEn: "Identify species from museum plates",
+  },
 ] as const;
 
 export function MobileBottomNav() {
+  const { isEn, toggleLang } = useLang();
   const pathname = usePathname() || "/";
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -40,20 +78,33 @@ export function MobileBottomNav() {
       ) : null}
 
       {sheetOpen ? (
-        <div className="mobile-sheet" role="dialog" aria-label="探索与互动栏目">
+        <div
+          className="mobile-sheet"
+          role="dialog"
+          aria-label={isEn ? "Explore & Interactive" : "探索与互动栏目"}
+        >
           <div className="mobile-sheet-head">
-            <span>探索与互动</span>
-            <button
-              type="button"
-              className="mobile-sheet-close"
-              onClick={() => setSheetOpen(false)}
-              aria-label="关闭"
-            >
-              ×
-            </button>
+            <span>{isEn ? "Explore & Interactive" : "探索与互动"}</span>
+            <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+              <button
+                type="button"
+                className="theme-toggle-btn lang-toggle-btn"
+                onClick={toggleLang}
+              >
+                {isEn ? "中文" : "EN"}
+              </button>
+              <button
+                type="button"
+                className="mobile-sheet-close"
+                onClick={() => setSheetOpen(false)}
+                aria-label={isEn ? "Close" : "关闭"}
+              >
+                ×
+              </button>
+            </div>
           </div>
           <div className="mobile-sheet-grid">
-            {EXPLORE_LINKS.map(({ href, label, desc }) => {
+            {EXPLORE_LINKS.map(({ href, labelZh, labelEn, descZh, descEn }) => {
               const active = pathname === href || pathname.startsWith(`${href}/`);
               return (
                 <Link
@@ -62,8 +113,8 @@ export function MobileBottomNav() {
                   className={`mobile-sheet-card ${active ? "is-active" : ""}`}
                   onClick={() => setSheetOpen(false)}
                 >
-                  <strong>{label}</strong>
-                  <small>{desc}</small>
+                  <strong>{isEn ? labelEn : labelZh}</strong>
+                  <small>{isEn ? descEn : descZh}</small>
                 </Link>
               );
             })}
@@ -71,7 +122,7 @@ export function MobileBottomNav() {
         </div>
       ) : null}
 
-      <nav className="mobile-tabbar" aria-label="手机端底部导航">
+      <nav className="mobile-tabbar" aria-label={isEn ? "Mobile navigation" : "手机端底部导航"}>
         <Link href="/" className={`mb-tab ${isCatalog ? "is-active" : ""}`}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="4" width="7" height="7" rx="1.2" />
@@ -79,14 +130,14 @@ export function MobileBottomNav() {
             <rect x="3" y="14" width="7" height="7" rx="1.2" />
             <rect x="14" y="14" width="7" height="7" rx="1.2" />
           </svg>
-          <span>图鉴</span>
+          <span>{isEn ? "Catalog" : "图鉴"}</span>
         </Link>
 
         <Link href="/rankings" className={`mb-tab ${isRankings ? "is-active" : ""}`}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 19V11M12 19V5M19 19V9" strokeLinecap="round" />
           </svg>
-          <span>榜单</span>
+          <span>{isEn ? "Records" : "榜单"}</span>
         </Link>
 
         <Link href="/map" className={`mb-tab ${isMap ? "is-active" : ""}`}>
@@ -94,7 +145,7 @@ export function MobileBottomNav() {
             <circle cx="12" cy="12" r="9" />
             <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
           </svg>
-          <span>地图</span>
+          <span>{isEn ? "Map" : "地图"}</span>
         </Link>
 
         <Link href="/timeline" className={`mb-tab ${isTimeline ? "is-active" : ""}`}>
@@ -102,7 +153,7 @@ export function MobileBottomNav() {
             <circle cx="12" cy="12" r="9" />
             <path d="M12 7v5l3 2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span>时间轴</span>
+          <span>{isEn ? "Timeline" : "时间轴"}</span>
         </Link>
 
         <button
@@ -114,7 +165,7 @@ export function MobileBottomNav() {
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8L12 3z" strokeLinejoin="round" />
           </svg>
-          <span>互动</span>
+          <span>{isEn ? "Explore" : "互动"}</span>
         </button>
       </nav>
     </>

@@ -5972,3 +5972,214 @@ body::before {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== Archival Specimen Placeholder (Unplated v5.0.0 Species) ==================== */
+.specimen-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(168, 128, 78, 0.12), transparent 55%),
+    linear-gradient(145deg, #f6efe2 0%, #ebe0cc 100%);
+  color: #5b4633;
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+}
+
+html[data-theme="dark"] .specimen-placeholder {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(196, 154, 98, 0.14), transparent 55%),
+    linear-gradient(145deg, #241f1a 0%, #191512 100%);
+  color: #d6c4aa;
+}
+
+.specimen-placeholder--card,
+.specimen-placeholder--hero {
+  padding: 10px;
+}
+
+.specimen-placeholder--hero {
+  padding: 20px;
+  min-height: 280px;
+  aspect-ratio: 16 / 9;
+}
+
+.specimen-placeholder__frame {
+  width: 100%;
+  height: 100%;
+  border: 1px dashed rgba(122, 92, 58, 0.42);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+html[data-theme="dark"] .specimen-placeholder__frame {
+  border-color: rgba(212, 180, 134, 0.32);
+}
+
+.specimen-placeholder__top,
+.specimen-placeholder__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+
+.specimen-placeholder--hero .specimen-placeholder__top,
+.specimen-placeholder--hero .specimen-placeholder__bottom {
+  font-size: 12px;
+}
+
+.specimen-placeholder__badge {
+  font-weight: 600;
+  color: var(--accent, #8f4a22);
+}
+
+.specimen-placeholder__no {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+}
+
+.specimen-placeholder__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  margin: auto 0;
+}
+
+.specimen-placeholder__emblem {
+  color: var(--accent, #8f4a22);
+  opacity: 0.65;
+  margin-bottom: 2px;
+}
+
+.specimen-placeholder__name {
+  font-family: var(--font-serif, "Noto Serif SC", serif);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--ink, #231c15);
+}
+
+.specimen-placeholder--hero .specimen-placeholder__name {
+  font-size: 28px;
+}
+
+html[data-theme="dark"] .specimen-placeholder__name {
+  color: #f2e8da;
+}
+
+.specimen-placeholder__sci {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11px;
+  font-style: italic;
+  opacity: 0.72;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.specimen-placeholder--hero .specimen-placeholder__sci {
+  font-size: 15px;
+}
+
+.specimen-placeholder--compact {
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px dashed rgba(122, 92, 58, 0.35);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.specimen-placeholder__mono {
+  font-family: var(--font-serif, "Noto Serif SC", serif);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.specimen-placeholder__mini-tag {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+
+.tree-leaf-placeholder {
+  width: 64px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.qs-placeholder {
+  width: 48px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.compare-placeholder-box {
+  height: 130px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.plate-fallback .specimen-placeholder {
+  position: absolute;
+  inset: 0;
+}
+
+/* ===== Bilingual / English Typography & Language Toggle ===== */
+.lang-toggle-btn {
+  min-width: 2.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+html[data-lang="en"] body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, var(--sans);
+  line-height: 1.62;
+}
+
+html[data-lang="en"] h1,
+html[data-lang="en"] h2,
+html[data-lang="en"] .species-en-title {
+  font-family: var(--latin);
+  letter-spacing: -0.01em;
+}
+
+html[data-lang="en"] .spine-title {
+  font-family: var(--latin);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+}
+
+html[data-lang="en"] .facet {
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+}
+
+html[data-lang="en"] .chip {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, var(--sans);
+  font-size: 0.86rem;
+}
+
+html[data-lang="en"] .facet-era .chip {
+  font-size: 0.9rem;
+}
+
+html[data-lang="en"] .kicker {
+  letter-spacing: 0.1em;
+}

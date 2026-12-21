@@ -3,12 +3,26 @@
 import Link from "next/link";
 import { useState } from "react";
 import { parseLengthMeters, sceneThumbSrc, species, type Species } from "@/lib/catalog";
+import {
+  displayClade,
+  displayDiet,
+  displayEra,
+  displayName,
+  displaySizeText,
+  useLang,
+  type Lang,
+} from "@/lib/i18n";
+import { hasGeneratedPlate } from "@/lib/platedIds";
+import { SpecimenPlaceholder } from "@/components/SpecimenPlaceholder";
 
 type EraZone = {
   id: string;
   name: string;
+  nameEn: string;
   age: string;
+  ageEn: string;
   vibe: string;
+  vibeEn: string;
   eras: string[];
   starIds: string[];
 };
@@ -18,28 +32,36 @@ type GearId = "torch" | "fieldguide" | "medkit";
 type GearConfig = {
   id: GearId;
   name: string;
+  nameEn: string;
   icon: string;
   desc: string;
+  descEn: string;
 };
 
 const GEARS: GearConfig[] = [
   {
     id: "torch",
     name: "打火石与松脂火把",
+    nameEn: "Flint & Pine-Resin Torch",
     icon: "🔥",
     desc: "面对肉食伏击或冰河夜袭时，可大幅降低受伤风险",
+    descEn: "Greatly reduces injury risk during predator ambushes or Ice Age night raids",
   },
   {
     id: "fieldguide",
     name: "古生物图鉴与望远镜",
+    nameEn: "Field Guide & Binoculars",
     icon: "🧭",
     desc: "提前洞察物种生态弱点，规避与观察时额外赚取存活天数",
+    descEn: "Spot ecological weaknesses early to earn bonus survival days when observing or evading",
   },
   {
     id: "medkit",
     name: "应急急救包与登山绳",
+    nameEn: "Medkit & Climbing Rope",
     icon: "🪢",
     desc: "自带一次免费紧急包扎（+28 HP），且攀爬绕行更省体力",
+    descEn: "Includes one free emergency bandage (+28 HP) and halves stamina cost on climbs",
   },
 ];
 
@@ -47,40 +69,55 @@ const ZONES: EraZone[] = [
   {
     id: "cambrian",
     name: "寒武纪奇异浅海",
+    nameEn: "Cambrian Alien Shallows",
     age: "约 5.18 亿年前",
+    ageEn: "~518 Ma",
     vibe: "没有陆地植物，浅海里奇虾巡游、三叶虫成群。",
+    vibeEn: "Barren shores and sunlit shallows where Anomalocaris patrols above swarming trilobites.",
     eras: ["寒武纪", "奥陶纪"],
     starIds: ["anomalocaris-canadensis"],
   },
   {
     id: "devonian",
     name: "泥盆纪巨鱼深湾",
+    nameEn: "Devonian Armored Bay",
     age: "约 3.7 亿年前",
+    ageEn: "~370 Ma",
     vibe: "盾皮鱼称霸海洋，泥滩上四足动物刚学会爬上岸。",
+    vibeEn: "Giant placoderms rule the seas while early tetrapods haul themselves onto muddy flats.",
     eras: ["泥盆纪", "志留纪", "石炭纪"],
     starIds: ["dunkleosteus-terrelli"],
   },
   {
     id: "jurassic",
     name: "侏罗纪苏铁巨林",
+    nameEn: "Jurassic Cycad Forest",
     age: "约 1.5 亿年前",
+    ageEn: "~150 Ma",
     vibe: "蕨类与裸子植物遮天蔽日，巨型蜥脚类与异特龙共存。",
+    vibeEn: "Towering conifers and fern plains shared by colossal sauropods and stalking Allosaurus.",
     eras: ["侏罗纪", "三叠纪"],
     starIds: ["allosaurus-fragilis", "stegosaurus-stenops"],
   },
   {
     id: "cretaceous",
     name: "晚白垩世地狱溪",
+    nameEn: "Late Cretaceous Hell Creek",
     age: "约 6800 万年前",
+    ageEn: "~68 Ma",
     vibe: "顶级掠食者与重甲植食龙对峙，小行星撞击前最后的狂欢。",
+    vibeEn: "Apex predators clash with armored herbivores in the final chapter before the asteroid.",
     eras: ["白垩纪"],
     starIds: ["tyrannosaurus-rex", "spinosaurus-aegyptiacus", "triceratops-horridus", "quetzalcoatlus-northropi"],
   },
   {
     id: "iceage",
     name: "更新世冰河原野",
+    nameEn: "Pleistocene Ice Age Steppe",
     age: "约 2 万年前",
+    ageEn: "~20 ka",
     vibe: "冻土苔原狂风呼啸，猛犸象群迁徙，剑齿虎潜伏草丛。",
+    vibeEn: "Wind-scoured mammoth steppe where herds migrate and saber-toothed cats stalk the tall grass.",
     eras: ["第四纪", "新近纪", "古近纪"],
     starIds: ["mammuthus-primigenius", "smilodon-fatalis", "otodus-megalodon", "titanoboa-cerrejonensis"],
   },
@@ -919,13 +956,737 @@ function classifyArchetype(sp: Species): DynamicTemplate["archetype"] {
   return "other";
 }
 
-function buildRunEncounters(zone: EraZone): EncounterNode[] {
+const STAR_SCENARIOS_EN: Record<string, { sceneTitle: string; situation: string; choices: Choice[] }> = {
+  "tyrannosaurus-rex": {
+    sceneTitle: "⭐ Iconic Encounter · T. rex Forest Stalk",
+    situation:
+      "The damp woodland suddenly falls silent. Low-frequency thuds vibrate through the soil as an adult Tyrannosaurus rex steps over fallen timber from upwind.",
+    choices: [
+      {
+        label: "Freeze in place and hold your breath, betting it cannot see motionless prey",
+        hpDelta: -46,
+        staminaDelta: -5,
+        supplyDelta: 0,
+        daysDelta: 1,
+        outcome:
+          "Hollywood lied! Real Tyrannosaurus had hawk-like binocular vision and an acute sense of smell—you barely escape its jaws.",
+        tone: "bad",
+      },
+      {
+        label: "Slip into dense fallen timber downwind to break its wide turning radius",
+        hpDelta: 0,
+        staminaDelta: -18,
+        supplyDelta: 0,
+        daysDelta: 9,
+        outcome:
+          "Textbook fieldcraft! An 8-ton theropod turns sluggishly through tangled trunks, buying you a clean escape.",
+        tone: "good",
+        gearBonus: "fieldguide",
+      },
+      {
+        label: "Ignite resin torch smoke and drop a ration strip to distract its scent trail",
+        hpDelta: -6,
+        staminaDelta: -10,
+        supplyDelta: -12,
+        daysDelta: 6,
+        outcome:
+          "Thick smoke disrupts its olfactory tracking while you slip across the creek bed with only minor scrapes.",
+        tone: "warn",
+        gearBonus: "torch",
+      },
+    ],
+  },
+  "spinosaurus-aegyptiacus": {
+    sceneTitle: "⭐ Iconic Encounter · Mangrove Riverbank",
+    situation:
+      "A two-meter-tall neural sail slices through the muddy river channel. Spinosaurus lunges onto the shoal, clamping a giant sawfish in its conical teeth.",
+    choices: [
+      {
+        label: "Wade into the shallows to flank around its blind spot",
+        hpDelta: -40,
+        staminaDelta: -15,
+        supplyDelta: 0,
+        daysDelta: 1,
+        outcome:
+          "Bad call—its paddle-like tail propels it effortlessly through water. A sweeping tail slap throws you onto the bank.",
+        tone: "bad",
+      },
+      {
+        label: "Retreat onto dry highland palms well away from the waterway",
+        hpDelta: 0,
+        staminaDelta: -10,
+        supplyDelta: 0,
+        daysDelta: 8,
+        outcome:
+          "Smart read! Specialized for riverine fishing, Spinosaurus ignores dry upland trails and returns to the current.",
+        tone: "good",
+        gearBonus: "fieldguide",
+      },
+      {
+        label: "Wait until it drags the catch away, then salvage discarded fish scraps",
+        hpDelta: -8,
+        staminaDelta: -8,
+        supplyDelta: 18,
+        daysDelta: 5,
+        outcome:
+          "Risky scavenging, but you grab fresh protein for camp while dodging a territorial hiss.",
+        tone: "warn",
+      },
+    ],
+  },
+  "triceratops-horridus": {
+    sceneTitle: "⭐ Iconic Encounter · Bull Triceratops Standoff",
+    situation:
+      "A scarred Triceratops lowers its meter-long brow horns and snorts dust across the fern clearing, guarding two juveniles behind its frill.",
+    choices: [
+      {
+        label: "Back away slowly with lowered gaze, never crossing between parent and calves",
+        hpDelta: 0,
+        staminaDelta: -8,
+        supplyDelta: 0,
+        daysDelta: 8,
+        outcome:
+          "Respecting its protective zone works. The massive ceratopsian keeps its stance until you vanish behind the ridge.",
+        tone: "good",
+        gearBonus: "fieldguide",
+      },
+      {
+        label: "Sprint straight past its flank to reach the stream first",
+        hpDelta: -36,
+        staminaDelta: -18,
+        supplyDelta: 0,
+        daysDelta: 1,
+        outcome:
+          "Sudden movement triggers a defensive charge! A grazing impact from its frill sends you tumbling into the ferns.",
+        tone: "bad",
+      },
+      {
+        label: "Climb a stout redwood trunk using rope and wait for the herd to move on",
+        hpDelta: 0,
+        staminaDelta: -16,
+        supplyDelta: 0,
+        daysDelta: 6,
+        outcome:
+          "Safe above horn reach, you log detailed sketches of its keratin beak until the herd drifts downriver.",
+        tone: "good",
+        gearBonus: "medkit",
+      },
+    ],
+  },
+  "quetzalcoatlus-northropi": {
+    sceneTitle: "⭐ Iconic Encounter · Shadow of a Giant Azhdarchid",
+    situation:
+      "A giraffe-tall Quetzalcoatlus folds its 10-meter wings and strides across the floodplain on all fours, scanning the grass for small prey.",
+    choices: [
+      {
+        label: "Duck beneath a dense canopy of low branches where its wingspan cannot follow",
+        hpDelta: 0,
+        staminaDelta: -12,
+        supplyDelta: 0,
+        daysDelta: 8,
+        outcome:
+          "Azhdarchids stalk open ground. Sheltered under thick branches, you stay completely out of beak reach.",
+        tone: "good",
+        gearBonus: "fieldguide",
+      },
+      {
+        label: "Wave your pack and shout to scare off the giant flyer",
+        hpDelta: -32,
+        staminaDelta: -10,
+        supplyDelta: 0,
+        daysDelta: 2,
+        outcome:
+          "It does not flinch—a lightning jab from its spear-like beak tears your sleeve and bruises your shoulder.",
+        tone: "bad",
+      },
+      {
+        label: "Flash torchlight across its eyes and retreat toward rocky outcrops",
+        hpDelta: -6,
+        staminaDelta: -12,
+        supplyDelta: 0,
+        daysDelta: 6,
+        outcome:
+          "Startled by the flare, it vaults skyward with a thunderous wingbeat, letting you slip into cover.",
+        tone: "warn",
+        gearBonus: "torch",
+      },
+    ],
+  },
+  "allosaurus-fragilis": {
+    sceneTitle: "⭐ Iconic Encounter · Morrison Formation Ambush",
+    situation:
+      "An Allosaurus emerges from cycad brush along a dry riverbed, jaws gaping wide to deliver a hatchet-like upper-jaw strike.",
+    choices: [
+      {
+        label: "Scale a steep sandstone ledge where a bipedal runner cannot easily follow",
+        hpDelta: 0,
+        staminaDelta: -18,
+        supplyDelta: 0,
+        daysDelta: 8,
+        outcome:
+          "You scramble up the cliff face. Allosaurus paces below before losing interest and trotting toward the floodplain.",
+        tone: "good",
+        gearBonus: "medkit",
+      },
+      {
+        label: "Brandish a burning resin torch while backing slowly toward rocky cover",
+        hpDelta: -8,
+        staminaDelta: -10,
+        supplyDelta: 0,
+        daysDelta: 6,
+        outcome:
+          "Fire keeps the predator hesitant long enough for you to wedge into a narrow boulder gap.",
+        tone: "warn",
+        gearBonus: "torch",
+      },
+      {
+        label: "Outrun it across the open sandbar",
+        hpDelta: -38,
+        staminaDelta: -22,
+        supplyDelta: 0,
+        daysDelta: 1,
+        outcome:
+          "On flat sand its stride easily beats yours. You dive into a gully with a painful claw gash.",
+        tone: "bad",
+      },
+    ],
+  },
+  "stegosaurus-stenops": {
+    sceneTitle: "⭐ Iconic Encounter · Thagomizer Warning",
+    situation:
+      "A startled Stegosaurus whips its four meter-long tail spikes toward you as its dorsal plates flush in the late afternoon sun.",
+    choices: [
+      {
+        label: "Step calmly to its front-left quarter and keep clear of the sweeping tail arc",
+        hpDelta: 0,
+        staminaDelta: -8,
+        supplyDelta: 0,
+        daysDelta: 8,
+        outcome:
+          "Good anatomical sense! Its lethal weapon is the tail, not the small beak. It resumes browsing low ferns.",
+        tone: "good",
+        gearBonus: "fieldguide",
+      },
+      {
+        label: "Circle behind it to pass along the narrower game trail",
+        hpDelta: -42,
+        staminaDelta: -10,
+        supplyDelta: 0,
+        daysDelta: 1,
+        outcome:
+          "Never walk behind a thagomizer! A glancing tail sweep knocks you flat into the undergrowth.",
+        tone: "bad",
+      },
+      {
+        label: "Toss a handful of cycad fronds aside and slip past while it investigates",
+        hpDelta: 0,
+        staminaDelta: -6,
+        supplyDelta: -6,
+        daysDelta: 6,
+        outcome:
+          "Mild curiosity wins over alarm, letting you pass without incident.",
+        tone: "good",
+      },
+    ],
+  },
+  "anomalocaris-canadensis": {
+    sceneTitle: "⭐ Iconic Encounter · Reef-Edge Patrol",
+    situation:
+      "Through crystal Cambrian shallows, a meter-long Anomalocaris glides effortlessly on undulating flaps, compound eyes locking onto your boots.",
+    choices: [
+      {
+        label: "Step up onto dry coastal shale—no Cambrian predator can follow onto land",
+        hpDelta: 0,
+        staminaDelta: -8,
+        supplyDelta: 0,
+        daysDelta: 9,
+        outcome:
+          "Earth's landmasses are still completely empty of predators. You watch the apex arthropod cruise away safely.",
+        tone: "good",
+        gearBonus: "fieldguide",
+      },
+      {
+        label: "Reach into the tidepool to grab a trailing frontal appendage",
+        hpDelta: -24,
+        staminaDelta: -8,
+        supplyDelta: 0,
+        daysDelta: 2,
+        outcome:
+          "Spiny grasping appendages slice your glove before it darts back into deeper water.",
+        tone: "bad",
+      },
+      {
+        label: "Stir up silt with a pole to cloud its huge compound eyes and wade ashore",
+        hpDelta: -4,
+        staminaDelta: -10,
+        supplyDelta: 0,
+        daysDelta: 6,
+        outcome:
+          "A plume of sediment blinds its visual hunt long enough for you to reach higher rocks.",
+        tone: "warn",
+      },
+    ],
+  },
+  "dunkleosteus-terrelli": {
+    sceneTitle: "⭐ Iconic Encounter · Armored Jaws in the Surf",
+    situation:
+      "While crossing a tidal causeway, a massive armored head breaks the surface—Dunkleosteus snaps its self-sharpening bone plates with a booming suction.",
+    choices: [
+      {
+        label: "Wait on high limestone ledges until low tide exposes a dry crossing",
+        hpDelta: 0,
+        staminaDelta: -10,
+        supplyDelta: 0,
+        daysDelta: 8,
+        outcome:
+          "Patience pays off. As the tide ebbs, the giant placoderm retreats to deep bay water.",
+        tone: "good",
+        gearBonus: "fieldguide",
+      },
+      {
+        label: "Sprint through waist-deep water before it circles back",
+        hpDelta: -44,
+        staminaDelta: -16,
+        supplyDelta: 0,
+        daysDelta: 1,
+        outcome:
+          "Suction feeding pulls you off balance and a glancing armored bump nearly drags you under.",
+        tone: "bad",
+      },
+      {
+        label: "Rig a rope traverse across the upper rock arch above the channel",
+        hpDelta: 0,
+        staminaDelta: -18,
+        supplyDelta: 0,
+        daysDelta: 7,
+        outcome:
+          "You cross completely dry above the surf while the armored giant patrols below.",
+        tone: "good",
+        gearBonus: "medkit",
+      },
+    ],
+  },
+  "mammuthus-primigenius": {
+    sceneTitle: "⭐ Iconic Encounter · Blizzard Herd Crossing",
+    situation:
+      "Whiteout snow parts to reveal a towering line of Woolly Mammoths trekking across the steppe, curved tusks swinging through the gale.",
+    choices: [
+      {
+        label: "Hunker behind a wind-cut snowdrift downwind until the matriarch leads them past",
+        hpDelta: 0,
+        staminaDelta: -12,
+        supplyDelta: 0,
+        daysDelta: 9,
+        outcome:
+          "Sheltered from wind and hooves alike, you even harvest dry steppe grass exposed in their wake.",
+        tone: "good",
+        gearBonus: "fieldguide",
+      },
+      {
+        label: "Light a torch and walk close to borrow warmth from the herd",
+        hpDelta: -34,
+        staminaDelta: -10,
+        supplyDelta: 0,
+        daysDelta: 1,
+        outcome:
+          "Fire spooks the outer guards! A defensive trumpet and sweeping trunk send you flying into a snowbank.",
+        tone: "bad",
+      },
+      {
+        label: "Follow far behind the herd's packed snow trail to save marching energy",
+        hpDelta: -4,
+        staminaDelta: -6,
+        supplyDelta: 8,
+        daysDelta: 7,
+        outcome:
+          "Their compacted tracks cut through knee-deep drifts and lead you to a sheltered willow hollow.",
+        tone: "good",
+      },
+    ],
+  },
+  "smilodon-fatalis": {
+    sceneTitle: "⭐ Iconic Encounter · Saber-Tooth Ambush",
+    situation:
+      "At dusk beside the tar-pit rim, pale eyes lock onto your camp—a stocky Smilodon crouches low in dry grass, muscles coiled for an ambush.",
+    choices: [
+      {
+        label: "Swing a blazing pine-resin torch and stand tall while backing to high ground",
+        hpDelta: -4,
+        staminaDelta: -10,
+        supplyDelta: 0,
+        daysDelta: 8,
+        outcome:
+          "Ambush predators hate fire and losing surprise. The saber-toothed cat snarls and melts back into the twilight.",
+        tone: "good",
+        gearBonus: "torch",
+      },
+      {
+        label: "Turn and bolt toward the dark tree line",
+        hpDelta: -40,
+        staminaDelta: -20,
+        supplyDelta: 0,
+        daysDelta: 1,
+        outcome:
+          "Fleeing triggers its chase reflex! Powerful forelimbs tackle your pack before you wrench free.",
+        tone: "bad",
+      },
+      {
+        label: "Climb a gnarled oak with rope and keep watch until dawn",
+        hpDelta: 0,
+        staminaDelta: -16,
+        supplyDelta: -6,
+        daysDelta: 7,
+        outcome:
+          "A chilly night in the branches, but Smilodon's heavy build stays grounded and moves on before sunrise.",
+        tone: "good",
+        gearBonus: "medkit",
+      },
+    ],
+  },
+  "otodus-megalodon": {
+    sceneTitle: "⭐ Iconic Encounter · Deep-Channel Crossing",
+    situation:
+      "Your raft drifts across a warm Miocene strait when a dark silhouette longer than a bus glides beneath the keel—Otodus megalodon.",
+    choices: [
+      {
+        label: "Stop splashing immediately and let the tidal current carry you toward the reef",
+        hpDelta: 0,
+        staminaDelta: -10,
+        supplyDelta: 0,
+        daysDelta: 9,
+        outcome:
+          "Without erratic vibrations, the giant shark cruises on in search of baleen whales while you reach shallow coral.",
+        tone: "good",
+        gearBonus: "fieldguide",
+      },
+      {
+        label: "Paddle furiously and slap the oars to scare it away",
+        hpDelta: -42,
+        staminaDelta: -20,
+        supplyDelta: -10,
+        daysDelta: 1,
+        outcome:
+          "Thrashing mimics wounded prey! A bump from below capsizes the raft and costs you gear.",
+        tone: "bad",
+      },
+      {
+        label: "Toss salted fish rations off the stern and drift sideways to shore",
+        hpDelta: -6,
+        staminaDelta: -12,
+        supplyDelta: -15,
+        daysDelta: 6,
+        outcome:
+          "The scent trail draws its pass behind you, giving you time to reach the rocky cove.",
+        tone: "warn",
+      },
+    ],
+  },
+  "titanoboa-cerrejonensis": {
+    sceneTitle: "⭐ Iconic Encounter · Paleocene Swamp",
+    situation:
+      "In steamy equatorial marshland, a tree-trunk-thick coil uncurls silently from black water—a 13-meter Titanoboa.",
+    choices: [
+      {
+        label: "Step onto dry highland gravel well clear of the murky bank",
+        hpDelta: 0,
+        staminaDelta: -10,
+        supplyDelta: 0,
+        daysDelta: 8,
+        outcome:
+          "Titanoboa relies on water buoyancy for speed. On dry upland slopes it cannot pursue effectively.",
+        tone: "good",
+        gearBonus: "fieldguide",
+      },
+      {
+        label: "Use a torch flare to push through the narrow reed channel",
+        hpDelta: -10,
+        staminaDelta: -12,
+        supplyDelta: 0,
+        daysDelta: 5,
+        outcome:
+          "Heat and smoke deter it briefly, though you take scratches scrambling through thorny palms.",
+        tone: "warn",
+        gearBonus: "torch",
+      },
+      {
+        label: "Wade straight across the waist-deep channel to cut the route short",
+        hpDelta: -40,
+        staminaDelta: -18,
+        supplyDelta: 0,
+        daysDelta: 1,
+        outcome:
+          "Never enter murky water with a giant constrictor! You barely twist free onto a cypress root.",
+        tone: "bad",
+      },
+    ],
+  },
+};
+
+type DynamicTemplateEn = {
+  id: string;
+  archetype: DynamicTemplate["archetype"];
+  build: (sp: Species) => { sceneTitle: string; situation: string; choices: Choice[] };
+};
+
+const DYNAMIC_TEMPLATES_EN: DynamicTemplateEn[] = [
+  {
+    id: "en-land-meat-1",
+    archetype: "land_meat",
+    build: (sp) => {
+      const name = displayName(sp, "en");
+      const size = displaySizeText(sp, "en") || "formidable build";
+      return {
+        sceneTitle: `Predator Encounter · ${displayEra(sp.era, "en")} Trail`,
+        situation: `You cross paths with ${name} (${size}) along a narrow game trail. Its gaze locks onto your movement.`,
+        choices: [
+          {
+            label: "Back away slowly downwind into broken boulders and dense cover",
+            hpDelta: 0,
+            staminaDelta: -14,
+            supplyDelta: 0,
+            daysDelta: 8,
+            outcome: `Using terrain and wind direction breaks its line of sight. ${name} soon abandons the pursuit.`,
+            tone: "good",
+            gearBonus: "fieldguide",
+          },
+          {
+            label: "Raise a burning torch and make steady noise to hold your ground",
+            hpDelta: -8,
+            staminaDelta: -10,
+            supplyDelta: 0,
+            daysDelta: 6,
+            outcome: `The unfamiliar flame makes ${name} hesitate, giving you room to retreat with only minor scrapes.`,
+            tone: "warn",
+            gearBonus: "torch",
+          },
+          {
+            label: "Turn your back and sprint across the open clearing",
+            hpDelta: -36,
+            staminaDelta: -20,
+            supplyDelta: 0,
+            daysDelta: 1,
+            outcome: `Running triggers its predatory chase response—${name} closes the gap fast and leaves you bruised and winded.`,
+            tone: "bad",
+          },
+        ],
+      };
+    },
+  },
+  {
+    id: "en-water-meat-1",
+    archetype: "water_meat",
+    build: (sp) => {
+      const name = displayName(sp, "en");
+      return {
+        sceneTitle: `Waterside Hazard · ${displayEra(sp.era, "en")} Crossing`,
+        situation: `Dark ripples surge across the ford—${name} is patrolling the shallows directly along your planned crossing.`,
+        choices: [
+          {
+            label: "Detour upstream to a rocky ledge well above the waterline",
+            hpDelta: 0,
+            staminaDelta: -14,
+            supplyDelta: 0,
+            daysDelta: 8,
+            outcome: `Staying dry eliminates its aquatic advantage. You cross safely while ${name} cruises below.`,
+            tone: "good",
+            gearBonus: "medkit",
+          },
+          {
+            label: "Observe its patrol rhythm from cover and cross only when it dives deep",
+            hpDelta: -4,
+            staminaDelta: -10,
+            supplyDelta: 6,
+            daysDelta: 7,
+            outcome: `Patience pays off—you time the crossing cleanly and even gather freshwater reeds along the bank.`,
+            tone: "good",
+            gearBonus: "fieldguide",
+          },
+          {
+            label: "Splash straight through the ford before it notices",
+            hpDelta: -38,
+            staminaDelta: -16,
+            supplyDelta: -8,
+            daysDelta: 1,
+            outcome: `Water vibrations draw ${name} immediately. You scramble onto the far bank soaked and battered.`,
+            tone: "bad",
+          },
+        ],
+      };
+    },
+  },
+  {
+    id: "en-flyer-1",
+    archetype: "flyer",
+    build: (sp) => {
+      const name = displayName(sp, "en");
+      return {
+        sceneTitle: `Aerial Shadow · ${displayEra(sp.era, "en")} Cliffs`,
+        situation: `A sweeping shadow passes overhead—${name} circles low on thermal drafts above your exposed ridge.`,
+        choices: [
+          {
+            label: "Slip under overhanging rock shelves and low tangled branches",
+            hpDelta: 0,
+            staminaDelta: -10,
+            supplyDelta: 0,
+            daysDelta: 8,
+            outcome: `Dense overhead cover blocks any swoop. ${name} rides the updraft away toward the coast.`,
+            tone: "good",
+            gearBonus: "fieldguide",
+          },
+          {
+            label: "Signal with torch smoke while moving toward the forested valley",
+            hpDelta: -6,
+            staminaDelta: -12,
+            supplyDelta: 0,
+            daysDelta: 6,
+            outcome: `The rising smoke plume keeps ${name} high above while you descend into tree cover.`,
+            tone: "warn",
+            gearBonus: "torch",
+          },
+          {
+            label: "Stay exposed on the ridge to photograph it at close range",
+            hpDelta: -28,
+            staminaDelta: -8,
+            supplyDelta: 0,
+            daysDelta: 2,
+            outcome: `A territorial dive-pass knocks you off your footing onto rough scree.`,
+            tone: "bad",
+          },
+        ],
+      };
+    },
+  },
+  {
+    id: "en-plant-1",
+    archetype: "plant",
+    build: (sp) => {
+      const name = displayName(sp, "en");
+      return {
+        sceneTitle: `Herbivore Territory · ${displayEra(sp.era, "en")} Clearing`,
+        situation: `You come upon ${name} browsing noisily in a lush clearing. Herbivores this size can still be fiercely defensive if startled.`,
+        choices: [
+          {
+            label: "Keep a respectful distance, note edible plants it browses, and circle wide",
+            hpDelta: 0,
+            staminaDelta: -8,
+            supplyDelta: 14,
+            daysDelta: 8,
+            outcome: `Smart natural history! Following its foraging cues yields safe wild tubers without provoking ${name}.`,
+            tone: "good",
+            gearBonus: "fieldguide",
+          },
+          {
+            label: "Wait quietly behind a ridge until it finishes feeding and moves on",
+            hpDelta: 0,
+            staminaDelta: -6,
+            supplyDelta: 6,
+            daysDelta: 6,
+            outcome: `Calm patience keeps the peace. Once ${name} ambles away, you continue safely.`,
+            tone: "good",
+          },
+          {
+            label: "Shout and wave to shoo it off the main trail",
+            hpDelta: -30,
+            staminaDelta: -12,
+            supplyDelta: 0,
+            daysDelta: 2,
+            outcome: `Startling a heavy herbivore backfires—${name} lunges defensively and clips you as you dive aside.`,
+            tone: "bad",
+          },
+        ],
+      };
+    },
+  },
+  {
+    id: "en-tiny-1",
+    archetype: "tiny",
+    build: (sp) => {
+      const name = displayName(sp, "en");
+      return {
+        sceneTitle: `Micro-Ecology · ${displayEra(sp.era, "en")} Undergrowth`,
+        situation: `Rustling leaves reveal a small ${name} darting through the leaf litter near your camp supplies.`,
+        choices: [
+          {
+            label: "Observe quietly from a meter back and record its behavior in your field notes",
+            hpDelta: 0,
+            staminaDelta: -4,
+            supplyDelta: 8,
+            daysDelta: 7,
+            outcome: `No conflict at all—watching ${name} even reveals a hidden trickle of clean spring water nearby.`,
+            tone: "good",
+            gearBonus: "fieldguide",
+          },
+          {
+            label: "Seal your ration pack tightly and shift camp a short distance uphill",
+            hpDelta: 0,
+            staminaDelta: -8,
+            supplyDelta: 4,
+            daysDelta: 6,
+            outcome: `Good camp discipline keeps small scavengers—and whatever hunts them—away from your gear.`,
+            tone: "good",
+          },
+          {
+            label: "Try to grab it bare-handed for a closer look",
+            hpDelta: -18,
+            staminaDelta: -6,
+            supplyDelta: 0,
+            daysDelta: 2,
+            outcome: `Even small prehistoric creatures pack sharp claws or teeth! You pull back nursing a nasty nip.`,
+            tone: "bad",
+          },
+        ],
+      };
+    },
+  },
+  {
+    id: "en-other-1",
+    archetype: "other",
+    build: (sp) => {
+      const name = displayName(sp, "en");
+      return {
+        sceneTitle: `Uncharted Encounter · ${displayEra(sp.era, "en")} Wilds`,
+        situation: `In the mist ahead, ${name} pauses across your path, sizing you up with unfamiliar prehistoric wariness.`,
+        choices: [
+          {
+            label: "Yield the trail slowly and loop along higher ground",
+            hpDelta: 0,
+            staminaDelta: -10,
+            supplyDelta: 0,
+            daysDelta: 7,
+            outcome: `${name} watches you step aside, then resumes foraging without hostility.`,
+            tone: "good",
+            gearBonus: "fieldguide",
+          },
+          {
+            label: "Toss a branch off-trail to draw its attention while slipping past with wild greens",
+            hpDelta: -6,
+            staminaDelta: -8,
+            supplyDelta: 12,
+            daysDelta: 5,
+            outcome: `The distraction works well enough to grab extra supplies before retreating.`,
+            tone: "warn",
+          },
+          {
+            label: "Charge forward shouting to claim the berry thicket",
+            hpDelta: -26,
+            staminaDelta: -12,
+            supplyDelta: 10,
+            daysDelta: 2,
+            outcome: `${name} stands its ground and lashes out! You get a handful of forage at a painful cost.`,
+            tone: "bad",
+          },
+        ],
+      };
+    },
+  },
+];
+
+function buildRunEncounters(zone: EraZone, lang: Lang): EncounterNode[] {
   const pool = species.filter((s) => zone.eras.includes(s.era));
   const stars = shuffle(pool.filter((s) => zone.starIds.includes(s.id)));
   const chosen: Species[] = [];
   if (stars.length > 0) chosen.push(stars[0]);
 
-  // Diversify archetypes across the 5 encounters so gameplay stays super varied
   const others = shuffle(pool.filter((s) => !chosen.includes(s)));
   const seenArchetypes = new Set<string>(chosen.map(classifyArchetype));
   for (const cand of others) {
@@ -943,6 +1704,39 @@ function buildRunEncounters(zone: EraZone): EncounterNode[] {
 
   const finalSpecies = shuffle(chosen);
   const usedTemplateIds = new Set<string>();
+
+  if (lang === "en") {
+    return finalSpecies.map((sp) => {
+      const starEn = STAR_SCENARIOS_EN[sp.id];
+      if (starEn) {
+        return {
+          sp,
+          sceneTitle: starEn.sceneTitle,
+          situation: starEn.situation,
+          isStar: true,
+          choices: shuffle(starEn.choices),
+        };
+      }
+      const arch = classifyArchetype(sp);
+      const matching = DYNAMIC_TEMPLATES_EN.filter((t) => t.archetype === arch && !usedTemplateIds.has(t.id));
+      const fallbackPool = DYNAMIC_TEMPLATES_EN.filter((t) => !usedTemplateIds.has(t.id));
+      const tpl =
+        matching.length > 0
+          ? matching[Math.floor(Math.random() * matching.length)]
+          : fallbackPool.length > 0
+            ? fallbackPool[Math.floor(Math.random() * fallbackPool.length)]
+            : DYNAMIC_TEMPLATES_EN[0];
+      usedTemplateIds.add(tpl.id);
+      const built = tpl.build(sp);
+      return {
+        sp,
+        sceneTitle: built.sceneTitle,
+        situation: built.situation,
+        isStar: false,
+        choices: shuffle(built.choices),
+      };
+    });
+  }
 
   return finalSpecies.map((sp) => {
     const star = STAR_SCENARIOS[sp.id];
@@ -979,6 +1773,7 @@ function buildRunEncounters(zone: EraZone): EncounterNode[] {
 }
 
 export function SurviveView() {
+  const { lang, isEn, t } = useLang();
   const [gear, setGear] = useState<GearId>("fieldguide");
   const [zone, setZone] = useState<EraZone | null>(null);
   const [encounters, setEncounters] = useState<EncounterNode[]>([]);
@@ -995,10 +1790,15 @@ export function SurviveView() {
   const currentNode = encounters[round] ?? null;
   const finished = zone !== null && (hp <= 0 || round >= encounters.length);
   const activeGear = GEARS.find((g) => g.id === gear) ?? GEARS[0];
+  const gearName = (g: GearConfig) => (isEn ? g.nameEn : g.name);
+  const gearDesc = (g: GearConfig) => (isEn ? g.descEn : g.desc);
+  const zoneName = (z: EraZone) => (isEn ? z.nameEn : z.name);
+  const zoneAge = (z: EraZone) => (isEn ? z.ageEn : z.age);
+  const zoneVibe = (z: EraZone) => (isEn ? z.vibeEn : z.vibe);
 
   function startRun(selected: EraZone) {
     setZone(selected);
-    setEncounters(buildRunEncounters(selected));
+    setEncounters(buildRunEncounters(selected, lang));
     setRound(0);
     setHp(100);
     setStamina(100);
@@ -1024,23 +1824,29 @@ export function SurviveView() {
     let effDays = c.daysDelta;
     let bonusNote = "";
 
-    // Low stamina penalty on strenuous moves
     if (stamina <= 20 && effStamina <= -12) {
       effHp -= 8;
-      bonusNote = "（体力透支导致动作变慢，额外受损 -8 生命）";
+      bonusNote = isEn
+        ? "(Exhaustion slowed your reaction: extra -8 HP)"
+        : "（体力透支导致动作变慢，额外受损 -8 生命）";
     }
 
-    // Starting gear synergy bonus
     if (c.gearBonus === gear) {
       if (gear === "torch" && effHp < 0) {
         effHp = Math.min(0, effHp + 10);
-        bonusNote = "（🔥 火把威慑生效，伤害大幅减轻）";
+        bonusNote = isEn
+          ? "(🔥 Torch deterrence active: injury greatly reduced)"
+          : "（🔥 火把威慑生效，伤害大幅减轻）";
       } else if (gear === "fieldguide") {
         effDays += 3;
-        bonusNote = "（🧭 图鉴洞察生效，额外存活 +3 天）";
+        bonusNote = isEn
+          ? "(🧭 Field Guide insight active: +3 bonus days)"
+          : "（🧭 图鉴洞察生效，额外存活 +3 天）";
       } else if (gear === "medkit" && effStamina < 0) {
         effStamina = Math.round(effStamina / 2);
-        bonusNote = "（🪢 登山绳辅助生效，体力消耗减半）";
+        bonusNote = isEn
+          ? "(🪢 Climbing rope active: stamina cost halved)"
+          : "（🪢 登山绳辅助生效，体力消耗减半）";
       }
     }
 
@@ -1072,8 +1878,15 @@ export function SurviveView() {
     setRound((r) => r + 1);
   }
 
-  const rankTitle =
-    hp <= 0
+  const rankTitle = isEn
+    ? hp <= 0
+      ? "Honorary New Fossil Specimen"
+      : hp >= 85 && days >= 36
+        ? "Prehistoric Wilderness Legend"
+        : hp >= 50
+          ? "Seasoned Chrono-Naturalist"
+          : "Narrow-Escape Survivor"
+    : hp <= 0
       ? "荣誉化石新标本"
       : hp >= 85 && days >= 36
         ? "史前荒野传奇"
@@ -1099,50 +1912,62 @@ export function SurviveView() {
     ctx.lineWidth = 1;
     ctx.strokeRect(40, 40, W - 80, H - 80);
 
+    const serifFont = isEn ? 'Georgia, "Times New Roman", serif' : '"Noto Serif SC", serif';
+    const sansFont = isEn ? 'system-ui, -apple-system, sans-serif' : '"Noto Sans SC", sans-serif';
+
     ctx.fillStyle = "#8f3d2c";
-    ctx.font = '700 24px "Noto Serif SC", serif';
-    ctx.fillText("古生物百科 · 时空穿越档案", 68, 102);
+    ctx.font = `700 22px ${serifFont}`;
+    ctx.fillText(
+      isEn ? "PALEO ENCYCLOPEDIA · FIELD EXPEDITION RECORD" : "古生物百科 · 时空穿越档案",
+      68,
+      102,
+    );
 
     ctx.fillStyle = "#221c17";
-    ctx.font = '700 54px "Noto Serif SC", serif';
-    ctx.fillText("《史前生存鉴定书》", 68, 178);
+    ctx.font = `700 ${isEn ? 44 : 54}px ${serifFont}`;
+    ctx.fillText(isEn ? "Prehistoric Survival Certificate" : "《史前生存鉴定书》", 68, 174);
 
     ctx.fillStyle = "#655b50";
-    ctx.font = '500 22px "Noto Serif SC", serif';
-    ctx.fillText(`空降纪元：${zone.name}（${zone.age}） · 随行装备：${activeGear.name}`, 68, 224);
+    ctx.font = `500 20px ${serifFont}`;
+    ctx.fillText(
+      isEn
+        ? `Era: ${zoneName(zone)} (${zoneAge(zone)}) · Gear: ${gearName(activeGear)}`
+        : `空降纪元：${zone.name}（${zone.age}） · 随行装备：${activeGear.name}`,
+      68,
+      224,
+    );
 
-    // Big red stamp badge
     ctx.save();
-    ctx.translate(710, 175);
+    ctx.translate(715, 172);
     ctx.rotate(-0.14);
     ctx.strokeStyle = "#8f3d2c";
     ctx.lineWidth = 4;
     ctx.strokeRect(-115, -42, 230, 84);
     ctx.fillStyle = "#8f3d2c";
-    ctx.font = '700 30px "Noto Serif SC", serif';
+    ctx.font = `700 ${isEn ? 26 : 30}px ${serifFont}`;
     ctx.textAlign = "center";
-    ctx.fillText(hp <= 0 ? "已成化石" : "存活认证", 0, 11);
+    ctx.fillText(isEn ? (hp <= 0 ? "FOSSILIZED" : "SURVIVED") : hp <= 0 ? "已成化石" : "存活认证", 0, 10);
     ctx.restore();
     ctx.textAlign = "left";
 
-    // Result banner
     ctx.fillStyle = "#221c17";
     ctx.fillRect(68, 258, W - 136, 172);
     ctx.fillStyle = "#d4a359";
-    ctx.font = '700 44px "Noto Serif SC", serif';
+    ctx.font = `700 ${isEn ? 38 : 44}px ${serifFont}`;
     ctx.fillText(rankTitle, 102, 330);
     ctx.fillStyle = "#ede6d8";
-    ctx.font = '500 23px "Noto Sans SC", sans-serif';
+    ctx.font = `500 22px ${sansFont}`;
     ctx.fillText(
-      `存活：第 ${days} 天   |   生命：${hp}   |   体力：${stamina}   |   补给：${supplies}`,
+      isEn
+        ? `Survived: Day ${days}   |   HP: ${hp}   |   Stamina: ${stamina}   |   Supplies: ${supplies}`
+        : `存活：第 ${days} 天   |   生命：${hp}   |   体力：${stamina}   |   补给：${supplies}`,
       102,
       390,
     );
 
-    // Encounter list
     ctx.fillStyle = "#8f3d2c";
-    ctx.font = '700 24px "Noto Serif SC", serif';
-    ctx.fillText("穿越遭遇记录", 68, 492);
+    ctx.font = `700 24px ${serifFont}`;
+    ctx.fillText(isEn ? "ENCOUNTER LOG" : "穿越遭遇记录", 68, 492);
 
     let y = 538;
     history.forEach(({ sp, choice, hpDelta, daysDelta }, idx) => {
@@ -1152,26 +1977,41 @@ export function SurviveView() {
       ctx.strokeRect(68, y - 30, W - 136, 98);
 
       ctx.fillStyle = "#221c17";
-      ctx.font = '700 24px "Noto Serif SC", serif';
-      ctx.fillText(`遭遇 ${idx + 1} · ${sp.nameZh}（${sp.era}）`, 90, y + 6);
+      ctx.font = `700 22px ${serifFont}`;
+      ctx.fillText(
+        isEn
+          ? `#${idx + 1} · ${displayName(sp, "en")} (${displayEra(sp.era, "en")})`
+          : `遭遇 ${idx + 1} · ${sp.nameZh}（${sp.era}）`,
+        90,
+        y + 6,
+      );
 
       ctx.fillStyle = hpDelta < 0 ? "#a62e24" : "#2f6b47";
-      ctx.font = '600 20px "Noto Sans SC", sans-serif';
-      const deltaTxt = `${hpDelta >= 0 ? "+" : ""}${hpDelta} HP · +${daysDelta}天`;
+      ctx.font = `600 19px ${sansFont}`;
+      const deltaTxt = isEn
+        ? `${hpDelta >= 0 ? "+" : ""}${hpDelta} HP · +${daysDelta}d`
+        : `${hpDelta >= 0 ? "+" : ""}${hpDelta} HP · +${daysDelta}天`;
       const dw = ctx.measureText(deltaTxt).width;
       ctx.fillText(deltaTxt, W - 90 - dw, y + 6);
 
       ctx.fillStyle = "#5c5247";
-      ctx.font = '400 20px "Noto Serif SC", serif';
-      const shortOut = choice.outcome.length > 36 ? `${choice.outcome.slice(0, 35)}…` : choice.outcome;
+      ctx.font = `400 18px ${serifFont}`;
+      const maxChars = isEn ? 68 : 36;
+      const shortOut =
+        choice.outcome.length > maxChars ? `${choice.outcome.slice(0, maxChars - 1)}…` : choice.outcome;
       ctx.fillText(shortOut, 90, y + 44);
       y += 114;
     });
 
-    // Footer
     ctx.fillStyle = "#655b50";
-    ctx.font = '500 20px "Noto Sans SC", sans-serif';
-    ctx.fillText("你也来试试穿越史前能活几天 → dinosaur-encyclopedia.pages.dev/survive", 68, H - 56);
+    ctx.font = `500 19px ${sansFont}`;
+    ctx.fillText(
+      isEn
+        ? "Try surviving deep time → dinosaur-encyclopedia.pages.dev/survive"
+        : "你也来试试穿越史前能活几天 → dinosaur-encyclopedia.pages.dev/survive",
+      68,
+      H - 56,
+    );
 
     setPosterUrl(canvas.toDataURL("image/png"));
   }
@@ -1180,17 +2020,22 @@ export function SurviveView() {
 
   return (
     <article className="survive-page">
-      <p className="kicker">图鉴 · 互动生存实验</p>
-      <h1>穿越史前你能活几天？</h1>
+      <p className="kicker">{t("图鉴 · 互动生存实验", "Atlas · Interactive Survival Experiment")}</p>
+      <h1>{t("穿越史前你能活几天？", "How Long Could You Survive Deep Time?")}</h1>
       <p className="deck">
-        挑选一件随行装备并空降远古纪元，连续应对 5 场不重样的生态突发事件。合理权衡生命、体力与补给，依据每种古生物的真实习性做出抉择。
+        {t(
+          "挑选一件随行装备并空降远古纪元，连续应对 5 场不重样的生态突发事件。合理权衡生命、体力与补给，依据每种古生物的真实习性做出抉择。",
+          "Pick one piece of field gear and drop into a prehistoric era for 5 unique ecological encounters. Balance health, stamina, and supplies by reading each species' real paleobiology.",
+        )}
       </p>
 
       {!zone ? (
         <section className="survive-lobby">
           <div className="survive-gear-section">
-            <p className="survive-gear-title">第一步 · 选择随行装备（影响特定事件判定）</p>
-            <div className="survive-gear-grid" role="radiogroup" aria-label="选择随行装备">
+            <p className="survive-gear-title">
+              {t("第一步 · 选择随行装备（影响特定事件判定）", "Step 1 · Choose Field Gear (unlocks encounter bonuses)")}
+            </p>
+            <div className="survive-gear-grid" role="radiogroup" aria-label={t("选择随行装备", "Choose field gear")}>
               {GEARS.map((g) => (
                 <button
                   key={g.id}
@@ -1203,17 +2048,17 @@ export function SurviveView() {
                   <span className="survive-gear-icon" aria-hidden="true">
                     {g.icon}
                   </span>
-                  <strong>{g.name}</strong>
-                  <small>{g.desc}</small>
+                  <strong>{gearName(g)}</strong>
+                  <small>{gearDesc(g)}</small>
                 </button>
               ))}
             </div>
           </div>
 
-          <p className="survive-gear-title">第二步 · 选择空降纪元</p>
+          <p className="survive-gear-title">{t("第二步 · 选择空降纪元", "Step 2 · Choose Your Drop Era")}</p>
           <div className="survive-lobby-actions">
             <button type="button" className="survive-primary-btn" onClick={startRandom}>
-              🎲 随机时空空投
+              {t("🎲 随机时空空投", "🎲 Random Era Drop")}
             </button>
           </div>
           <div className="survive-zone-grid">
@@ -1224,9 +2069,9 @@ export function SurviveView() {
                 className="survive-zone-card"
                 onClick={() => startRun(z)}
               >
-                <span className="survive-zone-age">{z.age}</span>
-                <strong>{z.name}</strong>
-                <p>{z.vibe}</p>
+                <span className="survive-zone-age">{zoneAge(z)}</span>
+                <strong>{zoneName(z)}</strong>
+                <p>{zoneVibe(z)}</p>
               </button>
             ))}
           </div>
@@ -1234,20 +2079,22 @@ export function SurviveView() {
       ) : finished ? (
         <section className="survive-report">
           <p className="kicker">
-            《史前生存鉴定书》 · {zone.name} · {activeGear.icon} {activeGear.name}
+            {isEn
+              ? `Survival Certificate · ${zoneName(zone)} · ${activeGear.icon} ${gearName(activeGear)}`
+              : `《史前生存鉴定书》 · ${zone.name} · ${activeGear.icon} ${activeGear.name}`}
           </p>
           <h2 className="survive-rank">{rankTitle}</h2>
           <div className="survive-stats-row">
             <div className="survive-stat">
-              <small>存活天数</small>
-              <strong>第 {days} 天</strong>
+              <small>{t("存活天数", "Days Survived")}</small>
+              <strong>{isEn ? `Day ${days}` : `第 ${days} 天`}</strong>
             </div>
             <div className="survive-stat">
-              <small>剩余生命</small>
+              <small>{t("剩余生命", "Remaining HP")}</small>
               <strong>{hp} / 100</strong>
             </div>
             <div className="survive-stat">
-              <small>体力 / 补给</small>
+              <small>{t("体力 / 补给", "Stamina / Supplies")}</small>
               <strong>
                 {stamina} / {supplies}
               </strong>
@@ -1257,12 +2104,15 @@ export function SurviveView() {
           <ul className="survive-log">
             {history.map(({ sp, choice, hpDelta, daysDelta }, i) => (
               <li key={sp.id} className={`survive-log-item tone-${choice.tone}`}>
-                <span className="survive-log-step">遭遇 {i + 1}</span>
+                <span className="survive-log-step">{isEn ? `#${i + 1}` : `遭遇 ${i + 1}`}</span>
                 <Link href={`/species/${sp.id}`} className="survive-log-sp">
-                  {sp.nameZh}
+                  {displayName(sp, lang)}
                 </Link>
                 <span className="survive-log-txt">
-                  {choice.outcome}（{hpDelta >= 0 ? `+${hpDelta}` : hpDelta} HP · +{daysDelta}天）
+                  {choice.outcome}
+                  {isEn
+                    ? ` (${hpDelta >= 0 ? `+${hpDelta}` : hpDelta} HP · +${daysDelta}d)`
+                    : `（${hpDelta >= 0 ? `+${hpDelta}` : hpDelta} HP · +${daysDelta}天）`}
                 </span>
               </li>
             ))}
@@ -1270,28 +2120,30 @@ export function SurviveView() {
 
           <div className="survive-report-actions">
             <button type="button" className="survive-primary-btn" onClick={generateReportPoster}>
-              生成战绩海报 (PNG)
+              {t("生成战绩海报 (PNG)", "Generate Certificate (PNG)")}
             </button>
             <button type="button" className="chip" onClick={() => startRun(zone)}>
-              再次挑战 {zone.name}
+              {isEn ? `Retry ${zoneName(zone)}` : `再次挑战 ${zone.name}`}
             </button>
             <button type="button" className="chip" onClick={() => setZone(null)}>
-              更换装备或纪元
+              {t("更换装备或纪元", "Change Gear or Era")}
             </button>
           </div>
 
           {posterUrl ? (
             <div className="survive-poster-box">
-              <img src={posterUrl} alt="史前生存鉴定书战绩海报" />
+              <img src={posterUrl} alt={t("史前生存鉴定书战绩海报", "Prehistoric survival certificate poster")} />
               <div className="poster-footer-actions">
                 <a
                   href={posterUrl}
-                  download={`史前生存鉴定书-${zone.name}.png`}
+                  download={isEn ? `survival-certificate-${zone.id}.png` : `史前生存鉴定书-${zone.name}.png`}
                   className="poster-download-btn"
                 >
-                  保存 PNG 战绩海报
+                  {t("保存 PNG 战绩海报", "Download PNG Certificate")}
                 </a>
-                <span className="poster-tip">手机端长按图片也可直接保存到相册发朋友圈</span>
+                <span className="poster-tip">
+                  {t("手机端长按图片也可直接保存到相册发朋友圈", "On mobile, long-press the image to save and share")}
+                </span>
               </div>
             </div>
           ) : null}
@@ -1300,7 +2152,10 @@ export function SurviveView() {
         <section className="survive-stage">
           <div className="survive-hud">
             <span>
-              <strong>{zone.name}</strong> · 第 {round + 1}/{encounters.length} 程 · 第 {days} 天
+              <strong>{zoneName(zone)}</strong> ·{" "}
+              {isEn
+                ? `Stage ${round + 1}/${encounters.length} · Day ${days}`
+                : `第 ${round + 1}/${encounters.length} 程 · 第 ${days} 天`}
             </span>
             <span className="survive-hud-meters">
               <span className="survive-meter">
@@ -1311,36 +2166,47 @@ export function SurviveView() {
               </span>
               <span className="survive-meter">⚡ {stamina}</span>
               <span className="survive-meter">🎒 {supplies}</span>
-              <span className="survive-gear-pill" title={activeGear.desc}>
-                {activeGear.icon} {activeGear.name}
+              <span className="survive-gear-pill" title={gearDesc(activeGear)}>
+                {activeGear.icon} {gearName(activeGear)}
               </span>
             </span>
           </div>
 
           {canRecover ? (
             <div className="survive-camp-bar">
-              <span>遭遇间隙状态偏低，可先休整再行动：</span>
+              <span>{t("遭遇间隙状态偏低，可先休整再行动：", "Running low between encounters—rest before moving on:")}</span>
               <button type="button" className="chip" onClick={useCampRecovery}>
                 {gear === "medkit" && !freeMedUsed && hp < 95
-                  ? "🪢 使用随行急救包（免费 +28 HP / +15 体力）"
-                  : "🎒 消耗 20 补给扎营休整（+18 HP / +25 体力）"}
+                  ? t("🪢 使用随行急救包（免费 +28 HP / +15 体力）", "🪢 Use Medkit (Free +28 HP / +15 Stamina)")
+                  : t("🎒 消耗 20 补给扎营休整（+18 HP / +25 体力）", "🎒 Make Camp (-20 Supplies → +18 HP / +25 Stamina)")}
               </button>
             </div>
           ) : null}
 
           <div className="survive-encounter-card">
             <div className="survive-media">
-              <img src={sceneThumbSrc(currentNode.sp.id)} alt={currentNode.sp.nameZh} />
-              <span className="survive-era-badge">{currentNode.sp.era}</span>
+              {hasGeneratedPlate(currentNode.sp.id) ? (
+                <img src={sceneThumbSrc(currentNode.sp.id)} alt={displayName(currentNode.sp, lang)} />
+              ) : (
+                <SpecimenPlaceholder
+                  variant="card"
+                  nameZh={displayName(currentNode.sp, lang)}
+                  nameSci={currentNode.sp.nameSci}
+                  era={displayEra(currentNode.sp.era, lang)}
+                />
+              )}
+              <span className="survive-era-badge">{displayEra(currentNode.sp.era, lang)}</span>
             </div>
             <div className="survive-copy">
               <p className="kicker">{currentNode.sceneTitle}</p>
               <h2>
-                {currentNode.sp.nameZh} <em lang="la">{currentNode.sp.nameSci}</em>
+                {displayName(currentNode.sp, lang)} <em lang="la">{currentNode.sp.nameSci}</em>
               </h2>
               <p className="survive-situation">{currentNode.situation}</p>
               <p className="survive-clue">
-                体型：{currentNode.sp.sizeText || "中等体型"} · 食性：{currentNode.sp.diet} · 分类：{currentNode.sp.clade}
+                {isEn
+                  ? `Size: ${displaySizeText(currentNode.sp, "en") || "Medium"} · Diet: ${displayDiet(currentNode.sp.diet, "en")} · Clade: ${displayClade(currentNode.sp, "en")}`
+                  : `体型：${currentNode.sp.sizeText || "中等体型"} · 食性：${currentNode.sp.diet} · 分类：${currentNode.sp.clade}`}
               </p>
 
               <div className="survive-choices">
@@ -1354,7 +2220,9 @@ export function SurviveView() {
                   >
                     <span>{c.label}</span>
                     {c.gearBonus === gear ? (
-                      <span className="survive-gear-tag">{activeGear.icon} 装备加成</span>
+                      <span className="survive-gear-tag">
+                        {activeGear.icon} {t("装备加成", "Gear Bonus")}
+                      </span>
                     ) : null}
                   </button>
                 ))}
@@ -1364,16 +2232,35 @@ export function SurviveView() {
                 <div className={`survive-outcome tone-${picked.choice.tone}`}>
                   <p>
                     <strong>
-                      {picked.choice.hpDelta > 0
-                        ? `生命 +${picked.choice.hpDelta}`
-                        : picked.choice.hpDelta < 0
-                          ? `生命 ${picked.choice.hpDelta}`
-                          : "毫发无损"}
-                      {" · "}体力 {picked.choice.staminaDelta >= 0 ? `+${picked.choice.staminaDelta}` : picked.choice.staminaDelta}
-                      {picked.choice.supplyDelta !== 0
-                        ? ` · 补给 ${picked.choice.supplyDelta > 0 ? `+${picked.choice.supplyDelta}` : picked.choice.supplyDelta}`
-                        : ""}
-                      {" · "}存活 +{picked.choice.daysDelta} 天
+                      {isEn ? (
+                        <>
+                          {picked.choice.hpDelta > 0
+                            ? `HP +${picked.choice.hpDelta}`
+                            : picked.choice.hpDelta < 0
+                              ? `HP ${picked.choice.hpDelta}`
+                              : "Unscathed"}
+                          {" · "}Stamina{" "}
+                          {picked.choice.staminaDelta >= 0 ? `+${picked.choice.staminaDelta}` : picked.choice.staminaDelta}
+                          {picked.choice.supplyDelta !== 0
+                            ? ` · Supplies ${picked.choice.supplyDelta > 0 ? `+${picked.choice.supplyDelta}` : picked.choice.supplyDelta}`
+                            : ""}
+                          {" · "}+{picked.choice.daysDelta}d
+                        </>
+                      ) : (
+                        <>
+                          {picked.choice.hpDelta > 0
+                            ? `生命 +${picked.choice.hpDelta}`
+                            : picked.choice.hpDelta < 0
+                              ? `生命 ${picked.choice.hpDelta}`
+                              : "毫发无损"}
+                          {" · "}体力{" "}
+                          {picked.choice.staminaDelta >= 0 ? `+${picked.choice.staminaDelta}` : picked.choice.staminaDelta}
+                          {picked.choice.supplyDelta !== 0
+                            ? ` · 补给 ${picked.choice.supplyDelta > 0 ? `+${picked.choice.supplyDelta}` : picked.choice.supplyDelta}`
+                            : ""}
+                          {" · "}存活 +{picked.choice.daysDelta} 天
+                        </>
+                      )}
                     </strong>
                   </p>
                   <p>
@@ -1382,10 +2269,12 @@ export function SurviveView() {
                   </p>
                   <div className="survive-outcome-actions">
                     <button type="button" className="survive-primary-btn" onClick={nextRound}>
-                      {hp <= 0 || round + 1 >= encounters.length ? "查看生存鉴定书 →" : "继续探索下一程 →"}
+                      {hp <= 0 || round + 1 >= encounters.length
+                        ? t("查看生存鉴定书 →", "View Survival Certificate →")
+                        : t("继续探索下一程 →", "Continue to Next Stage →")}
                     </button>
                     <Link href={`/species/${currentNode.sp.id}`} className="chip" target="_blank">
-                      查看{currentNode.sp.nameZh}档案 ↗
+                      {isEn ? `Open ${displayName(currentNode.sp, "en")} Profile ↗` : `查看${currentNode.sp.nameZh}档案 ↗`}
                     </Link>
                   </div>
                 </div>

@@ -3,27 +3,72 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "@/lib/i18n";
+import { LangToggle } from "./LangToggle";
 import { QuickSearchModal } from "./QuickSearchModal";
 import { ThemeToggle } from "./ThemeToggle";
 
 const PRIMARY_NAV = [
-  { href: "/", label: "图鉴" },
-  { href: "/rankings", label: "榜单" },
-  { href: "/map", label: "地图" },
-  { href: "/timeline", label: "时间轴" },
+  { href: "/", labelZh: "图鉴", labelEn: "Catalog" },
+  { href: "/rankings", labelZh: "榜单", labelEn: "Records" },
+  { href: "/map", labelZh: "地图", labelEn: "Map" },
+  { href: "/timeline", labelZh: "时间轴", labelEn: "Timeline" },
 ] as const;
 
 const EXPLORE_NAV = [
-  { href: "/dig", label: "地层发掘现场", desc: "亲手刷开岩层挖化石并复活" },
-  { href: "/survive", label: "穿越史前生存", desc: "5 轮真实物种生死抉择" },
-  { href: "/museum", label: "我的私人博物馆", desc: "13 纪收集进度与博物徽章" },
-  { href: "/tree", label: "生命演化树", desc: "347 种亲缘谱系展开" },
-  { href: "/compare", label: "体型参照对比", desc: "公交车 / 篮球场同框尺子" },
-  { href: "/quiz", label: "看图猜古生物", desc: "全题库图版识别挑战" },
-  { href: "/references", label: "权威文献与来源", desc: "同行评议期刊与 347 种维基百科索引" },
+  {
+    href: "/dig",
+    labelZh: "地层发掘现场",
+    labelEn: "Fossil Dig Site",
+    descZh: "亲手刷开岩层挖化石并复活",
+    descEn: "Brush away rock strata to excavate fossils",
+  },
+  {
+    href: "/survive",
+    labelZh: "穿越史前生存",
+    labelEn: "Prehistoric Survival",
+    descZh: "5 轮真实物种生死抉择",
+    descEn: "5 rounds of prehistoric survival choices",
+  },
+  {
+    href: "/museum",
+    labelZh: "我的私人博物馆",
+    labelEn: "My Museum",
+    descZh: "13 纪收集进度与博物徽章",
+    descEn: "13-period progress, gallery & badges",
+  },
+  {
+    href: "/tree",
+    labelZh: "生命演化树",
+    labelEn: "Tree of Life",
+    descZh: "573 种亲缘谱系展开",
+    descEn: "Explore all 573 evolutionary lineages",
+  },
+  {
+    href: "/compare",
+    labelZh: "体型参照对比",
+    labelEn: "Size Comparison",
+    descZh: "公交车 / 篮球场同框尺子",
+    descEn: "Compare species side-by-side to scale",
+  },
+  {
+    href: "/quiz",
+    labelZh: "看图猜古生物",
+    labelEn: "Species Quiz",
+    descZh: "全题库图版识别挑战",
+    descEn: "Identify species from museum plates",
+  },
+  {
+    href: "/references",
+    labelZh: "权威文献与来源",
+    labelEn: "References",
+    descZh: "同行评议期刊与 573 种维基百科索引",
+    descEn: "Peer-reviewed journals & 573 Wikipedia entries",
+  },
 ] as const;
 
 export function TopNav() {
+  const { isEn } = useLang();
   const pathname = usePathname() || "/";
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement | null>(null);
@@ -48,9 +93,9 @@ export function TopNav() {
   }, [menuOpen]);
 
   return (
-    <nav className="top-nav" aria-label="全站栏目">
+    <nav className="top-nav" aria-label={isEn ? "Main navigation" : "全站栏目"}>
       <div className="top-nav-inner">
-        {PRIMARY_NAV.map(({ href, label }) => {
+        {PRIMARY_NAV.map(({ href, labelZh, labelEn }) => {
           const active =
             href === "/"
               ? pathname === "/" || pathname.startsWith("/species")
@@ -62,7 +107,7 @@ export function TopNav() {
               href={href}
               aria-current={active ? "page" : undefined}
             >
-              {label}
+              {isEn ? labelEn : labelZh}
             </Link>
           );
         })}
@@ -75,11 +120,11 @@ export function TopNav() {
             aria-haspopup="menu"
             onClick={() => setMenuOpen((v) => !v)}
           >
-            互动 ▾
+            {isEn ? "Explore ▾" : "互动 ▾"}
           </button>
           {menuOpen ? (
             <div className="nav-dropdown-menu" role="menu">
-              {EXPLORE_NAV.map(({ href, label, desc }) => {
+              {EXPLORE_NAV.map(({ href, labelZh, labelEn, descZh, descEn }) => {
                 const active = pathname === href || pathname.startsWith(`${href}/`);
                 return (
                   <Link
@@ -89,8 +134,8 @@ export function TopNav() {
                     className={`nav-dropdown-item ${active ? "is-active" : ""}`}
                     onClick={() => setMenuOpen(false)}
                   >
-                    <strong>{label}</strong>
-                    <small>{desc}</small>
+                    <strong>{isEn ? labelEn : labelZh}</strong>
+                    <small>{isEn ? descEn : descZh}</small>
                   </Link>
                 );
               })}
@@ -100,6 +145,7 @@ export function TopNav() {
 
         <div className="top-nav-tools">
           <QuickSearchModal />
+          <LangToggle />
           <ThemeToggle />
         </div>
       </div>

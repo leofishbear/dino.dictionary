@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { sceneThumbSrc, thumbSrc } from "@/lib/catalog";
+import { useLang } from "@/lib/i18n";
+import { SpecimenPlaceholder } from "@/components/SpecimenPlaceholder";
 
 type Phase = "try" | "ok" | "miss";
 type MediaTab = "scene" | "plate" | "skeleton" | "xray";
@@ -30,6 +32,7 @@ export function SpeciesPlate({
   skeletonCaption?: string;
   skeletonLabel?: string;
 }) {
+  const { isEn } = useLang();
   const [phase, setPhase] = useState<Phase>(known ? "ok" : "miss");
   const [activeTab, setActiveTab] = useState<MediaTab>(sceneUrl ? "scene" : "plate");
   const [zoomed, setZoomed] = useState(false);
@@ -55,7 +58,14 @@ export function SpeciesPlate({
   const showingXray = activeTab === "xray" && Boolean(skeletonUrl);
 
   const xrayBaseUrl = xrayBase === "scene" && sceneUrl ? sceneUrl : src;
-  const xrayBaseLabel = xrayBase === "scene" && sceneUrl ? "生态复原" : "侧视复原";
+  const xrayBaseLabel =
+    xrayBase === "scene" && sceneUrl
+      ? isEn
+        ? "Life Scene"
+        : "生态复原"
+      : isEn
+        ? "Lateral Plate"
+        : "侧视复原";
 
   const currentSrc = showingSkeleton
     ? skeletonUrl!
@@ -63,21 +73,37 @@ export function SpeciesPlate({
       ? sceneUrl!
       : src;
 
-  const currentAlt = showingXray
-    ? `${name} X 光透视对比：左为${xrayBaseLabel}，右为${skeletonLabel}`
-    : showingSkeleton
-      ? `${name}${skeletonLabel}图：${skeletonCaption || "博物馆结构与体廓复原"}`
-      : showingScene
-        ? `${name}生态复原图：${sceneCaption || "古生态环境复原"}`
-        : `${name}，面朝左的全身侧视`;
+  const currentAlt = isEn
+    ? showingXray
+      ? `${name} X-ray comparison: ${xrayBaseLabel} vs. ${skeletonLabel}`
+      : showingSkeleton
+        ? `${name} ${skeletonLabel}`
+        : showingScene
+          ? `${name} ecological life reconstruction`
+          : `${name} lateral profile plate`
+    : showingXray
+      ? `${name} X 光透视对比：左为${xrayBaseLabel}，右为${skeletonLabel}`
+      : showingSkeleton
+        ? `${name}${skeletonLabel}图：${skeletonCaption || "博物馆结构与体廓复原"}`
+        : showingScene
+          ? `${name}生态复原图：${sceneCaption || "古生态环境复原"}`
+          : `${name}，面朝左的全身侧视`;
 
-  const currentCaption = showingXray
-    ? `${name} · X 光透视对比（左右拖动滑块对比${xrayBaseLabel}与${skeletonLabel}）`
-    : showingSkeleton
-      ? `${name} · ${skeletonLabel}${skeletonCaption ? `（${skeletonCaption}）` : ""}`
-      : showingScene
-        ? `${name} · 生态复原${sceneCaption ? `（${sceneCaption}）` : ""}`
-        : `${name} · 侧视`;
+  const currentCaption = isEn
+    ? showingXray
+      ? `${name} · X-Ray Overlay (drag slider to compare ${xrayBaseLabel} and ${skeletonLabel})`
+      : showingSkeleton
+        ? `${name} · ${skeletonLabel}`
+        : showingScene
+          ? `${name} · Ecological Reconstruction`
+          : `${name} · Lateral Profile Plate`
+    : showingXray
+      ? `${name} · X 光透视对比（左右拖动滑块对比${xrayBaseLabel}与${skeletonLabel}）`
+      : showingSkeleton
+        ? `${name} · ${skeletonLabel}${skeletonCaption ? `（${skeletonCaption}）` : ""}`
+        : showingScene
+          ? `${name} · 生态复原${sceneCaption ? `（${sceneCaption}）` : ""}`
+          : `${name} · 侧视`;
 
   const hasMultiple = availableTabs.length > 1;
 
@@ -110,16 +136,18 @@ export function SpeciesPlate({
 
   useEffect(() => {
     if (!zoomed) return;
-    const lightboxTabs = availableTabs.filter((t) => t !== "xray");
+    const lightboxTabs: MediaTab[] = availableTabs.filter((t) => t !== "xray");
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setZoomed(false);
-      } else if (lightboxTabs.length > 1 && (event.key === "ArrowRight" || event.key === "ArrowLeft")) {
+      } else if (
+        lightboxTabs.length > 1 &&
+        (event.key === "ArrowRight" || event.key === "ArrowLeft")
+      ) {
         event.preventDefault();
         event.stopPropagation();
         setActiveTab((prev) => {
-          const current = prev === "xray" ? "plate" : prev;
-          const idx = Math.max(0, lightboxTabs.indexOf(current));
+          const idx = Math.max(0, lightboxTabs.indexOf(prev));
           const step = event.key === "ArrowRight" ? 1 : -1;
           return lightboxTabs[(idx + step + lightboxTabs.length) % lightboxTabs.length];
         });
@@ -138,7 +166,7 @@ export function SpeciesPlate({
         onTouchEnd={handleTouchEnd}
       >
         {hasMultiple ? (
-          <div className="plate-tabs" role="tablist" aria-label="切换图版视图">
+          <div className="plate-tabs" role="tablist" aria-label={isEn ? "Switch plate view" : "切换图版视图"}>
             {sceneUrl ? (
               <button
                 type="button"
@@ -147,7 +175,7 @@ export function SpeciesPlate({
                 aria-selected={activeTab === "scene"}
                 onClick={() => setActiveTab("scene")}
               >
-                生态复原
+                {isEn ? "Life Scene" : "生态复原"}
               </button>
             ) : null}
             <button
@@ -157,7 +185,7 @@ export function SpeciesPlate({
               aria-selected={activeTab === "plate"}
               onClick={() => setActiveTab("plate")}
             >
-              侧视图版
+              {isEn ? "Lateral Plate" : "侧视图版"}
             </button>
             {skeletonUrl ? (
               <>
@@ -177,7 +205,7 @@ export function SpeciesPlate({
                   aria-selected={activeTab === "xray"}
                   onClick={() => setActiveTab("xray")}
                 >
-                  X 光透视
+                  {isEn ? "X-Ray" : "X 光透视"}
                 </button>
               </>
             ) : null}
@@ -253,7 +281,7 @@ export function SpeciesPlate({
                   value={Math.round(xrayPos)}
                   onChange={(e) => setXrayPos(Number(e.target.value))}
                   className="xray-range-sr"
-                  aria-label="拖动调节复原图与骨骼透视比例"
+                  aria-label={isEn ? "Adjust X-ray slider" : "拖动调节复原图与骨骼透视比例"}
                 />
               </div>
             ) : (
@@ -261,7 +289,7 @@ export function SpeciesPlate({
                 type="button"
                 className="plate-trigger"
                 onClick={() => setZoomed(true)}
-                aria-label={`放大查看${name}图版`}
+                aria-label={isEn ? `Zoom ${name} plate` : `放大查看${name}图版`}
               >
                 <img
                   src={currentSrc}
@@ -276,21 +304,25 @@ export function SpeciesPlate({
             )
           ) : null}
           <div className="plate-fallback">
-            <span>配图待补</span>
-            <small>{id}.jpg</small>
+            <SpecimenPlaceholder variant="hero" nameZh={name} />
           </div>
         </div>
 
         {hasMultiple ? (
-          <div className="plate-strip" aria-label="图版缩略切换">
+          <div className="plate-strip" aria-label={isEn ? "Plate thumbnails" : "图版缩略切换"}>
             {sceneUrl ? (
               <button
                 type="button"
                 className={`strip-thumb ${activeTab === "scene" ? "strip-thumb-active" : ""}`}
                 onClick={() => setActiveTab("scene")}
               >
-                <img src={sceneThumbSrc(id)} alt="生态复原缩略图" loading="lazy" decoding="async" />
-                <span>生态复原</span>
+                <img
+                  src={sceneThumbSrc(id)}
+                  alt={isEn ? "Life scene thumbnail" : "生态复原缩略图"}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span>{isEn ? "Life Scene" : "生态复原"}</span>
               </button>
             ) : null}
             <button
@@ -298,8 +330,13 @@ export function SpeciesPlate({
               className={`strip-thumb ${activeTab === "plate" ? "strip-thumb-active" : ""}`}
               onClick={() => setActiveTab("plate")}
             >
-              <img src={thumbSrc(id)} alt="侧视图版缩略图" loading="lazy" decoding="async" />
-              <span>侧视图版</span>
+              <img
+                src={thumbSrc(id)}
+                alt={isEn ? "Lateral plate thumbnail" : "侧视图版缩略图"}
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{isEn ? "Lateral" : "侧视图版"}</span>
             </button>
             {skeletonUrl ? (
               <>
@@ -308,7 +345,12 @@ export function SpeciesPlate({
                   className={`strip-thumb ${activeTab === "skeleton" ? "strip-thumb-active" : ""}`}
                   onClick={() => setActiveTab("skeleton")}
                 >
-                  <img src={skeletonUrl} alt="骨骼复原缩略图" loading="lazy" decoding="async" />
+                  <img
+                    src={skeletonUrl}
+                    alt={isEn ? "Skeleton thumbnail" : "骨骼复原缩略图"}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span>{skeletonLabel}</span>
                 </button>
                 <button
@@ -326,7 +368,7 @@ export function SpeciesPlate({
                       decoding="async"
                     />
                   </span>
-                  <span>X 光透视</span>
+                  <span>{isEn ? "X-Ray" : "X 光透视"}</span>
                 </button>
               </>
             ) : null}
@@ -343,7 +385,13 @@ export function SpeciesPlate({
                   className="plate-zoom-btn"
                   onClick={() => setXrayBase((prev) => (prev === "plate" ? "scene" : "plate"))}
                 >
-                  {xrayBase === "plate" ? "换生态底图" : "换侧视底图"}
+                  {xrayBase === "plate"
+                    ? isEn
+                      ? "Use Scene Base"
+                      : "换生态底图"
+                    : isEn
+                      ? "Use Plate Base"
+                      : "换侧视底图"}
                 </button>
               ) : (
                 <button
@@ -351,7 +399,7 @@ export function SpeciesPlate({
                   className="plate-zoom-btn"
                   onClick={() => setZoomed(true)}
                 >
-                  查看大图
+                  {isEn ? "Full Size" : "查看大图"}
                 </button>
               )}
             </div>
@@ -364,7 +412,7 @@ export function SpeciesPlate({
           className="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={`${name}图版大图`}
+          aria-label={isEn ? `${name} full-size plate` : `${name}图版大图`}
           onClick={() => setZoomed(false)}
         >
           <div className="lightbox-inner" onClick={(event) => event.stopPropagation()}>
@@ -379,15 +427,17 @@ export function SpeciesPlate({
               </div>
               <div className="lightbox-actions">
                 {hasMultiple ? (
-                  <span className="lightbox-hint">← / → 切换视图</span>
+                  <span className="lightbox-hint">
+                    {isEn ? "← / → Switch view" : "← / → 切换视图"}
+                  </span>
                 ) : null}
                 <button
                   type="button"
                   className="lightbox-close"
                   onClick={() => setZoomed(false)}
-                  aria-label="关闭大图"
+                  aria-label={isEn ? "Close" : "关闭大图"}
                 >
-                  关闭
+                  {isEn ? "Close" : "关闭"}
                 </button>
               </div>
             </div>

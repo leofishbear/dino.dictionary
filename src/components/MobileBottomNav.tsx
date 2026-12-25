@@ -7,6 +7,34 @@ import { useLang } from "@/lib/i18n";
 
 const EXPLORE_LINKS = [
   {
+    href: "/daily",
+    labelZh: "每日古生物猜谜",
+    labelEn: "Daily Dino Wordle",
+    descZh: "每日一题 · 6 次推理分享战绩",
+    descEn: "Daily mystery species in 6 clues",
+  },
+  {
+    href: "/exhibitions",
+    labelZh: "史前生态特展",
+    labelEn: "Exhibitions",
+    descZh: "8 大化石产地 · 支持语音导览",
+    descEn: "8 fossil formations with audio tours",
+  },
+  {
+    href: "/extinctions",
+    labelZh: "五次生物大灭绝",
+    labelEn: "Big Five Extinctions",
+    descZh: "灭绝代表、幸存谱系与灾后赢家",
+    descEn: "Casualties, survivors & winners",
+  },
+  {
+    href: "/quiz",
+    labelZh: "博物多题型挑战",
+    labelEn: "Species Quiz Arena",
+    descZh: "看骨骼猜真身、体型与年代对决",
+    descEn: "Skeleton ID, Size Duel & Era modes",
+  },
+  {
     href: "/dig",
     labelZh: "地层发掘现场",
     labelEn: "Fossil Dig Site",
@@ -42,11 +70,11 @@ const EXPLORE_LINKS = [
     descEn: "Compare species side-by-side to scale",
   },
   {
-    href: "/quiz",
-    labelZh: "看图猜古生物",
-    labelEn: "Species Quiz",
-    descZh: "三视角图版全题库挑战",
-    descEn: "Identify species from museum plates",
+    href: "/references",
+    labelZh: "权威文献与来源",
+    labelEn: "References",
+    descZh: "同行评议期刊与 573 种来源",
+    descEn: "Peer-reviewed journals & sources",
   },
 ] as const;
 
@@ -59,7 +87,8 @@ export function MobileBottomNav() {
     setSheetOpen(false);
   }, [pathname]);
 
-  const isCatalog = pathname === "/" || pathname.startsWith("/species");
+  const isCatalog =
+    pathname === "/" || pathname.startsWith("/species") || pathname.startsWith("/era");
   const isRankings = pathname === "/rankings" || pathname.startsWith("/rankings/");
   const isMap = pathname === "/map" || pathname.startsWith("/map/");
   const isTimeline = pathname === "/timeline" || pathname.startsWith("/timeline/");

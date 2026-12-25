@@ -496,6 +496,17 @@ export function HomeCatalog({ platedIds }: { platedIds: string[] }) {
               <em lang="la">{dailySpecies.nameSci}</em>
             </Link>
             <p className="daily-intro">{displayIntro(dailySpecies, lang)}</p>
+            <div className="daily-quick-links">
+              <Link className="daily-qlink" href="/daily">
+                {isEn ? "🎯 Daily Dino Wordle" : "🎯 每日古生物猜谜"}
+              </Link>
+              <Link className="daily-qlink" href="/exhibitions">
+                {isEn ? "🏛️ Audio Exhibitions" : "🏛️ 语音特展馆"}
+              </Link>
+              <Link className="daily-qlink" href="/extinctions">
+                {isEn ? "🌋 Big Five Extinctions" : "🌋 五次大灭绝"}
+              </Link>
+            </div>
           </div>
         </section>
       ) : null}

@@ -562,7 +562,7 @@
   "jinzhousaurus-yangi": {
     "nameEn": "Jinzhousaurus",
     "eraDetail": "Early Cretaceous, ~127–121 Ma (NHM Dino Directory)",
-    "sizeText": "",
+    "sizeText": "Length ~7 m, weight ~2.5 t (paleontological estimate)",
     "dietNote": "",
     "distribution": "China",
     "clade": "Dinosauria · Ornithischia · Ornithopoda · Iguanodontoidea",
@@ -576,7 +576,7 @@
   "liaoceratops-yanzigouensis": {
     "nameEn": "Liaoceratops",
     "eraDetail": "Early Cretaceous, ~127–121 Ma (NHM Dino Directory)",
-    "sizeText": "",
+    "sizeText": "Length ~0.5–1 m, weight ~2–3 kg (paleontological estimate)",
     "dietNote": "",
     "distribution": "China",
     "clade": "Dinosauria · Ornithischia · Ceratopsia · Neoceratopsia",
@@ -772,7 +772,7 @@
   "tanius-sinensis": {
     "nameEn": "Tanius",
     "eraDetail": "Late Cretaceous, ~89–66 Ma (NHM Dino Directory)",
-    "sizeText": "",
+    "sizeText": "Length ~7 m, weight ~2 t (paleontological estimate)",
     "dietNote": "",
     "distribution": "China",
     "clade": "Dinosauria · Ornithischia · Ornithopoda · Hadrosauridae",

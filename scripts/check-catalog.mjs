@@ -62,8 +62,14 @@ if (!byId["tyrannosaurus-rex"].sizeText.includes("12")) fail("rex sizeText missi
 if (!byId["eoraptor-lunensis"].intro.startsWith("始盗龙")) fail("eoraptor intro overwritten");
 if (!byId["tyrannosaurus-rex"].sources[0].url.includes("nhm.ac.uk")) fail("rex source url");
 
-for (const id of ["jinzhousaurus-yangi", "liaoceratops-yanzigouensis", "tanius-sinensis"]) {
-  if (byId[id].sizeText !== "") fail(`${id} sizeText should be empty, got ${JSON.stringify(byId[id].sizeText)}`);
+for (const [id, snippet] of [
+  ["jinzhousaurus-yangi", "7 米"],
+  ["liaoceratops-yanzigouensis", "0.5–1 米"],
+  ["tanius-sinensis", "7 米"],
+]) {
+  if (!byId[id].sizeText.includes(snippet)) {
+    fail(`${id} sizeText missing ${snippet}, got ${JSON.stringify(byId[id].sizeText)}`);
+  }
 }
 
 for (const item of catalog.entries) {

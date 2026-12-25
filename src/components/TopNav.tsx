@@ -17,6 +17,34 @@ const PRIMARY_NAV = [
 
 const EXPLORE_NAV = [
   {
+    href: "/daily",
+    labelZh: "每日古生物猜谜",
+    labelEn: "Daily Dino Wordle",
+    descZh: "每日一题 · 6 次推理 + 战绩分享",
+    descEn: "Daily mystery species in 6 clues",
+  },
+  {
+    href: "/exhibitions",
+    labelZh: "史前生态特展",
+    labelEn: "Exhibitions",
+    descZh: "8 大化石产地 · 支持沉浸语音导览",
+    descEn: "8 fossil formations with guided audio tours",
+  },
+  {
+    href: "/extinctions",
+    labelZh: "五次生物大灭绝",
+    labelEn: "Big Five Extinctions",
+    descZh: "灭绝代表、幸存谱系与灾后赢家档案",
+    descEn: "Casualties, survivors & post-crisis winners",
+  },
+  {
+    href: "/quiz",
+    labelZh: "博物多题型挑战",
+    labelEn: "Species Quiz Arena",
+    descZh: "图鉴、看骨骼猜真身、体型与年代对决",
+    descEn: "Plate, Skeleton ID, Size Duel & Era modes",
+  },
+  {
     href: "/dig",
     labelZh: "地层发掘现场",
     labelEn: "Fossil Dig Site",
@@ -50,13 +78,6 @@ const EXPLORE_NAV = [
     labelEn: "Size Comparison",
     descZh: "公交车 / 篮球场同框尺子",
     descEn: "Compare species side-by-side to scale",
-  },
-  {
-    href: "/quiz",
-    labelZh: "看图猜古生物",
-    labelEn: "Species Quiz",
-    descZh: "全题库图版识别挑战",
-    descEn: "Identify species from museum plates",
   },
   {
     href: "/references",
@@ -98,7 +119,7 @@ export function TopNav() {
         {PRIMARY_NAV.map(({ href, labelZh, labelEn }) => {
           const active =
             href === "/"
-              ? pathname === "/" || pathname.startsWith("/species")
+              ? pathname === "/" || pathname.startsWith("/species") || pathname.startsWith("/era")
               : pathname === href || pathname.startsWith(`${href}/`);
           return (
             <Link

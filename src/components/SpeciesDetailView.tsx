@@ -22,6 +22,8 @@ import {
   thumbSrc,
   type Species,
 } from "@/lib/catalog";
+import { cooccurringSpecies } from "@/lib/cooccurrence";
+import { eraSlugFor } from "@/lib/eras";
 import {
   INFO_BAR_LABELS_EN,
   displayClade,
@@ -63,9 +65,10 @@ function InfoValue({ item, field }: { item: Species; field: string }) {
       );
     case "era": {
       const detail = displayEraDetail(item, lang);
+      const slug = eraSlugFor(item.era);
       return (
         <>
-          <Link className="fact-link" href={`/?era=${encodeURIComponent(item.era)}`}>
+          <Link className="fact-link" href={slug ? `/era/${slug}` : `/?era=${encodeURIComponent(item.era)}`}>
             {displayEra(item.era, lang)}
           </Link>
           {detail ? <span className="sub">{detail}</span> : null}
@@ -155,6 +158,8 @@ export function SpeciesDetailView({ id }: { id: string }) {
   const no = displayNoById.get(item.id) ?? item.catalogNo;
   const { prev, next } = adjacentSpecies(item.id);
   const related = relatedSpecies(item.id, 3);
+  const neighbors = cooccurringSpecies(item.id, 6);
+  const eraSlug = eraSlugFor(item.era);
   const skeletonUrl = hasSkeleton(item.id) ? skeletonSrc(item.id) : undefined;
   const group = speciesGroup(item.clade, item.nameZh);
   const cladeText = displayClade(item, lang);
@@ -180,7 +185,7 @@ export function SpeciesDetailView({ id }: { id: string }) {
           <Link
             className="era-pill"
             data-era={item.era}
-            href={`/?era=${encodeURIComponent(item.era)}`}
+            href={eraSlug ? `/era/${eraSlug}` : `/?era=${encodeURIComponent(item.era)}`}
           >
             {displayEra(item.era, lang)}
           </Link>
@@ -319,6 +324,54 @@ export function SpeciesDetailView({ id }: { id: string }) {
           <SizeScaleBar name={titleText} sizeText={item.sizeText} />
         </div>
       </div>
+
+      {neighbors.length > 0 ? (
+        <section
+          className="cooccur-section"
+          aria-label={isEn ? "Contemporary & Co-occurring Fauna" : "同地层与同时代共生物种"}
+        >
+          <div className="cooccur-head">
+            <div>
+              <h2>{isEn ? "Contemporary Ecological Neighbors" : "同地层 / 同时代共生物种"}</h2>
+              <p className="cooccur-sub">
+                {isEn
+                  ? `Prehistoric neighbors sharing the ${displayEra(item.era, "en")} timeframe or fossil formations with ${titleText}.`
+                  : `与${item.nameZh}同处于${item.era}、共享相近年代或化石产区的史前生态邻居。`}
+              </p>
+            </div>
+            {eraSlug ? (
+              <Link className="sources-all-link" href={`/era/${eraSlug}`}>
+                {isEn ? `Explore ${displayEra(item.era, "en")} →` : `查看${item.era}全谱 →`}
+              </Link>
+            ) : null}
+          </div>
+          <ul className="cooccur-grid">
+            {neighbors.map(({ species: nb, formationZh, formationEn, relationZh, relationEn }) => (
+              <li key={nb.id}>
+                <Link className="cooccur-card" href={`/species/${nb.id}`}>
+                  <div className="cooccur-thumb" aria-hidden="true">
+                    <img src={thumbSrc(nb.id)} alt="" loading="lazy" decoding="async" />
+                    <span className="cooccur-role-badge">
+                      {isEn ? relationEn : relationZh}
+                    </span>
+                  </div>
+                  <div className="cooccur-copy">
+                    <strong>{displayName(nb, lang)}</strong>
+                    <em lang="la">{nb.nameSci}</em>
+                    <span className="cooccur-meta">
+                      {formationZh
+                        ? isEn
+                          ? formationEn
+                          : formationZh
+                        : `${displayEra(nb.era, lang)} · ${displayDiet(nb.diet, lang)}`}
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {related.length > 0 ? (
         <section className="related" aria-label={isEn ? "Related Species" : "相关物种"}>
